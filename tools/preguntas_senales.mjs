@@ -1,6 +1,8 @@
 // Genera, desde el catálogo (data/senales.json), los apartados del temario y una pregunta de reconocimiento por señal.
 // Uso: node tools/preguntas_senales.mjs [--ver]     --ver: lista cada señal con las dos opciones falsas elegidas, sin escribir.
 // Las opciones falsas se eligen entre las señales de significado más parecido; docs/senales-distractores.json permite fijarlas a mano.
+// OJO: tras la auditoría, las preguntas de señales se corrigieron a mano en data/preguntas/b03.json. Volver a generarlas pierde esas correcciones
+// (_trabajo/auditoria/b03-senales-cambios.json): hay que aplicarlas otra vez con tools/auditoria.mjs corregir.
 import fs from 'node:fs';
 import { leer, existe, norm, palabras, jaccard } from './lib.mjs';
 const S = leer('data/senales.json'), L = S.senales, de = new Map(L.map((s) => [s.id, s]));

@@ -21,5 +21,12 @@ Decisiones tomadas sin consultar, con su motivo.
 ## Cierre del 22/12/2026
 - Se cambió a Opus 5.6 y se paró cerca del 40 % de la ventana de uso, por orden del usuario. Las auditorías de los bloques 1, 5, 8, 9 y 10 las hizo Sonnet para gastar menos; las de 2 y 4, Opus.
 - Las señales de orientación (dificultad 3) salen poco en los simulacros, para que no desplacen al resto.
-- Un dato sin respaldo legible en las fuentes guardadas se retira del mapa, del temario y del banco: los colores del estado de la circulación.
+- Un dato sin respaldo legible en las fuentes guardadas se retira del mapa, del temario y del banco. Pasó con los colores del estado de la circulación, que volvieron al leer la página original del Manual.
 - `.nojekyll`: GitHub Pages sirve los ficheros tal cual.
+
+## Alcance y exámenes oficiales (22/12/2026)
+- **Los test de la DGT no se publican en esta web.** El aviso legal de dgt.es solo autoriza la reproducción para uso personal y privado. La app los lee de un archivo que cada persona carga en su dispositivo (`js/oficiales.js` describe el formato); ese archivo no se sube nunca al repositorio.
+- **No se han podido obtener los test.** El 22/12/2026 su servidor (sedeapl.dgt.gob.es) no respondía. No se han usado copias de otras webs.
+- **Reparto de los simulacros.** No hay reparto oficial publicado por temas. Con al menos 90 preguntas oficiales cargadas, los simulacros siguen el reparto contado en ellas; mientras tanto, usan el de la app, y la pantalla «Qué cae en el examen» lo dice.
+- **Tres grupos.** Entra: estudio normal. Ampliación (`docs/alcance.json`, 214 puntos): encaja en las materias, pero es un detalle poco probable; queda fuera de test, simulacros y estadísticas salvo que se active en Ajustes. Fuera: 20 puntos ajenos al permiso B, borrados. La clasificación es criterio propio a partir del Anexo V, a falta de los test oficiales.
+- **Vídeos de percepción del riesgo.** La DGT los anunció el 15/10/2025 para el último trimestre de ese año. No consta comunicación oficial de que se apliquen, así que el simulacro sigue sin vídeo y la app lo avisa.

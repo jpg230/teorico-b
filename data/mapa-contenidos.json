@@ -23218,6 +23218,20 @@
    ]
   },
   {
+   "id": "p07-458",
+   "bloque": 7,
+   "subtema": "b07-s10",
+   "tipo": "definicion",
+   "texto": "La información sobre el estado de la circulación usa cinco colores: blanco (se circula con normalidad), verde (no se puede alcanzar la velocidad máxima de la vía), amarillo (paradas y retenciones o tráfico lento en algunos tramos), rojo (muchos vehículos, con muchas paradas y retenciones) y negro (carretera cortada).",
+   "norma": "DGT",
+   "articulo": "p. 226",
+   "cifras": [],
+   "doble": true,
+   "materias": [
+    1
+   ]
+  },
+  {
    "id": "p08-010",
    "bloque": 8,
    "subtema": "b08-s09",
@@ -26642,6 +26656,20 @@
    ]
   },
   {
+   "id": "p08-578",
+   "bloque": 8,
+   "subtema": "b08-s13",
+   "tipo": "regla",
+   "texto": "La cocaína puede enmascarar los efectos del alcohol, de modo que quien mezcla ambos puede beber mucho sin notarlo y llegar a una alcoholemia alta sin ser consciente.",
+   "norma": "DGT",
+   "articulo": "Web DGT, consumo de drogas y medicación",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    4
+   ]
+  },
+  {
    "id": "p09-001",
    "bloque": 9,
    "subtema": "b09-s01",
@@ -29928,6 +29956,36 @@
    "doble": false,
    "materias": [
     15
+   ]
+  },
+  {
+   "id": "p09-475",
+   "bloque": 9,
+   "subtema": "b09-s16",
+   "tipo": "definicion",
+   "texto": "El sistema de reconocimiento de señales de tráfico (TSR) identifica las principales señales de la vía, las muestra en el cuadro de instrumentos y advierte al conductor de posibles peligros.",
+   "norma": "DGT",
+   "articulo": "Web DGT, sistemas avanzados de ayuda a la conducción",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14,
+    4
+   ]
+  },
+  {
+   "id": "p09-476",
+   "bloque": 9,
+   "subtema": "b09-s15",
+   "tipo": "prohibicion",
+   "texto": "El vehículo no puede tener, ni por dentro ni por fuera, adornos u otros objetos con aristas salientes que sean peligrosos para sus ocupantes o para los demás usuarios de la vía.",
+   "norma": "RGV",
+   "articulo": "art. 12.1",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14,
+    1
    ]
   },
   {

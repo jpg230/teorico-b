@@ -55,6 +55,8 @@ export async function queCae(cont) {
       h('p', { class: 'tenue peq' }, rep ? `Reparto contado en ${rep.tests} exámenes de la DGT (${rep.total} preguntas).${rep.fiable ? ' Los simulacros usan este mismo reparto.' : ` Son pocas para fiarse: el simulacro lo usará a partir de ${O.MINIMO_REPARTO}.`}`
         : 'Aún no hay reparto: se calcula solo al cargar los exámenes oficiales. Mientras tanto, los simulacros reparten las preguntas por igual entre los diez bloques.'),
       rep ? null : h('a', { class: 'btn chico', href: '#/oficiales' }, 'Exámenes oficiales')),
+    h('div', { class: 'tarjeta' }, h('h2', null, 'Preguntas con vídeo'),
+      h('p', { class: 'tenue peq' }, 'La DGT anunció en octubre de 2025 que una de las 30 preguntas irá precedida de un vídeo sobre una situación de riesgo. A fecha de la última verificación no consta que ya se aplique. Esta app no tiene vídeos: antes de presentarte, haz un test en la web de la DGT para ver el formato que esté en uso.')),
     h('div', { class: 'tarjeta' }, h('h2', null, 'Qué estudiar primero'),
       h('p', { class: 'tenue peq' }, rep ? 'Ordenado por lo que más cae y menos dominas.' : 'Ordenado por lo que menos dominas.'),
       h('ul', { class: 'lista' }, filas.map(({ b, s, peso }) => h('li', null, h('button', { class: 'item', type: 'button', onclick: () => iniciar({ tipo: 'tema', bloque: b.n }) },
