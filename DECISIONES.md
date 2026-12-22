@@ -21,5 +21,5 @@ Decisiones tomadas sin consultar, con su motivo.
 ## Cierre del 22/12/2026
 - Se cambió a Opus 5.6 y se paró cerca del 40 % de la ventana de uso, por orden del usuario. Las auditorías de los bloques 1, 5, 8, 9 y 10 las hizo Sonnet para gastar menos; las de 2 y 4, Opus.
 - Las señales de orientación (dificultad 3) salen poco en los simulacros, para que no desplacen al resto.
-- Un dato sin respaldo legible en las fuentes guardadas se retira del mapa, del temario y del banco: colores del estado de la circulación y anulación del ISA.
+- Un dato sin respaldo legible en las fuentes guardadas se retira del mapa, del temario y del banco: los colores del estado de la circulación.
 - `.nojekyll`: GitHub Pages sirve los ficheros tal cual.
