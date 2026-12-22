@@ -19,7 +19,7 @@ export function estadoPunto(x, pid, e = st()) {
 
 export function resumen(x, e = st()) {
   const r = { preg: { total: x.preg.length, vistas: 0, dominadas: 0 }, resp: { n: 0, ok: 0 }, puntos: { total: x.puntos.length, dominados: 0, vistos: 0, sin: 0 },
-    apartados: { total: x.apartados.length, leidos: 0 }, fallos: Object.keys(e.fallos).filter((q) => x.pregPorId.has(q)).length, bloques: new Map(), subtemas: new Map() };
+    apartados: { total: x.leer.length, leidos: 0 }, fallos: Object.keys(e.fallos).filter((q) => x.pregPorId.has(q)).length, bloques: new Map(), subtemas: new Map() };
   const blo = (n) => { if (!r.bloques.has(n)) r.bloques.set(n, { n, preg: 0, vistas: 0, dominadas: 0, resp: 0, ok: 0, puntos: 0, pDom: 0, pVistos: 0, apartados: 0, leidos: 0 }); return r.bloques.get(n); };
   const sub = (id, n) => { if (!r.subtemas.has(id)) r.subtemas.set(id, { id, bloque: n, preg: 0, vistas: 0, dominadas: 0, resp: 0, ok: 0 }); return r.subtemas.get(id); };
   for (const b of x.bloques) blo(b.n);
@@ -32,9 +32,10 @@ export function resumen(x, e = st()) {
       if (p.bien && !e.fallos[q.id]) { r.preg.dominadas++; b.dominadas++; s.dominadas++; }
     }
   }
-  for (const a of x.apartados) {
+  for (const a of x.leer) {
     const b = blo(a.bloque); b.apartados++; if (e.leidos[a.id]) { b.leidos++; r.apartados.leidos++; }
     for (const pid of a.puntos) {
+      if (!x.cuenta(pid)) continue;
       b.puntos++; const s = estadoPunto(x, pid, e);
       if (s === 'dominado') { r.puntos.dominados++; b.pDom++; } else if (s === 'visto') { r.puntos.vistos++; b.pVistos++; } else r.puntos.sin++;
     }
@@ -43,7 +44,7 @@ export function resumen(x, e = st()) {
 }
 
 export function simulacros(e = st()) {
-  const l = e.simulacros || [];
+  const l = (e.simulacros || []).filter((s) => !s.oficial); // los exámenes oficiales llevan su propia cuenta
   const ult5 = l.slice(-5);
   return { total: l.length, aptos: l.filter((s) => s.apto).length, ultimos: l.slice(-12), ult5, cincoAptos: ult5.length === 5 && ult5.every((s) => s.apto) };
 }

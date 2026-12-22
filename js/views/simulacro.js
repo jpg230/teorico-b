@@ -4,14 +4,26 @@ import * as D from '../data.js';
 import { h, ico, barra, chip, cab, pct, mmss, fecha, barajar, confirmar, aviso, cargando, pon, anade } from '../ui.js';
 import { pintarPregunta, pintarExplicacion } from '../quiz.js';
 import { recursos } from '../contenido.js';
+import { reparto } from '../oficiales.js';
 
 const icono = (n) => h('span', { html: ico[n], style: 'display:contents' });
 
-// Preguntas al azar repartidas por igual entre todos los bloques, sin repetir punto del mapa
-function componer(x) {
+// Cuántas preguntas toca a cada bloque: según lo contado en los exámenes oficiales cargados o, si no hay bastantes, por igual
+function cupos(N, bloques, rep) {
+  if (!rep || !rep.fiable) {
+    const base = Math.floor(N / bloques.length), cupo = new Map(bloques.map((b) => [b.n, base]));
+    for (const b of barajar(bloques).slice(0, N - base * bloques.length)) cupo.set(b.n, base + 1);
+    return cupo;
+  }
+  const f = barajar(bloques).map((b) => { const v = (N * (rep.n.get(b.n) || 0)) / rep.total; return { n: b.n, ent: Math.floor(v), res: v % 1 }; }).sort((a, b) => b.res - a.res);
+  let faltan = N - f.reduce((s, y) => s + y.ent, 0);
+  return new Map(f.map((y) => [y.n, y.ent + (faltan-- > 0 ? 1 : 0)]));
+}
+
+// Preguntas al azar repartidas entre los bloques, sin repetir punto del mapa
+async function componer(x) {
   const N = x.examen.preguntas, bloques = x.bloques.filter((b) => x.preg.some((q) => q.bloque === b.n));
-  const cupo = new Map(bloques.map((b) => [b.n, Math.floor(N / bloques.length)]));
-  for (const b of barajar(bloques).slice(0, N - Math.floor(N / bloques.length) * bloques.length)) cupo.set(b.n, cupo.get(b.n) + 1);
+  const cupo = cupos(N, bloques, await reparto());
   const ids = [], puntos = new Set();
   for (const b of bloques) {
     // Los carteles de orientación menos habituales (señal con dificultad 3) solo entran de vez en cuando
@@ -38,12 +50,12 @@ function portada(cont, x) {
   const e = st(), ex = x.examen, sc = e.simulacroEnCurso;
   const empezar = async () => {
     if (sc && !(await confirmar('Empezar un simulacro nuevo', 'Tienes un simulacro a medias. Si empiezas otro, el anterior se descarta.', { si: 'Empezar otro', peligro: true }))) return;
-    const ids = componer(x);
+    const ids = await componer(x);
     e.simulacroEnCurso = { id: `${e.dispositivo}-${Date.now().toString(36)}`, inicio: Date.now(), preguntas: ids, respuestas: ids.map(() => null), dudosas: ids.map(() => false), restante: ex.minutos * 60, actual: 0, activo: true };
     guardar(true); window.dispatchEvent(new HashChangeEvent('hashchange'));
   };
   const reanudar = () => { sc.activo = true; guardar(true); window.dispatchEvent(new HashChangeEvent('hashchange')); };
-  const hechos = e.simulacros.slice().reverse();
+  const hechos = e.simulacros.filter((s) => !s.oficial).reverse();
   anade(cont, cab('Simulacro de examen'),
     h('div', { class: 'tarjeta' },
       h('div', { class: 'datos', style: 'margin-bottom:12px' },
@@ -52,7 +64,7 @@ function portada(cont, x) {
         h('div', { class: 'dato' }, h('b', null, ex.fallosMax), h('span', null, 'fallos como máximo'))),
       h('p', { class: 'tenue' }, 'Como en el examen: preguntas de todos los bloques, tres opciones, sin corrección hasta que entregues o se acabe el tiempo. Puedes moverte entre preguntas, marcar las dudosas y cambiar la respuesta. Si cierras la app, podrás reanudarlo.'),
       sc ? h('div', { class: 'rejilla' },
-        h('button', { class: 'btn pri bloque', type: 'button', onclick: reanudar }, `Reanudar simulacro (${sc.respuestas.filter((r) => r !== null).length} de ${sc.preguntas.length} respondidas, quedan ${mmss(sc.restante)})`),
+        h('button', { class: 'btn pri bloque', type: 'button', onclick: reanudar }, `Reanudar ${sc.oficial ? 'examen oficial' : 'simulacro'} (${sc.respuestas.filter((r) => r !== null).length} de ${sc.preguntas.length} respondidas, quedan ${mmss(sc.restante)})`),
         h('button', { class: 'btn bloque', type: 'button', onclick: empezar }, 'Empezar uno nuevo'))
         : h('button', { class: 'btn pri bloque', type: 'button', onclick: empezar }, 'Empezar simulacro')),
     h('div', { class: 'tarjeta' }, h('h2', null, 'Simulacros hechos'),
@@ -114,10 +126,10 @@ async function examen(cont, x) {
       const r = sc.respuestas[i], ok = r === q.correcta;
       const b = porBloque[q.bloque] || (porBloque[q.bloque] = { t: 0, ok: 0 }); b.t++; if (ok) b.ok++;
       if (!ok) fallos++;
-      if (r === null) sinResponder++; else registrarRespuesta(id, ok, sesion); // las no respondidas cuentan como fallo del examen, pero no entran en el banco
+      if (r === null) sinResponder++; else if (!q.oficial) registrarRespuesta(id, ok, sesion); // las no respondidas cuentan como fallo del examen, pero no entran en el banco
       detalle.push({ q: id, r, d: !!sc.dudosas[i] });
     });
-    const sim = { id: sc.id, ts: Date.now(), total: N, fallos, sinResponder, apto: fallos <= ex.fallosMax, segundos: Math.round(ex.minutos * 60 - Math.max(0, sc.restante)), porBloque, detalle, porTiempo };
+    const sim = { id: sc.id, ts: Date.now(), total: N, fallos, sinResponder, apto: fallos <= ex.fallosMax, segundos: Math.round(ex.minutos * 60 - Math.max(0, sc.restante)), porBloque, detalle, porTiempo, ...(sc.oficial ? { oficial: sc.oficial, titulo: sc.titulo } : {}) };
     guardarSimulacro(sim);
     if (porTiempo) aviso('Se ha agotado el tiempo. Examen entregado.');
     location.hash = `#/simulacro/resultado/${sim.id}`;
@@ -149,7 +161,7 @@ async function examen(cont, x) {
   pon(cont, 
     h('div', { class: 'test-cab' },
       h('button', { class: 'icono-btn', type: 'button', 'aria-label': 'Pausar y salir', title: 'Pausar y salir (podrás reanudarlo)', onclick: pausar, html: ico.x }),
-      h('div', { class: 'progreso' }, h('strong', null, 'Simulacro de examen')), reloj),
+      h('div', { class: 'progreso' }, h('strong', null, sc.titulo || 'Simulacro de examen')), reloj),
     cuerpo,
     h('div', { class: 'tarjeta plana' }, h('div', { class: 'peq tenue', style: 'margin-bottom:8px' }, 'Azul: respondida · punto amarillo: dudosa'), mapa),
     h('button', { class: 'btn pri bloque', type: 'button', onclick: () => entregar(false) }, 'Entregar examen'),
@@ -163,12 +175,12 @@ async function resultado(cont, x, id) {
   const e = st(), ex = x.examen;
   const s = e.simulacros.find((y) => y.id === id);
   if (!s) { location.replace('#/simulacro'); return; }
-  anade(cont, cab('Resultado', { atras: '#/simulacro' }),
+  anade(cont, cab(s.titulo || 'Resultado', { atras: s.oficial ? '#/oficiales' : '#/simulacro' }),
     h('div', { class: 'tarjeta resultado ' + (s.apto ? 'apto' : 'noapto') },
       h('div', { class: 'nota' }, s.apto ? 'APTO' : 'NO APTO'),
       h('p', null, `${s.fallos} ${s.fallos === 1 ? 'fallo' : 'fallos'} de ${s.total} preguntas (máximo ${ex.fallosMax})${s.sinResponder ? `, ${s.sinResponder} sin responder` : ''}.`),
       h('p', { class: 'tenue peq' }, `${fecha(s.ts)} · tiempo empleado ${mmss(s.segundos)}${s.porTiempo ? ' · tiempo agotado' : ''}`)),
-    h('div', { class: 'rejilla dos', style: 'margin-bottom:14px' }, h('a', { class: 'btn pri', href: '#/simulacro' }, 'Otro simulacro'), h('a', { class: 'btn', href: '#/' }, 'Inicio')),
+    h('div', { class: 'rejilla dos', style: 'margin-bottom:14px' }, h('a', { class: 'btn pri', href: s.oficial ? '#/oficiales' : '#/simulacro' }, s.oficial ? 'Otro examen oficial' : 'Otro simulacro'), h('a', { class: 'btn', href: '#/' }, 'Inicio')),
     h('div', { class: 'tarjeta' }, h('h2', null, 'Por bloque'),
       h('ul', { class: 'lista' }, Object.entries(s.porBloque || {}).sort((a, b) => a[0] - b[0]).map(([n, b]) => h('li', null, h('div', { class: 'item', style: 'cursor:default' },
         h('span', { class: 'num' }, n), h('span', { class: 'crece' }, h('div', null, (x.bloquePorN.get(Number(n)) || {}).titulo || ''), barra([[pct(b.ok, b.t), ''], [pct(b.t - b.ok, b.t), 'b3']])), h('strong', null, `${b.ok}/${b.t}`)))))));

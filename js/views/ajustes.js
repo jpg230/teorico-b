@@ -9,6 +9,7 @@ const icono = (n) => h('span', { html: ico[n], style: 'display:contents' });
 export async function mas(cont) {
   const e = st();
   const enlaces = [['#/simulacro', 'reloj', 'Simulacro de examen', e.simulacroEnCurso ? 'Tienes uno a medias' : 'Como el examen real'],
+    ['#/oficiales', 'bandera', 'Exámenes oficiales DGT', 'Los test que publica la DGT'], ['#/que-cae', 'grafico', 'Qué cae en el examen', 'Materias y qué estudiar primero'],
     ['#/fallos', 'fallo', 'Mis fallos', `${Object.keys(e.fallos).length} pendientes de repaso`], ['#/trampas', 'trampa', 'Modo trampas', 'Los puntos que más se confunden'],
     ['#/estadisticas', 'grafico', 'Estadísticas', 'Aciertos, cobertura y simulacros'], ['#/plan', 'plan', 'Plan de estudio', e.plan && e.plan.fechaExamen ? `Examen el ${fecha(e.plan.fechaExamen)}` : 'Pon la fecha de tu examen'],
     ['#/novedades', 'nuevo', 'Novedades normativas', 'Qué ha cambiado y qué está en tramitación'], ['#/ajustes', 'ajustes', 'Ajustes', 'Tema, traspaso de progreso, reportes']];
@@ -83,6 +84,9 @@ export async function render(cont) {
 
   anade(cont, cab('Ajustes'),
     h('div', { class: 'tarjeta' }, h('h2', null, 'Aspecto'), segTema),
+    h('div', { class: 'tarjeta' }, h('h2', null, 'Contenido'),
+      h('label', { class: 'interruptor' }, h('input', { type: 'checkbox', checked: x.conAmpliacion, onchange: (ev) => { e.ajustes = { ...e.ajustes, ampliacion: ev.target.checked, ts: Date.now() }; guardar(true); location.reload(); } }),
+        h('span', null, 'Incluir la ampliación ', h('span', { class: 'tenue' }, `(${x.ampliacion.size} puntos de detalle que difícilmente se preguntan)`)))),
     cajaInstalar,
     h('div', { class: 'tarjeta' }, h('h2', null, 'Pasar el progreso a otro dispositivo'),
       h('p', { class: 'tenue peq' }, 'No hay cuentas ni servidor: tu progreso vive en este dispositivo. Para llevarlo a otro, expórtalo aquí e impórtalo allí. Importar fusiona: nunca borra lo que ya tienes.'),

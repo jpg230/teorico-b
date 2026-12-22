@@ -236,20 +236,6 @@
    "norma": "RGCOND",
    "articulo": "art. 4.2"
   },
-  "b02.permiso.a2.edad": {
-   "valor": 18,
-   "unidad": "años",
-   "desc": "Edad mínima para obtener el permiso A2",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.a.edad": {
-   "valor": 20,
-   "unidad": "años",
-   "desc": "Edad mínima para obtener el permiso A",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
   "b02.permiso.b.edad": {
    "valor": 18,
    "unidad": "años",
@@ -261,62 +247,6 @@
    "valor": 18,
    "unidad": "años",
    "desc": "Edad mínima para obtener el permiso B+E",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.c1.edad": {
-   "valor": 18,
-   "unidad": "años",
-   "desc": "Edad mínima para obtener el permiso C1",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.c1e.edad": {
-   "valor": 18,
-   "unidad": "años",
-   "desc": "Edad mínima para obtener el permiso C1+E",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.c.edad": {
-   "valor": 21,
-   "unidad": "años",
-   "desc": "Edad mínima general para obtener el permiso C",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.ce.edad": {
-   "valor": 21,
-   "unidad": "años",
-   "desc": "Edad mínima general para obtener el permiso C+E",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.d1.edad": {
-   "valor": 21,
-   "unidad": "años",
-   "desc": "Edad mínima general para obtener el permiso D1",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.d1e.edad": {
-   "valor": 21,
-   "unidad": "años",
-   "desc": "Edad mínima general para obtener el permiso D1+E",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.d.edad": {
-   "valor": 24,
-   "unidad": "años",
-   "desc": "Edad mínima general para obtener el permiso D",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.de.edad": {
-   "valor": 24,
-   "unidad": "años",
-   "desc": "Edad mínima general para obtener el permiso D+E",
    "norma": "RGCOND",
    "articulo": "art. 4.2"
   },
@@ -355,68 +285,12 @@
    "norma": "RGCOND",
    "articulo": "art. 4.2"
   },
-  "b02.permiso.a2.potencia_max": {
-   "valor": 35,
-   "unidad": "kW",
-   "desc": "Potencia máxima de las motocicletas del permiso A2",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.a2.potencia_peso_max": {
-   "valor": 0.2,
-   "unidad": "kW/kg",
-   "desc": "Relación potencia/peso máxima de las motocicletas del permiso A2",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.a.antiguedad_a2": {
-   "valor": 2,
-   "unidad": "años",
-   "desc": "Antigüedad mínima del permiso A2 para obtener el permiso A",
-   "norma": "RGCOND",
-   "articulo": "art. 5.1.a)"
-  },
-  "b02.permiso.c1.mma_max": {
-   "valor": 7500,
-   "unidad": "kg",
-   "desc": "Masa máxima autorizada de los automóviles del permiso C1",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.d1.pasajeros_max": {
-   "valor": 16,
-   "unidad": "pasajeros",
-   "desc": "Pasajeros máximos, además del conductor, de los automóviles del permiso D1",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
-  "b02.permiso.d1.longitud_max": {
-   "valor": 8,
-   "unidad": "m",
-   "desc": "Longitud máxima de los automóviles del permiso D1",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2"
-  },
   "b02.licencia.vmr.edad": {
    "valor": 14,
    "unidad": "años",
    "desc": "Edad mínima para la licencia de vehículos para personas de movilidad reducida",
    "norma": "RGCOND",
    "articulo": "art. 6.1.a)"
-  },
-  "b02.licencia.vmr.pasajeros_edad": {
-   "valor": 16,
-   "unidad": "años",
-   "desc": "Edad a partir de la cual la licencia de vehículos para personas de movilidad reducida permite llevar pasajeros",
-   "norma": "RGCOND",
-   "articulo": "art. 6.1.a)"
-  },
-  "b02.licencia.agricola.edad": {
-   "valor": 16,
-   "unidad": "años",
-   "desc": "Edad mínima para la licencia de vehículos especiales agrícolas",
-   "norma": "RGCOND",
-   "articulo": "art. 6.1.b)"
   },
   "b02.permiso.b.mma_max": {
    "valor": 3500,
@@ -4338,102 +4212,6 @@
     "El exceso de velocidad del tramo más bajo (multa de 100 euros) no quita puntos. El cuadro de excesos por límite está en el anexo IV."
    ],
    "fuente": "LSV anexo II y anexo IV"
-  },
-  "b02.clases_permiso": {
-   "titulo": "Clases de permiso y de licencia de conducción y edad mínima",
-   "columnas": [
-    "Clase",
-    "Qué autoriza a conducir (resumen)",
-    "Edad mínima (años)"
-   ],
-   "filas": [
-    [
-     "AM",
-     "Ciclomotores de dos o tres ruedas, cuatriciclos ligeros y vehículos para personas de movilidad reducida",
-     "@b02.permiso.am.edad"
-    ],
-    [
-     "A1",
-     "Motocicletas de hasta 125 cm³, 11 kW y 0,1 kW/kg; triciclos de motor de hasta 15 kW",
-     "@b02.permiso.a1.edad"
-    ],
-    [
-     "A2",
-     "Motocicletas de hasta 35 kW y 0,2 kW/kg",
-     "@b02.permiso.a2.edad"
-    ],
-    [
-     "A",
-     "Motocicletas y triciclos de motor (exige A2 con dos años de antigüedad)",
-     "@b02.permiso.a.edad"
-    ],
-    [
-     "B",
-     "Automóviles de hasta 3.500 kg y hasta 8 pasajeros además del conductor, con remolque de hasta 750 kg; conjuntos de hasta 4.250 kg; triciclos y cuatriciclos de motor; ciclomotores",
-     "@b02.permiso.b.edad"
-    ],
-    [
-     "B+E",
-     "Vehículo tractor del B con remolque o semirremolque de hasta 3.500 kg",
-     "@b02.permiso.be.edad"
-    ],
-    [
-     "C1",
-     "Automóviles de más de 3.500 kg y hasta 7.500 kg",
-     "@b02.permiso.c1.edad"
-    ],
-    [
-     "C1+E",
-     "Conjuntos con tractor del C1 y remolque de más de 750 kg, hasta 12.000 kg en total",
-     "@b02.permiso.c1e.edad"
-    ],
-    [
-     "C",
-     "Automóviles de más de 3.500 kg (hasta 8 pasajeros)",
-     "@b02.permiso.c.edad"
-    ],
-    [
-     "C+E",
-     "Conjuntos con tractor del C y remolque de más de 750 kg",
-     "@b02.permiso.ce.edad"
-    ],
-    [
-     "D1",
-     "Automóviles de hasta 16 pasajeros además del conductor y hasta 8 m de longitud",
-     "@b02.permiso.d1.edad"
-    ],
-    [
-     "D1+E",
-     "Conjuntos con tractor del D1 y remolque de más de 750 kg",
-     "@b02.permiso.d1e.edad"
-    ],
-    [
-     "D",
-     "Automóviles de más de 8 pasajeros además del conductor",
-     "@b02.permiso.d.edad"
-    ],
-    [
-     "D+E",
-     "Conjuntos con tractor del D y remolque de más de 750 kg",
-     "@b02.permiso.de.edad"
-    ],
-    [
-     "Licencia (movilidad reducida)",
-     "Vehículos para personas de movilidad reducida",
-     "@b02.licencia.vmr.edad"
-    ],
-    [
-     "Licencia (agrícola)",
-     "Vehículos especiales agrícolas autopropulsados dentro de las masas y dimensiones ordinarias o de hasta 45 km/h",
-     "@b02.licencia.agricola.edad"
-    ]
-   ],
-   "notas": [
-    "Hasta los 21 años, los permisos A y B no autorizan triciclos de motor de más de 15 kW.",
-    "C, C+E, D1, D1+E, D y D+E pueden obtenerse a edades inferiores con el certificado de aptitud profesional (CAP).",
-    "Para obtener C1, C, D1 o D hay que ser titular del B; para las clases +E, de la clase base correspondiente."
-   ],
-   "fuente": "RGCOND arts. 4.2, 5 y 6"
   },
   "b02.conducir_con_b": {
    "titulo": "Qué se puede conducir con el permiso B: masas y antigüedad",

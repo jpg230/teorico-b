@@ -50,7 +50,7 @@ function bloque(cont, x, n) {
       h('ul', { class: 'lista' }, aps.map((a) => { const qs = x.pregDeApartado(a.id); const dom = qs.filter((q) => estadoPregunta(q, e) === 'dominada').length;
         return h('li', null, h('a', { class: 'item', href: `#/temario/${a.id}` },
           h('span', { class: 'punto-estado' + (e.leidos[a.id] ? ' leido' : ''), 'aria-label': e.leidos[a.id] ? 'Leído' : 'Sin leer', html: e.leidos[a.id] ? ico.ok : '' }),
-          h('span', { class: 'crece' }, h('div', { class: 'titulo' }, a.titulo), h('div', { class: 'sub' }, `${dom} de ${qs.length} preguntas dominadas`)),
+          h('span', { class: 'crece' }, h('div', { class: 'titulo' }, a.titulo), h('div', { class: 'sub' }, `${dom} de ${qs.length} preguntas dominadas`, a.ampliacion ? ' · ampliación' : null)),
           icono('flecha'))); }))));
   }
 }

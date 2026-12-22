@@ -13,7 +13,7 @@ export async function render(cont) {
   const flojo = bloqueMasFlojo(x, e, r);
   const li = listo(x, e, r);
   const pl = plan(x, e, r);
-  const sigApt = x.apartados.find((a) => !e.leidos[a.id]);
+  const sigApt = x.leer.find((a) => !e.leidos[a.id]);
   const sinLeer = r.apartados.total - r.apartados.leidos;
   const icono = (n) => h('span', { html: ico[n], style: 'display:contents' });
 

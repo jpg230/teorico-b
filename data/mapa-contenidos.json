@@ -1136,20 +1136,6 @@
    "nota": "Párrafo añadido por el RD 518/2026, en vigor desde el 1/10/2026."
   },
   {
-   "id": "p01-028",
-   "bloque": 1,
-   "subtema": "b01-s02",
-   "tipo": "definicion",
-   "texto": "Conductor profesional es la persona con autorización para conducir cuya actividad laboral principal es conducir vehículos a motor dedicados al transporte de mercancías o de personas; este concepto solo se aplica en lo relativo al permiso por puntos.",
-   "norma": "LSV",
-   "articulo": "anexo I.3",
-   "cifras": [],
-   "doble": false,
-   "materias": [
-    1
-   ]
-  },
-  {
    "id": "p01-031",
    "bloque": 1,
    "subtema": "b01-s02",
@@ -2224,21 +2210,6 @@
    "materias": [
     1,
     10,
-    12
-   ]
-  },
-  {
-   "id": "p01-143",
-   "bloque": 1,
-   "subtema": "b01-s07",
-   "tipo": "definicion",
-   "texto": "Carga indivisible es la que no puede dividirse en dos o más cargas para su transporte por carretera sin coste o riesgo innecesario de daños y que, por sus dimensiones o masa, no cabe en un vehículo que cumpla los límites reglamentarios.",
-   "norma": "RGV",
-   "articulo": "anexo IX.1.15",
-   "cifras": [],
-   "doble": false,
-   "materias": [
-    1,
     12
    ]
   },
@@ -3339,22 +3310,6 @@
    ]
   },
   {
-   "id": "p01-250",
-   "bloque": 1,
-   "subtema": "b01-s04",
-   "tipo": "definicion",
-   "texto": "Vehículo acondicionado es el que tiene la superestructura, fija o móvil, especialmente equipada para transportar mercancías a temperaturas dirigidas y con paredes laterales aisladas de un espesor mínimo.",
-   "norma": "RGV",
-   "articulo": "anexo II.A",
-   "cifras": [],
-   "doble": false,
-   "materias": [
-    1,
-    9
-   ],
-   "nota": "El texto fija el espesor mínimo de cada pared lateral, incluido el aislamiento, en 45 mm (dato técnico, no preguntar). El anexo IX.3 da una anchura máxima propia a las superestructuras de estos vehículos (bloque 7)."
-  },
-  {
    "id": "p01-268",
    "bloque": 1,
    "subtema": "b01-s06",
@@ -3595,87 +3550,6 @@
    ]
   },
   {
-   "id": "p02-023",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "cifra",
-   "texto": "El permiso A2 se puede obtener a los 18 años cumplidos.",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2",
-   "cifras": [
-    "b02.permiso.a2.edad"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ]
-  },
-  {
-   "id": "p02-024",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "cifra",
-   "texto": "El permiso A2 autoriza motocicletas de hasta 35 kW de potencia y 0,2 kW/kg de relación potencia/peso, que no deriven de un vehículo con más del doble de su potencia.",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2",
-   "cifras": [
-    "b02.permiso.a2.potencia_max",
-    "b02.permiso.a2.potencia_peso_max"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ]
-  },
-  {
-   "id": "p02-025",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "cifra",
-   "texto": "El permiso A, que autoriza motocicletas y triciclos de motor sin límite de potencia, se puede obtener a los 20 años cumplidos.",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2",
-   "cifras": [
-    "b02.permiso.a.edad"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ]
-  },
-  {
-   "id": "p02-026",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "cifra",
-   "texto": "El permiso A solo se expide a quien ya es titular de un permiso A2 en vigor con al menos 2 años de antigüedad.",
-   "norma": "RGCOND",
-   "articulo": "art. 5.1.a)",
-   "cifras": [
-    "b02.permiso.a.antiguedad_a2"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ],
-   "nota": "Además exige superar una formación (art. 5.4)."
-  },
-  {
-   "id": "p02-027",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "regla",
-   "texto": "Para obtener el permiso A no hay examen teórico ni de circulación: además de los dos años de experiencia con el A2, hay que superar una formación específica.",
-   "norma": "RGCOND",
-   "articulo": "art. 5.4",
-   "cifras": [],
-   "doble": false,
-   "materias": [
-    10
-   ],
-   "nota": "Anexo V.A): la clase A solo exige la prueba de aptitud psicofísica."
-  },
-  {
    "id": "p02-028",
    "bloque": 2,
    "subtema": "b02-s02",
@@ -3693,21 +3567,6 @@
    ]
   },
   {
-   "id": "p02-029",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "regla",
-   "texto": "El permiso A2 también puede obtenerlo el titular de un A1 con al menos dos años de experiencia que supere la prueba práctica o la formación que la sustituya, sin repetir la prueba teórica.",
-   "norma": "RGCOND",
-   "articulo": "art. 5.3",
-   "cifras": [],
-   "doble": false,
-   "materias": [
-    10
-   ],
-   "nota": "Detalle de motocicletas; interés secundario para el B."
-  },
-  {
    "id": "p02-030",
    "bloque": 2,
    "subtema": "b02-s02",
@@ -3717,76 +3576,6 @@
    "articulo": "art. 4.2",
    "cifras": [
     "b02.permiso.b.edad"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ]
-  },
-  {
-   "id": "p02-032",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "cifra",
-   "texto": "El permiso C1 se obtiene a los 18 años y autoriza automóviles de más de 3.500 kg y hasta 7.500 kg de masa máxima autorizada, con un máximo de ocho pasajeros además del conductor.",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2",
-   "cifras": [
-    "b02.permiso.c1.edad",
-    "b02.permiso.c1.mma_max",
-    "b02.permiso.b.mma_max"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ],
-   "nota": "Pueden llevar un remolque de hasta 750 kg de MMA."
-  },
-  {
-   "id": "p02-034",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "cifra",
-   "texto": "El permiso C, que autoriza automóviles de más de 3.500 kg de masa máxima autorizada sin límite superior y con no más de ocho pasajeros, se obtiene con carácter general a los 21 años.",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2",
-   "cifras": [
-    "b02.permiso.c.edad",
-    "b02.permiso.b.mma_max"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ]
-  },
-  {
-   "id": "p02-037",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "cifra",
-   "texto": "El permiso D1 se obtiene con carácter general a los 21 años y autoriza automóviles para no más de 16 pasajeros además del conductor y de hasta 8 metros de longitud.",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2",
-   "cifras": [
-    "b02.permiso.d1.edad",
-    "b02.permiso.d1.pasajeros_max",
-    "b02.permiso.d1.longitud_max"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ]
-  },
-  {
-   "id": "p02-039",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "cifra",
-   "texto": "El permiso D, que autoriza automóviles construidos para transportar más de ocho pasajeros además del conductor, se obtiene con carácter general a los 24 años.",
-   "norma": "RGCOND",
-   "articulo": "art. 4.2",
-   "cifras": [
-    "b02.permiso.d.edad"
    ],
    "doble": true,
    "materias": [
@@ -3808,21 +3597,6 @@
    ]
   },
   {
-   "id": "p02-045",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "regla",
-   "texto": "Obtener el permiso A1 implica la concesión del AM, y obtener el A2 implica la concesión del A1.",
-   "norma": "RGCOND",
-   "articulo": "art. 5.2.a) y b)",
-   "cifras": [],
-   "doble": false,
-   "materias": [
-    10
-   ],
-   "nota": "La DGT resume: el A permite conducir lo que autorizan A2, A1 y AM; el A2, lo de A1 y AM; el A1, lo del AM (web/...clases_de_permisos_de_conducir.md)."
-  },
-  {
    "id": "p02-049",
    "bloque": 2,
    "subtema": "b02-s02",
@@ -3832,22 +3606,6 @@
    "articulo": "art. 6.1.a)",
    "cifras": [
     "b02.licencia.vmr.edad"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ]
-  },
-  {
-   "id": "p02-050",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "excepcion",
-   "texto": "La licencia para vehículos para personas de movilidad reducida no permite llevar pasajeros hasta que el titular cumple 16 años.",
-   "norma": "RGCOND",
-   "articulo": "art. 6.1.a)",
-   "cifras": [
-    "b02.licencia.vmr.pasajeros_edad"
    ],
    "doble": true,
    "materias": [
@@ -3868,22 +3626,6 @@
     10
    ],
    "nota": "El art. 4.2 incluye también estos vehículos entre los que autoriza el permiso AM."
-  },
-  {
-   "id": "p02-052",
-   "bloque": 2,
-   "subtema": "b02-s02",
-   "tipo": "cifra",
-   "texto": "La licencia para conducir vehículos especiales agrícolas autopropulsados se puede obtener a los 16 años cumplidos.",
-   "norma": "RGCOND",
-   "articulo": "art. 6.1.b)",
-   "cifras": [
-    "b02.licencia.agricola.edad"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ]
   },
   {
    "id": "p02-056",
@@ -4301,24 +4043,6 @@
    "articulo": "art. 12.2",
    "cifras": [
     "b02.vigencia.grupo1.desde_65",
-    "b02.vigencia.edad_corte"
-   ],
-   "doble": true,
-   "materias": [
-    10
-   ]
-  },
-  {
-   "id": "p02-119",
-   "bloque": 2,
-   "subtema": "b02-s05",
-   "tipo": "cifra",
-   "texto": "Los permisos de las clases C1, C, D1 y D y sus variantes con remolque tienen una vigencia de 5 años hasta los 65 años y de 3 años a partir de esa edad.",
-   "norma": "RGCOND",
-   "articulo": "art. 12.1",
-   "cifras": [
-    "b02.vigencia.grupo2.hasta_65",
-    "b02.vigencia.grupo2.desde_65",
     "b02.vigencia.edad_corte"
    ],
    "doble": true,
@@ -18978,35 +18702,6 @@
    ]
   },
   {
-   "id": "p07-033",
-   "bloque": 7,
-   "subtema": "b07-s02",
-   "tipo": "obligacion",
-   "texto": "El conductor de un transporte colectivo debe parar y arrancar sin sacudidas, lo más cerca posible del borde derecho de la calzada, velar por la seguridad de los viajeros también al subir y bajar, e impedir la entrada o hacer salir a los que incumplan sus prohibiciones.",
-   "norma": "RGC",
-   "articulo": "art. 11.1 y 11.2",
-   "cifras": [],
-   "doble": false,
-   "materias": [
-    12,
-    9
-   ]
-  },
-  {
-   "id": "p07-035",
-   "bloque": 7,
-   "subtema": "b07-s02",
-   "tipo": "prohibicion",
-   "texto": "A los viajeros de un transporte público colectivo se les prohíbe distraer al conductor, entrar o salir por lugares indebidos, entrar cuando está completo, dificultar el paso, desatender las instrucciones y llevar objetos peligrosos o animales, salvo que haya lugar para estos o se trate del perro guía de una persona invidente.",
-   "norma": "RGC",
-   "articulo": "art. 11.2",
-   "cifras": [],
-   "doble": false,
-   "materias": [
-    12
-   ]
-  },
-  {
    "id": "p07-040",
    "bloque": 7,
    "subtema": "b07-s02",
@@ -25089,21 +24784,6 @@
    "materias": [
     1
    ]
-  },
-  {
-   "id": "p08-235",
-   "bloque": 8,
-   "subtema": "b08-s11",
-   "tipo": "obligacion",
-   "texto": "El personal sanitario está obligado en todo caso a obtener las muestras, enviarlas al laboratorio y dar cuenta del resultado a la autoridad judicial, a Tráfico y, cuando proceda, a las autoridades municipales.",
-   "norma": "RGC",
-   "articulo": "art. 26.1",
-   "cifras": [],
-   "doble": false,
-   "materias": [
-    1
-   ],
-   "nota": "LSV art. 14.5, párrafo segundo: dar cuenta al Jefe de Tráfico de la provincia o a la autoridad autonómica o municipal competente."
   },
   {
    "id": "p08-240",

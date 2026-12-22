@@ -56,7 +56,7 @@ export async function componer(desc) {
     case 'apartado': {
       const set = new Set(x.pregDeApartado(desc.apartado));
       const a = x.aptPorId.get(desc.apartado);
-      return { titulo: a ? a.titulo : 'Preguntas del apartado', ids: elegir(x.preg.filter((q) => set.has(q.id)), desc.n || 10), volver: `#/temario/${desc.apartado}`, vacio: 'Este apartado no tiene preguntas.' };
+      return { titulo: a ? a.titulo : 'Preguntas del apartado', ids: elegir(x.pregTodas.filter((q) => set.has(q.id)), desc.n || 10), volver: `#/temario/${desc.apartado}`, vacio: 'Este apartado no tiene preguntas.' };
     }
     case 'rapido': return { titulo: 'Test rápido', ids: elegir(x.preg, 5), volver: '#/' };
     case 'fallos': {
@@ -94,6 +94,7 @@ export function abandonar() { TEST = null; persistir(); }
 export function pintarPregunta(q, { elegida = null, corregir = false, alElegir = null, sen = null } = {}) {
   const cont = h('div', { class: 'pregunta' });
   if (q.senal && sen) { const s = sen.porId.get(q.senal); if (s && s.svg) anade(cont, h('div', { class: 'senal-preg', html: s.svg, role: 'img', 'aria-label': 'Señal a la que se refiere la pregunta' })); }
+  if (q.imagen) anade(cont, h('img', { class: 'imagen-preg', src: q.imagen, alt: 'Imagen de la pregunta' }));
   anade(cont, h('p', { class: 'enunciado' }, q.enunciado));
   anade(cont, h('div', { class: 'opciones', role: 'group', 'aria-label': 'Respuestas' }, q.opciones.map((t, i) => {
     let cls = 'opcion';
@@ -112,8 +113,9 @@ export function pintarExplicacion(q, x, { elegida, extra = null } = {}) {
   const apt = x.apartadoDePregunta(q.id);
   return h('div', { class: 'explica ' + (ok ? 'ok' : 'mal') },
     h('div', { class: 'veredicto' }, ok ? 'Correcto' : `${sinResp ? 'Sin responder' : 'Incorrecto'}. La respuesta correcta es la ${'ABC'[q.correcta]}.`),
-    h('p', null, q.explicacion),
-    h('p', { class: 'articulos' }, q.norma),
+    q.aviso ? h('p', null, chip('Ojo', 'duda'), ' ', q.aviso) : null,
+    q.explicacion ? h('p', null, q.explicacion) : null,
+    q.norma ? h('p', { class: 'articulos' }, q.norma) : null,
     extra,
     h('div', { class: 'fila envuelve' },
       apt ? h('button', { class: 'btn chico', type: 'button', onclick: () => modalApartado(apt) }, h('span', { html: ico.libro, style: 'display:contents' }), 'Ver en el temario') : null,

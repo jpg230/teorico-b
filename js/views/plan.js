@@ -23,7 +23,7 @@ export async function render(cont) {
         h('p', { class: 'tenue' }, p.hoyEs ? 'Repasa tus fallos con calma y descansa.' : 'Si tienes una fecha nueva, cámbiala abajo.')), formulario);
       return;
     }
-    const sigApt = x.apartados.find((a) => !e.leidos[a.id]);
+    const sigApt = x.leer.find((a) => !e.leidos[a.id]);
     const sinVer = x.preg.filter((q) => !(e.preg[q.id] && e.preg[q.id].n));
     // Bloque con más preguntas sin ver, para proponer por dónde seguir
     const cuenta = new Map(); for (const q of sinVer) cuenta.set(q.bloque, (cuenta.get(q.bloque) || 0) + 1);

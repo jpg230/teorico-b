@@ -1,5 +1,8 @@
 // Carga perezosa del contenido (/data). Cada fichero se pide una sola vez y se guarda en memoria.
 
+import { st } from './store.js';
+import { paquete } from './oficiales.js';
+
 const cache = new Map();
 export function json(ruta) {
   if (!cache.has(ruta)) {
@@ -29,6 +32,14 @@ export async function indice() {
   // Preguntas de un apartado: las que cubren alguno de sus puntos
   x.pregDeApartado = (id) => { const a = x.aptPorId.get(id); if (!a) return []; const s = new Set(); for (const pt of a.puntos) for (const q of x.pregDePunto.get(pt) || []) s.add(q); return [...s]; };
   x.apartadoDePregunta = (qid) => { const p = x.pregPorId.get(qid); if (!p) return null; for (const pt of p.puntos) { const a = x.aptDePunto.get(pt); if (a) return a; } return null; };
+  // Ampliación: detalle que difícilmente se pregunta. Se ve en el temario, pero no entra en test ni en el progreso salvo que se active en Ajustes.
+  x.ampliacion = new Set(b.ampliacion || []);
+  for (const a of x.apartados) a.ampliacion = a.puntos.length > 0 && a.puntos.every((p) => x.ampliacion.has(p));
+  x.pregTodas = x.preg;
+  x.conAmpliacion = !!(st().ajustes || {}).ampliacion;
+  x.cuenta = (p) => x.conAmpliacion || !x.ampliacion.has(p);
+  x.leer = x.apartados.filter((a) => x.conAmpliacion || !a.ampliacion);
+  if (!x.conAmpliacion) { x.preg = x.preg.filter((q) => q.puntos.some(x.cuenta)); x.puntos = x.puntos.filter(x.cuenta); }
   IDX = x;
   return x;
 }
@@ -49,7 +60,8 @@ export async function preguntas(ids) {
   const x = await indice();
   const bloques = new Set(ids.map((id) => (x.pregPorId.get(id) || {}).bloque).filter(Boolean));
   const mapas = new Map(); await Promise.all([...bloques].map(async (n) => mapas.set(n, await banco(n))));
-  return ids.map((id) => { const p = x.pregPorId.get(id); return p ? mapas.get(p.bloque).get(id) : null; }).filter(Boolean);
+  const of = ids.some((id) => id.startsWith('of:')) ? await paquete() : null;
+  return ids.map((id) => { if (id.startsWith('of:')) return of ? of.porId.get(id) : null; const p = x.pregPorId.get(id); return p ? mapas.get(p.bloque).get(id) : null; }).filter(Boolean);
 }
 
 let SEN = null;
