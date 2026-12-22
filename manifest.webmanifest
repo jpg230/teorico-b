@@ -1,0 +1,25 @@
+{
+  "name": "Teórico B · Examen de conducir",
+  "short_name": "Teórico B",
+  "description": "Prepara por tu cuenta el examen teórico del permiso B (DGT, España): temario completo, test, simulacros y señales. Funciona sin conexión.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14324f",
+  "theme_color": "#14324f",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Simulacro de examen", "short_name": "Simulacro", "url": "./#/simulacro", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Repasar mis fallos", "short_name": "Fallos", "url": "./#/fallos", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,1743 @@
+{
+ "P-1": {
+  "falsas": [
+   "P-1a",
+   "P-2"
+  ]
+ },
+ "P-3": {
+  "falsas": [
+   "La carretera está cortada más adelante :: Ese aviso no lo da esta señal: los tres círculos de colores representan un semáforo.",
+   "Hay un paso a nivel con luces rojas intermitentes :: El paso a nivel se anuncia con P-7 o P-8; aquí se representa un semáforo de tres luces."
+  ]
+ },
+ "P-4": {
+  "falsas": [
+   "P-35",
+   "Tramo en el que se debe cambiar de sentido :: No anuncia un cambio de sentido, sino una glorieta en la que se circula según indican las flechas."
+  ]
+ },
+ "P-5": {
+  "falsas": [
+   "P-27",
+   "P-15b"
+  ]
+ },
+ "P-6": {
+  "falsas": [
+   "P-8",
+   "S-20"
+  ]
+ },
+ "P-8": {
+  "falsas": [
+   "P-7",
+   "P-6"
+  ]
+ },
+ "P-11": {
+  "falsas": [
+   "P-11a",
+   "P-7"
+  ]
+ },
+ "P-11a": {
+  "falsas": [
+   "P-11",
+   "P-7"
+  ]
+ },
+ "P-12": {
+  "falsas": [
+   "P-29",
+   "Zona de vuelo de aves :: Los animales se anuncian con las señales P-23 y P-24; aquí se representa un avión."
+  ]
+ },
+ "P-15": {
+  "falsas": [
+   "P-15a",
+   "P-15b"
+  ]
+ },
+ "P-15a": {
+  "falsas": [
+   "P-15b",
+   "P-15"
+  ]
+ },
+ "P-15b": {
+  "falsas": [
+   "P-15a",
+   "P-15"
+  ]
+ },
+ "P-1e": {
+  "falsas": [
+   "P-1",
+   "P-35"
+  ]
+ },
+ "P-16a": {
+  "falsas": [
+   "P-16b",
+   "P-26"
+  ]
+ },
+ "P-16b": {
+  "falsas": [
+   "P-16a",
+   "P-26"
+  ]
+ },
+ "P-18": {
+  "falsas": [
+   "P-26",
+   "P-28"
+  ]
+ },
+ "P-19": {
+  "falsas": [
+   "P-28",
+   "P-34"
+  ]
+ },
+ "P-20a": {
+  "falsas": [
+   "P-20b",
+   "P-20c"
+  ]
+ },
+ "P-20b": {
+  "falsas": [
+   "P-20a",
+   "P-21b"
+  ]
+ },
+ "P-20c": {
+  "falsas": [
+   "P-20a",
+   "P-22a"
+  ]
+ },
+ "P-21a": {
+  "falsas": [
+   "P-20b",
+   "P-21b"
+  ]
+ },
+ "P-21b": {
+  "falsas": [
+   "P-20b",
+   "P-21a"
+  ]
+ },
+ "P-22b": {
+  "falsas": [
+   "P-22a",
+   "P-20c"
+  ]
+ },
+ "P-22a": {
+  "falsas": [
+   "P-22b",
+   "P-20a"
+  ]
+ },
+ "P-24": {
+  "falsas": [
+   "P-23",
+   "P-24a"
+  ]
+ },
+ "P-25": {
+  "falsas": [
+   "P-35",
+   "P-17"
+  ]
+ },
+ "P-26": {
+  "falsas": [
+   "P-28",
+   "P-30"
+  ]
+ },
+ "P-27": {
+  "falsas": [
+   "P-5",
+   "P-30"
+  ]
+ },
+ "P-28": {
+  "falsas": [
+   "P-26",
+   "P-19"
+  ]
+ },
+ "P-29": {
+  "falsas": [
+   "P-33",
+   "P-12"
+  ]
+ },
+ "P-30": {
+  "falsas": [
+   "P-15",
+   "P-26"
+  ]
+ },
+ "P-31": {
+  "falsas": [
+   "P-32",
+   "P-35"
+  ]
+ },
+ "P-32": {
+  "falsas": [
+   "P-31",
+   "P-30"
+  ]
+ },
+ "P-33": {
+  "falsas": [
+   "P-29",
+   "P-34"
+  ]
+ },
+ "P-34": {
+  "falsas": [
+   "P-19",
+   "P-33"
+  ]
+ },
+ "P-35": {
+  "falsas": [
+   "P-25",
+   "P-1e"
+  ]
+ },
+ "P-50": {
+  "falsas": [
+   "P-32",
+   "P-33"
+  ]
+ },
+ "R-1": {
+  "falsas": [
+   "R-2",
+   "R-3"
+  ]
+ },
+ "R-2": {
+  "falsas": [
+   "R-1",
+   "R-200"
+  ]
+ },
+ "R-3": {
+  "falsas": [
+   "R-4",
+   "R-6"
+  ]
+ },
+ "R-4": {
+  "falsas": [
+   "R-3",
+   "R-1"
+  ]
+ },
+ "R-5": {
+  "falsas": [
+   "R-6",
+   "P-25"
+  ]
+ },
+ "R-6": {
+  "falsas": [
+   "R-5",
+   "R-3"
+  ]
+ },
+ "R-100": {
+  "falsas": [
+   "R-101",
+   "R-102"
+  ]
+ },
+ "R-101": {
+  "falsas": [
+   "R-100",
+   "R-200"
+  ]
+ },
+ "R-102": {
+  "falsas": [
+   "R-103",
+   "R-104"
+  ]
+ },
+ "R-103": {
+  "falsas": [
+   "R-102",
+   "R-106"
+  ]
+ },
+ "R-104": {
+  "falsas": [
+   "R-105",
+   "R-114"
+  ]
+ },
+ "R-105": {
+  "falsas": [
+   "R-104",
+   "R-114"
+  ]
+ },
+ "R-111": {
+  "falsas": [
+   "R-113",
+   "R-106"
+  ]
+ },
+ "R-114": {
+  "falsas": [
+   "R-118",
+   "R-105"
+  ]
+ },
+ "R-116": {
+  "falsas": [
+   "R-117",
+   "R-115"
+  ]
+ },
+ "R-118": {
+  "falsas": [
+   "R-114",
+   "R-119"
+  ]
+ },
+ "R-119": {
+  "falsas": [
+   "R-118",
+   "R-114"
+  ]
+ },
+ "R-106": {
+  "falsas": [
+   "R-107",
+   "R-108"
+  ]
+ },
+ "R-200": {
+  "falsas": [
+   "R-101",
+   "R-2"
+  ]
+ },
+ "R-201": {
+  "falsas": [
+   "R-202",
+   "R-107"
+  ]
+ },
+ "R-202": {
+  "falsas": [
+   "R-201",
+   "R-203"
+  ]
+ },
+ "R-300": {
+  "falsas": [
+   "R-203",
+   "R-204"
+  ]
+ },
+ "R-301": {
+  "falsas": [
+   "R-411",
+   "S-7"
+  ]
+ },
+ "R-303": {
+  "falsas": [
+   "R-302",
+   "R-304"
+  ]
+ },
+ "R-304": {
+  "falsas": [
+   "R-303",
+   "R-302"
+  ]
+ },
+ "R-307": {
+  "falsas": [
+   "R-308",
+   "R-100"
+  ]
+ },
+ "R-308": {
+  "falsas": [
+   "R-307",
+   "R-309"
+  ]
+ },
+ "R-308c": {
+  "falsas": [
+   "R-308d",
+   "R-308"
+  ]
+ },
+ "R-308d": {
+  "falsas": [
+   "R-308c",
+   "R-308"
+  ]
+ },
+ "R-308e": {
+  "falsas": [
+   "R-307",
+   "R-309"
+  ]
+ },
+ "R-309": {
+  "falsas": [
+   "R-308",
+   "R-307"
+  ]
+ },
+ "R-310": {
+  "falsas": [
+   "S-24",
+   "Zona de silencio obligatorio también para la radio del vehículo :: La señal solo se refiere a las advertencias acústicas, no al sonido interior del vehículo."
+  ]
+ },
+ "R-402": {
+  "falsas": [
+   "P-4",
+   "R-400d"
+  ]
+ },
+ "R-411": {
+  "falsas": [
+   "R-301",
+   "S-7"
+  ]
+ },
+ "R-412": {
+  "falsas": [
+   "R-412b",
+   "P-34"
+  ]
+ },
+ "R-412b": {
+  "falsas": [
+   "R-412",
+   "P-34"
+  ]
+ },
+ "R-413": {
+  "falsas": [
+   "S-24",
+   "Obligación de encender la luz de largo alcance :: Obliga a usar al menos el alumbrado de corto alcance o cruce, no el de carretera."
+  ]
+ },
+ "R-417": {
+  "falsas": [
+   "Puesto de control de sistemas de retención :: No anuncia un control: recuerda una obligación.",
+   "Uso obligatorio de sistemas de retención infantil :: La señal se refiere al cinturón de seguridad."
+  ]
+ },
+ "R-418": {
+  "falsas": [
+   "S-32",
+   "R-200"
+  ]
+ },
+ "R-419": {
+  "falsas": [
+   "R-111",
+   "R-408"
+  ]
+ },
+ "R-422": {
+  "falsas": [
+   "R-410",
+   "R-407a"
+  ]
+ },
+ "R-500": {
+  "falsas": [
+   "R-501",
+   "R-504"
+  ]
+ },
+ "R-503": {
+  "falsas": [
+   "R-502",
+   "R-501"
+  ]
+ },
+ "R-504": {
+  "falsas": [
+   "R-500",
+   "R-506"
+  ]
+ },
+ "S-1": {
+  "falsas": [
+   "S-1a",
+   "S-3"
+  ]
+ },
+ "S-1a": {
+  "falsas": [
+   "S-1",
+   "S-1b"
+  ]
+ },
+ "S-1b": {
+  "falsas": [
+   "S-1a",
+   "S-1c"
+  ]
+ },
+ "S-1c": {
+  "falsas": [
+   "S-1b",
+   "S-1a"
+  ]
+ },
+ "S-2b": {
+  "falsas": [
+   "S-2c",
+   "S-2a"
+  ]
+ },
+ "S-2c": {
+  "falsas": [
+   "S-2b",
+   "S-2a"
+  ]
+ },
+ "S-3": {
+  "falsas": [
+   "S-1a",
+   "R-404"
+  ]
+ },
+ "S-4": {
+  "falsas": [
+   "S-3",
+   "R-507"
+  ]
+ },
+ "S-5": {
+  "falsas": [
+   "S-34a",
+   "S-24"
+  ]
+ },
+ "S-7": {
+  "falsas": [
+   "R-301",
+   "R-411"
+  ]
+ },
+ "S-8": {
+  "falsas": [
+   "R-501",
+   "S-7"
+  ]
+ },
+ "S-9": {
+  "falsas": [
+   "S-10",
+   "S-7"
+  ]
+ },
+ "S-10": {
+  "falsas": [
+   "S-9",
+   "S-8"
+  ]
+ },
+ "S-14a": {
+  "falsas": [
+   "S-14b",
+   "S-13"
+  ]
+ },
+ "S-15a": {
+  "falsas": [
+   "R-101",
+   "S-15e"
+  ]
+ },
+ "S-15e": {
+  "falsas": [
+   "S-15a",
+   "S-41"
+  ]
+ },
+ "S-16": {
+  "falsas": [
+   "S-34",
+   "S-2a"
+  ]
+ },
+ "S-17": {
+  "falsas": [
+   "S-17a",
+   "S-34"
+  ]
+ },
+ "S-17a": {
+  "falsas": [
+   "S-17",
+   "R-309"
+  ]
+ },
+ "S-18": {
+  "falsas": [
+   "S-19",
+   "S-17"
+  ]
+ },
+ "S-21": {
+  "falsas": [
+   "S-22",
+   "Puestos de la Guardia Civil de Tráfico en montaña :: La señal informa de si se puede transitar por el puerto o tramo, no de puestos de vigilancia."
+  ]
+ },
+ "S-22": {
+  "falsas": [
+   "S-25",
+   "R-304"
+  ]
+ },
+ "S-25": {
+  "falsas": [
+   "S-22",
+   "S-16"
+  ]
+ },
+ "S-23": {
+  "falsas": [
+   "S-27",
+   "S-17a"
+  ]
+ },
+ "S-24": {
+  "falsas": [
+   "R-413",
+   "S-8"
+  ]
+ },
+ "S-27": {
+  "falsas": [
+   "S-23",
+   "S-34"
+  ]
+ },
+ "S-32": {
+  "falsas": [
+   "R-418",
+   "S-18"
+  ]
+ },
+ "S-33": {
+  "falsas": [
+   "S-41",
+   "S-30a"
+  ]
+ },
+ "S-34": {
+  "falsas": [
+   "S-34a",
+   "S-16"
+  ]
+ },
+ "S-34a": {
+  "falsas": [
+   "S-34",
+   "S-27"
+  ]
+ },
+ "S-49": {
+  "falsas": [
+   "R-405",
+   "S-35"
+  ]
+ },
+ "S-28": {
+  "falsas": [
+   "S-47",
+   "S-30a"
+  ]
+ },
+ "S-47": {
+  "falsas": [
+   "S-28",
+   "S-30a"
+  ]
+ },
+ "S-35": {
+  "falsas": [
+   "R-407a",
+   "S-45"
+  ]
+ },
+ "S-30a": {
+  "falsas": [
+   "S-28",
+   "S-13"
+  ]
+ },
+ "S-19": {
+  "falsas": [
+   "S-20",
+   "S-18"
+  ]
+ },
+ "S-41": {
+  "falsas": [
+   "S-43",
+   "S-46"
+  ]
+ },
+ "S-43": {
+  "falsas": [
+   "S-41",
+   "S-46"
+  ]
+ },
+ "R-400a": {
+  "nombre": "Sentido obligatorio hacia la derecha",
+  "falsas": [
+   "R-400b",
+   "R-401a"
+  ]
+ },
+ "R-400b": {
+  "nombre": "Sentido obligatorio hacia la izquierda",
+  "falsas": [
+   "R-400a",
+   "R-401b"
+  ]
+ },
+ "R-400c": {
+  "nombre": "Sentido obligatorio recto",
+  "falsas": [
+   "S-11",
+   "R-403a"
+  ]
+ },
+ "R-400d": {
+  "nombre": "Sentido obligatorio: girar a la derecha",
+  "falsas": [
+   "R-403a",
+   "R-400e"
+  ]
+ },
+ "R-400e": {
+  "nombre": "Sentido obligatorio: girar a la izquierda",
+  "falsas": [
+   "R-403b",
+   "R-400d"
+  ]
+ },
+ "R-401a": {
+  "nombre": "Paso obligatorio por la derecha del refugio, la isleta o el obstáculo",
+  "falsas": [
+   "R-401b",
+   "R-400a"
+  ]
+ },
+ "R-401b": {
+  "nombre": "Paso obligatorio por la izquierda del refugio, la isleta o el obstáculo",
+  "falsas": [
+   "R-401a",
+   "R-400b"
+  ]
+ },
+ "R-401c": {
+  "nombre": "Paso obligatorio por uno u otro lado del refugio, la isleta o el obstáculo",
+  "falsas": [
+   "R-401a",
+   "R-403c"
+  ]
+ },
+ "R-403a": {
+  "nombre": "Únicas direcciones y sentidos permitidos: recto o a la derecha",
+  "falsas": [
+   "R-403c",
+   "R-400d"
+  ]
+ },
+ "R-403b": {
+  "nombre": "Únicas direcciones y sentidos permitidos: recto o a la izquierda",
+  "falsas": [
+   "R-403c",
+   "R-400e"
+  ]
+ },
+ "R-403c": {
+  "nombre": "Única dirección y sentidos permitidos: a la izquierda o a la derecha",
+  "falsas": [
+   "R-401c",
+   "R-403a"
+  ]
+ },
+ "S-12a": {
+  "nombre": "Tramo de calzada de sentido único hacia la derecha",
+  "falsas": [
+   "S-12b",
+   "R-400a"
+  ]
+ },
+ "S-12b": {
+  "nombre": "Tramo de calzada de sentido único hacia la izquierda",
+  "falsas": [
+   "S-12a",
+   "R-400b"
+  ]
+ },
+ "S-15b": {
+  "nombre": "Preseñalización de calzada sin salida a la izquierda",
+  "falsas": [
+   "S-15a",
+   "R-303"
+  ]
+ },
+ "S-15c": {
+  "nombre": "Preseñalización de calzada sin salida en el ramal oblicuo de la izquierda",
+  "falsas": [
+   "S-15a",
+   "S-16"
+  ]
+ },
+ "S-15d": {
+  "nombre": "Preseñalización de calzada sin salida de frente, pasado el cruce",
+  "falsas": [
+   "S-15a",
+   "R-101"
+  ]
+ },
+ "R-307b": {
+  "nombre": "Prohibido parar y estacionar desde la señal, en el sentido de la flecha",
+  "falsas": [
+   "R-307a",
+   "R-308g"
+  ]
+ },
+ "R-307c": {
+  "nombre": "Prohibido parar y estacionar desde la señal, en el sentido de la flecha",
+  "falsas": [
+   "R-307a",
+   "R-308h"
+  ]
+ },
+ "R-308g": {
+  "nombre": "Prohibido estacionar desde la señal, en el sentido de la flecha",
+  "falsas": [
+   "R-308f",
+   "R-307b"
+  ]
+ },
+ "R-308h": {
+  "nombre": "Prohibido estacionar desde la señal, en el sentido de la flecha",
+  "falsas": [
+   "R-308f",
+   "R-307c"
+  ]
+ },
+ "R-307a": {
+  "falsas": [
+   "R-308f",
+   "R-307b"
+  ]
+ },
+ "R-308f": {
+  "falsas": [
+   "R-307a",
+   "R-308g"
+  ]
+ },
+ "S-50a": {
+  "nombre": "Se añade un carril por la izquierda, y el señalado exige circular al menos a la velocidad indicada",
+  "falsas": [
+   "Se añade un carril y la cifra es la velocidad máxima del carril señalado :: La cifra sobre fondo azul es una velocidad mínima; la máxima va en blanco con borde rojo.",
+   "S-50b"
+  ]
+ },
+ "S-50b": {
+  "nombre": "Se añade un carril por la derecha, y el señalado exige circular al menos a la velocidad indicada",
+  "falsas": [
+   "Se añade un carril y la cifra es la velocidad máxima del carril señalado :: La cifra sobre fondo azul es una velocidad mínima; la máxima va en blanco con borde rojo.",
+   "S-50a"
+  ]
+ },
+ "S-50c": {
+  "nombre": "En calzada de sentido único se añade un carril por la derecha, y los señalados exigen circular al menos a la velocidad indicada",
+  "falsas": [
+   "Se añade un carril y la cifra es la velocidad máxima del carril señalado :: La cifra sobre fondo azul es una velocidad mínima; la máxima va en blanco con borde rojo.",
+   "S-52"
+  ]
+ },
+ "S-50d": {
+  "nombre": "En calzada de doble sentido, el carril señalado exige circular al menos a la velocidad indicada",
+  "falsas": [
+   "La cifra es la velocidad máxima permitida en el carril señalado :: La cifra sobre fondo azul es una velocidad mínima; la máxima va en blanco con borde rojo.",
+   "La cifra es solo una velocidad aconsejada para el carril señalado :: La velocidad aconsejada va en una señal cuadrada; el círculo azul obliga a alcanzar esa velocidad mínima."
+  ]
+ },
+ "S-50e": {
+  "nombre": "En calzada de sentido único, los dos carriles señalados exigen circular al menos a la velocidad indicada",
+  "falsas": [
+   "La cifra es la velocidad máxima permitida en el carril señalado :: La cifra sobre fondo azul es una velocidad mínima; la máxima va en blanco con borde rojo.",
+   "La cifra es solo una velocidad aconsejada para el carril señalado :: La velocidad aconsejada va en una señal cuadrada; el círculo azul obliga a alcanzar esa velocidad mínima."
+  ]
+ },
+ "S-52": {
+  "nombre": "Desaparece el carril derecho en una calzada de tres carriles de sentido único",
+  "falsas": [
+   "S-52e",
+   "S-53b"
+  ]
+ },
+ "S-52a": {
+  "nombre": "Desaparece el carril derecho en una calzada de doble sentido con dos carriles en tu sentido",
+  "falsas": [
+   "S-52b",
+   "S-53"
+  ]
+ },
+ "S-52b": {
+  "nombre": "Desaparece el carril izquierdo en una calzada de doble sentido con dos carriles en tu sentido",
+  "falsas": [
+   "S-52a",
+   "S-70a"
+  ]
+ },
+ "S-52c": {
+  "nombre": "Desaparece el carril derecho en una calzada de dos carriles de sentido único",
+  "falsas": [
+   "S-52d",
+   "S-53"
+  ]
+ },
+ "S-52d": {
+  "nombre": "Desaparece el carril izquierdo en una calzada de dos carriles de sentido único",
+  "falsas": [
+   "S-52c",
+   "S-70a"
+  ]
+ },
+ "S-52e": {
+  "nombre": "Desaparece el carril izquierdo en una calzada de tres carriles de sentido único",
+  "falsas": [
+   "S-52",
+   "S-72a"
+  ]
+ },
+ "S-52f": {
+  "nombre": "Desaparece el carril izquierdo en una calzada de cuatro carriles de sentido único",
+  "falsas": [
+   "S-52g",
+   "S-62a"
+  ]
+ },
+ "S-52g": {
+  "nombre": "Desaparece el carril derecho en una calzada de cuatro carriles de sentido único",
+  "falsas": [
+   "S-52f",
+   "S-62b"
+  ]
+ },
+ "S-51a": {
+  "falsas": [
+   "S-51b",
+   "Carril en el que se recomienda circular a los vehículos representados :: No es una recomendación: el carril queda reservado a esos vehículos."
+  ]
+ },
+ "S-51b": {
+  "falsas": [
+   "S-51a",
+   "Carril reservado para turismos, con independencia de cuántos viajen :: Lo que cuenta es el número de ocupantes que indica la cifra."
+  ]
+ },
+ "S-53": {
+  "falsas": [
+   "S-70b",
+   "S-52c"
+  ]
+ },
+ "S-53a": {
+  "falsas": [
+   "S-53c",
+   "Paso de uno a dos carriles de circulación con especificación de la velocidad aconsejada en cada uno de ellos :: Las cifras van en círculo blanco con borde rojo: son velocidades máximas."
+  ]
+ },
+ "S-53b": {
+  "falsas": [
+   "S-71b",
+   "S-52"
+  ]
+ },
+ "S-53c": {
+  "falsas": [
+   "S-53a",
+   "S-53b"
+  ]
+ },
+ "S-60a": {
+  "falsas": [
+   "S-60b",
+   "S-52d"
+  ]
+ },
+ "S-60b": {
+  "falsas": [
+   "S-60a",
+   "S-52c"
+  ]
+ },
+ "S-61a": {
+  "falsas": [
+   "S-61b",
+   "S-62a"
+  ]
+ },
+ "S-61b": {
+  "falsas": [
+   "S-61a",
+   "S-61c"
+  ]
+ },
+ "S-61c": {
+  "falsas": [
+   "S-61b",
+   "S-68"
+  ]
+ },
+ "S-62a": {
+  "falsas": [
+   "S-62b",
+   "S-63c"
+  ]
+ },
+ "S-62b": {
+  "falsas": [
+   "S-62a",
+   "S-63d"
+  ]
+ },
+ "S-63a": {
+  "nombre": "Bifurcación en calzada de cuatro carriles: dos van a la izquierda y dos a la derecha",
+  "falsas": [
+   "S-63b",
+   "S-63c"
+  ]
+ },
+ "S-63b": {
+  "nombre": "Bifurcación en calzada de tres carriles: el central se divide en dos",
+  "falsas": [
+   "S-63a",
+   "S-61b"
+  ]
+ },
+ "S-66": {
+  "falsas": [
+   "S-64b",
+   "Carril bici en el mismo sentido que el carril contiguo :: Las flechas del carril bici y del contiguo apuntan en sentidos opuestos."
+  ]
+ },
+ "S-68": {
+  "falsas": [
+   "S-61c",
+   "S-1c"
+  ]
+ },
+ "S-70a": {
+  "falsas": [
+   "S-70b",
+   "S-52d"
+  ]
+ },
+ "S-70b": {
+  "falsas": [
+   "S-70a",
+   "S-52c"
+  ]
+ },
+ "S-71a": {
+  "falsas": [
+   "S-71b",
+   "S-73a"
+  ]
+ },
+ "S-71b": {
+  "falsas": [
+   "S-71a",
+   "S-73b"
+  ]
+ },
+ "S-72a": {
+  "falsas": [
+   "S-72b",
+   "S-73a"
+  ]
+ },
+ "S-72b": {
+  "falsas": [
+   "S-72a",
+   "S-73b"
+  ]
+ },
+ "S-73a": {
+  "falsas": [
+   "S-73b",
+   "S-71a"
+  ]
+ },
+ "S-73b": {
+  "falsas": [
+   "S-73a",
+   "S-71b"
+  ]
+ },
+ "S-64a": {
+  "falsas": [
+   "S-65a",
+   "S-64b"
+  ]
+ },
+ "S-65a": {
+  "falsas": [
+   "S-64a",
+   "S-65b"
+  ]
+ },
+ "S-100": {
+  "falsas": [
+   "S-101",
+   "S-23"
+  ]
+ },
+ "S-101": {
+  "falsas": [
+   "S-100",
+   "S-23"
+  ]
+ },
+ "S-102": {
+  "falsas": [
+   "S-103",
+   "S-106"
+  ]
+ },
+ "S-103": {
+  "falsas": [
+   "S-102",
+   "S-106"
+  ]
+ },
+ "S-104": {
+  "falsas": [
+   "S-100",
+   "S-118"
+  ]
+ },
+ "S-105": {
+  "falsas": [
+   "S-105c",
+   "S-105e"
+  ]
+ },
+ "S-105b": {
+  "falsas": [
+   "S-105c",
+   "S-105d"
+  ]
+ },
+ "S-105d": {
+  "falsas": [
+   "S-105f",
+   "S-105b"
+  ]
+ },
+ "S-105e": {
+  "falsas": [
+   "S-105d",
+   "S-105"
+  ]
+ },
+ "S-105f": {
+  "falsas": [
+   "S-105d",
+   "S-105b"
+  ]
+ },
+ "S-105c": {
+  "falsas": [
+   "S-105b",
+   "S-105e"
+  ]
+ },
+ "S-106": {
+  "falsas": [
+   "S-103",
+   "S-105"
+  ]
+ },
+ "S-107": {
+  "falsas": [
+   "S-113",
+   "S-114"
+  ]
+ },
+ "S-108": {
+  "falsas": [
+   "S-112",
+   "S-105"
+  ]
+ },
+ "S-109": {
+  "falsas": [
+   "S-121",
+   "S-120"
+  ]
+ },
+ "S-110": {
+  "falsas": [
+   "S-117",
+   "S-111"
+  ]
+ },
+ "S-111": {
+  "falsas": [
+   "S-112",
+   "S-114"
+  ]
+ },
+ "S-112": {
+  "falsas": [
+   "S-111",
+   "S-114"
+  ]
+ },
+ "S-113": {
+  "falsas": [
+   "S-107",
+   "S-128"
+  ]
+ },
+ "S-114": {
+  "falsas": [
+   "S-111",
+   "S-123"
+  ]
+ },
+ "S-115": {
+  "falsas": [
+   "S-120",
+   "P-20b"
+  ]
+ },
+ "S-116": {
+  "falsas": [
+   "S-107",
+   "S-113"
+  ]
+ },
+ "S-117": {
+  "falsas": [
+   "S-110",
+   "S-107"
+  ]
+ },
+ "S-118": {
+  "falsas": [
+   "S-104",
+   "S-122"
+  ]
+ },
+ "S-119": {
+  "falsas": [
+   "S-108",
+   "S-120"
+  ]
+ },
+ "S-120": {
+  "falsas": [
+   "S-109",
+   "S-114"
+  ]
+ },
+ "S-121": {
+  "falsas": [
+   "S-109",
+   "S-118"
+  ]
+ },
+ "S-122": {
+  "falsas": [
+   "S-118",
+   "S-123"
+  ]
+ },
+ "S-123": {
+  "falsas": [
+   "S-114",
+   "S-17"
+  ]
+ },
+ "S-124": {
+  "falsas": [
+   "S-125",
+   "S-126"
+  ]
+ },
+ "S-128": {
+  "falsas": [
+   "S-113",
+   "S-105"
+  ]
+ },
+ "S-129": {
+  "falsas": [
+   "S-17",
+   "P-34"
+  ]
+ },
+ "S-800": {
+  "falsas": [
+   "S-810",
+   "S-840"
+  ]
+ },
+ "S-810": {
+  "falsas": [
+   "S-800",
+   "S-830"
+  ]
+ },
+ "S-840": {
+  "falsas": [
+   "S-800",
+   "R-2"
+  ]
+ },
+ "S-891": {
+  "falsas": [
+   "S-810",
+   "R-300"
+  ]
+ },
+ "S-880a": {
+  "falsas": [
+   "S-880b",
+   "S-880c"
+  ]
+ },
+ "S-880c": {
+  "falsas": [
+   "S-880a",
+   "S-880b"
+  ]
+ },
+ "S-880b": {
+  "falsas": [
+   "S-880a",
+   "S-880c"
+  ]
+ },
+ "S-880d": {
+  "falsas": [
+   "S-880f",
+   "S-880e"
+  ]
+ },
+ "S-880e": {
+  "falsas": [
+   "S-880f",
+   "S-880d"
+  ]
+ },
+ "S-820": {
+  "nombre": "Distancia en la que se aplica la prohibición, hacia la derecha",
+  "falsas": [
+   "S-821",
+   "S-830"
+  ]
+ },
+ "S-821": {
+  "nombre": "Distancia en la que se aplica la prohibición, hacia la izquierda",
+  "falsas": [
+   "S-820",
+   "S-830"
+  ]
+ },
+ "S-830": {
+  "nombre": "Distancias en las que se aplica la prohibición, a ambos lados",
+  "falsas": [
+   "S-820",
+   "S-810"
+  ]
+ },
+ "S-850": {
+  "nombre": "Itinerario con prioridad: lo marca el trazo grueso",
+  "falsas": [
+   "S-870a",
+   "Itinerario recomendado para los vehículos pesados :: El panel acompaña a la señal R-3 y solo informa de por dónde va la vía con prioridad."
+  ]
+ },
+ "S-851": {
+  "nombre": "Itinerario con prioridad: lo marca el trazo grueso",
+  "falsas": [
+   "S-840",
+   "Itinerario recomendado para los vehículos pesados :: El panel acompaña a la señal R-3 y solo informa de por dónde va la vía con prioridad."
+  ]
+ },
+ "S-852": {
+  "nombre": "Itinerario con prioridad: lo marca el trazo grueso",
+  "falsas": [
+   "S-870b",
+   "Itinerario recomendado para los vehículos pesados :: El panel acompaña a la señal R-3 y solo informa de por dónde va la vía con prioridad."
+  ]
+ },
+ "S-853": {
+  "nombre": "Itinerario con prioridad: lo marca el trazo grueso",
+  "falsas": [
+   "S-810",
+   "Itinerario recomendado para los vehículos pesados :: El panel acompaña a la señal R-3 y solo informa de por dónde va la vía con prioridad."
+  ]
+ },
+ "S-860": {
+  "nombre": "Panel genérico para cualquier aclaración o delimitación",
+  "falsas": [
+   "S-800",
+   "S-892"
+  ]
+ },
+ "S-870a": {
+  "nombre": "La señal de arriba solo se aplica en el ramal de salida hacia la derecha",
+  "falsas": [
+   "S-870b",
+   "S-820"
+  ]
+ },
+ "S-870b": {
+  "nombre": "La señal de arriba solo se aplica en el ramal de salida hacia la izquierda",
+  "falsas": [
+   "S-870a",
+   "S-821"
+  ]
+ },
+ "S-892": {
+  "falsas": [
+   "Zona con videovigilancia de los aparcamientos :: El panel avisa de que se vigila con medios automáticos el cumplimiento de la señal a la que acompaña.",
+   "Obligación de llevar cámara a bordo del vehículo :: No impone nada: informa de que se controla de forma automática la señal a la que acompaña."
+  ]
+ },
+ "S-980a": {
+  "nombre": "Salida de emergencia contigua, a la derecha",
+  "falsas": [
+   "S-980b",
+   "S-990a"
+  ]
+ },
+ "S-980b": {
+  "nombre": "Salida de emergencia contigua, a la izquierda",
+  "falsas": [
+   "S-980a",
+   "S-990b"
+  ]
+ },
+ "S-990a": {
+  "nombre": "Dirección y distancia de la salida de emergencia más cercana, hacia la derecha",
+  "falsas": [
+   "S-990b",
+   "S-980"
+  ]
+ },
+ "S-990b": {
+  "nombre": "Dirección y distancia de la salida de emergencia más cercana, hacia la izquierda",
+  "falsas": [
+   "S-990a",
+   "S-980"
+  ]
+ },
+ "S-400": {
+  "falsas": [
+   "S-410",
+   "S-430"
+  ]
+ },
+ "S-410": {
+  "falsas": [
+   "S-410a",
+   "S-420"
+  ]
+ },
+ "S-410a": {
+  "falsas": [
+   "S-410",
+   "S-400"
+  ]
+ },
+ "S-420": {
+  "falsas": [
+   "S-430",
+   "S-410"
+  ]
+ },
+ "S-430": {
+  "falsas": [
+   "S-420",
+   "S-440"
+  ]
+ },
+ "S-440": {
+  "falsas": [
+   "S-430",
+   "S-450"
+  ]
+ },
+ "S-450": {
+  "falsas": [
+   "S-440",
+   "S-420"
+  ]
+ },
+ "S-500": {
+  "falsas": [
+   "S-510",
+   "S-520"
+  ]
+ },
+ "S-510": {
+  "falsas": [
+   "S-500",
+   "S-540"
+  ]
+ },
+ "S-540": {
+  "falsas": [
+   "S-550",
+   "S-560"
+  ]
+ },
+ "S-550": {
+  "falsas": [
+   "S-540",
+   "S-551"
+  ]
+ },
+ "S-551": {
+  "falsas": [
+   "S-540",
+   "S-520"
+  ]
+ },
+ "S-560": {
+  "falsas": [
+   "S-540",
+   "S-550"
+  ]
+ },
+ "S-570": {
+  "falsas": [
+   "S-572",
+   "S-574a"
+  ]
+ },
+ "S-572": {
+  "falsas": [
+   "S-570",
+   "S-574"
+  ]
+ },
+ "S-574": {
+  "falsas": [
+   "S-572",
+   "S-574a"
+  ]
+ },
+ "S-574a": {
+  "falsas": [
+   "S-570",
+   "S-574"
+  ]
+ },
+ "S-900": {
+  "falsas": [
+   "S-910",
+   "Prohibido fumar en el interior del vehículo :: La señal advierte del peligro de encender fuego en la zona, no regula el interior del vehículo."
+  ]
+ },
+ "S-910": {
+  "falsas": [
+   "S-970",
+   "S-960"
+  ]
+ },
+ "S-960": {
+  "falsas": [
+   "S-970",
+   "S-910"
+  ]
+ },
+ "S-970": {
+  "falsas": [
+   "S-960",
+   "S-910"
+  ]
+ },
+ "S-980": {
+  "falsas": [
+   "S-980a",
+   "S-34a"
+  ]
+ },
+ "S-920": {
+  "falsas": [
+   "S-930",
+   "S-940"
+  ]
+ },
+ "S-930": {
+  "falsas": [
+   "S-920",
+   "S-540"
+  ]
+ },
+ "S-940": {
+  "falsas": [
+   "S-920",
+   "S-991a"
+  ]
+ },
+ "S-950": {
+  "falsas": [
+   "S-960",
+   "S-991g"
+  ]
+ },
+ "S-991a": {
+  "falsas": [
+   "S-991b",
+   "S-991e"
+  ]
+ },
+ "S-991b": {
+  "falsas": [
+   "S-991a",
+   "S-991f"
+  ]
+ },
+ "S-991c": {
+  "falsas": [
+   "S-991d",
+   "P-3"
+  ]
+ },
+ "S-991d": {
+  "falsas": [
+   "S-991c",
+   "R-2"
+  ]
+ },
+ "S-993": {
+  "falsas": [
+   "P-16b",
+   "S-992c"
+  ]
+ },
+ "S-700": {
+  "falsas": [
+   "S-710",
+   "S-770"
+  ]
+ },
+ "S-710": {
+  "falsas": [
+   "S-740",
+   "S-720"
+  ]
+ },
+ "S-720": {
+  "falsas": [
+   "S-730",
+   "S-740"
+  ]
+ },
+ "S-730": {
+  "falsas": [
+   "S-720",
+   "S-740"
+  ]
+ },
+ "S-740": {
+  "falsas": [
+   "S-720",
+   "S-730"
+  ]
+ },
+ "S-750": {
+  "falsas": [
+   "S-710",
+   "S-770"
+  ]
+ },
+ "S-760": {
+  "falsas": [
+   "S-770",
+   "S-750"
+  ]
+ },
+ "S-770": {
+  "falsas": [
+   "S-760",
+   "S-700"
+  ]
+ },
+ "S-600": {
+  "falsas": [
+   "S-602",
+   "S-603"
+  ]
+ },
+ "S-602": {
+  "falsas": [
+   "S-600",
+   "S-603"
+  ]
+ },
+ "S-603": {
+  "falsas": [
+   "S-602",
+   "S-600"
+  ]
+ },
+ "S-271": {
+  "falsas": [
+   "S-263",
+   "S-268"
+  ]
+ },
+ "S-380": {
+  "falsas": [
+   "S-344",
+   "S-342"
+  ]
+ },
+ "S-379": {
+  "falsas": [
+   "S-378",
+   "S-271"
+  ]
+ }
+}

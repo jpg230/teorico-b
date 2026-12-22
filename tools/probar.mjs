@@ -1,0 +1,126 @@
+// Prueba automática de la app en Edge o Chrome sin interfaz, a 380 px y a 1280 px.
+// Uso: node tools/probar.mjs [carpeta=.] [carpeta de capturas] [380|1280]     (sin ancho: los dos, uno tras otro)
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
+import { servir } from './servir.mjs';
+const raiz = process.argv[2] || '.', capturas = process.argv[3];
+const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/chromium', '/usr/bin/google-chrome'].find((p) => fs.existsSync(p));
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const navs = [];
+const cerrar = () => { for (const p of navs) { try { process.platform === 'win32' ? spawn('taskkill', ['/PID', String(p.pid), '/T', '/F'], { stdio: 'ignore' }) : p.kill(); } catch { /* ya cerrado */ } } };
+const tope = setTimeout(() => { console.log('Tiempo agotado: la prueba se corta'); cerrar(); setTimeout(() => process.exit(1), 800); }, 200000);
+async function probar(ancho, alto, puerto) {
+  const res = []; let t0 = Date.now(); const ok = (n, v, d = '') => { res.push([v ? 'OK ' : 'MAL', n, d]); console.log(`${ancho} ${v ? 'OK ' : 'MAL'} ${n} (${((Date.now() - t0) / 1000).toFixed(1)} s)${d && (!v || d.length < 60) ? ' · ' + d : ''}`); t0 = Date.now(); };
+  let srv = await servir(raiz, puerto);
+  const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'tb-')), pcdp = puerto + 1000;
+  const nav = spawn(exe, ['--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${perfil}`, `--remote-debugging-port=${pcdp}`, `--window-size=${ancho},${alto}`, 'about:blank'], { stdio: 'ignore' }); navs.push(nav);
+  try {
+    let t; for (let i = 0; i < 60 && !t; i++) { await espera(250); try { t = (await (await fetch(`http://127.0.0.1:${pcdp}/json`)).json()).find((x) => x.type === 'page'); } catch { /* arrancando */ } }
+    const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; });
+    let n = 0; const pend = new Map(), errores = [];
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { pend.get(d.id)?.(d); pend.delete(d.id); } else if (d.method === 'Runtime.exceptionThrown') errores.push(d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text); else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errores.push(d.params.args.map((a) => a.value || a.description).join(' ')); };
+    const cdp = (method, params = {}) => new Promise((r) => { const id = ++n; pend.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
+    const js = async (e) => { const r = await cdp('Runtime.evaluate', { expression: `(async()=>{${e}})()`, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || 'error JS'); return r.result.result.value; };
+    const hasta = async (cond, ms = 8000) => { const f = Date.now() + ms; while (Date.now() < f) { try { if (await js(`return !!(${cond})`)) return true; } catch { /* recarga en curso */ } await espera(60); } return false; };
+    const ir = async (h, cond) => { await js(`document.querySelector('#vista').dataset.ruta='';location.hash=${JSON.stringify(h)};if(location.hash===${JSON.stringify(h)})dispatchEvent(new HashChangeEvent('hashchange'))`); return hasta(`document.querySelector('#vista').dataset.ruta===${JSON.stringify(h.split('?')[0])}&&(${cond || 'true'})`); };
+    const pulsa = (txt, sel = 'button,a') => js(`const b=[...document.querySelectorAll(${JSON.stringify(sel)})].filter(x=>x.offsetParent&&!x.disabled).find(x=>x.innerText.trim().startsWith(${JSON.stringify(txt)}));if(!b)return false;b.click();return true`);
+    const tecla = async (key, code, vk) => { for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode: vk, ...(type === 'keyDown' && key === 'Enter' ? { text: '\r' } : {}) }); };
+    const foto = async (f) => { if (!capturas) return; fs.mkdirSync(capturas, { recursive: true }); const r = await cdp('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(capturas, `${ancho}-${f}.png`), Buffer.from(r.result.data, 'base64')); };
+    const E = `JSON.parse(localStorage.getItem('teorico-b:progreso')||'{}')`;
+    await cdp('Runtime.enable'); await cdp('Page.enable');
+    await cdp('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: 1, mobile: ancho < 700 });
+    const url = `http://127.0.0.1:${puerto}/`;
+    await cdp('Page.navigate', { url });
+    ok('Inicio carga', await hasta(`/Qué toca hoy/.test(document.querySelector('#vista').innerText)`)); await foto('inicio');
+    ok('Navegación según ancho', await js(`const v=[...document.querySelectorAll('#nav a')].filter(a=>a.offsetParent).length;return ${ancho < 700 ? 'v>=4&&v<=6' : 'v>=9'}`));
+    ok('Service worker activo', await hasta(`navigator.serviceWorker.controller`, 30000));
+    const man = await cdp('Page.getInstallabilityErrors'); const im = (man.result.installabilityErrors || []).map((e) => e.errorId).filter((e) => e !== 'in-incognito'); ok('Instalable', !im.length, im.join(','));
+
+    // Todas las pantallas sin desbordar a lo ancho
+    const idx = await js(`return await (await fetch('data/indice.json')).json().then(x=>({apt:x.apartados.map(a=>a[0]),preg:x.preg.length,b:x.bloques.map(b=>b.n)}))`);
+    const mal = [];
+    for (const r of ['#/', '#/temario', '#/temario/b01', '#/buscar', '#/novedades', '#/practica', '#/simulacro', '#/fallos', '#/trampas', '#/senales', '#/senales/tarjetas', '#/estadisticas', '#/plan', '#/ajustes', '#/mas']) { await ir(r); await espera(120); if (await js(`return document.documentElement.scrollWidth>innerWidth+1`)) mal.push(r); if (['#/temario', '#/senales', '#/plan', '#/estadisticas', '#/ajustes', '#/practica'].includes(r)) await foto(r.replace(/\W/g, '')); }
+    let vacios = 0;
+    // Se pintan llamando a la vista: Chrome frena los cambios de dirección en ráfaga
+    const lote = await js(`const mal=[];let v=0;const V=document.querySelector('#vista'),T=await import('./js/views/temario.js');for(const a of ${JSON.stringify(idx.apt)}){const c=document.createElement('div');V.replaceChildren(c);await T.render(c,[a]);if(!c.querySelector('.prosa'))v++;if(document.documentElement.scrollWidth>innerWidth+1||/no disponible|¿b\\d|\\[object|undefined/.test(V.textContent))mal.push(a)}return {mal,v}`);
+    mal.push(...lote.mal); vacios = lote.v;
+    ok(`${idx.apt.length} apartados y 15 pantallas sin desbordar`, !mal.length && !vacios, [...mal.slice(0, 12), vacios ? vacios + ' sin cargar' : ''].join(' '));
+
+    // Lectura de un apartado y salto a sus preguntas
+    await ir('#/temario/' + idx.apt[0], `document.querySelector('.prosa')`); await foto('apartado');
+    await pulsa('Marcar como le'); ok('Marcar apartado como leído', await js(`return !!${E}.leidos?.['${idx.apt[0]}']||(await new Promise(r=>setTimeout(r,600)),!!${E}.leidos['${idx.apt[0]}'])`));
+    await pulsa('Preguntas de este apartado'); ok('Salto a las preguntas del apartado', await hasta(`location.hash==='#/test'&&document.querySelectorAll('.opcion').length===3`));
+    const banco = `const x=(await import('./js/data.js'));const t=JSON.parse(sessionStorage.getItem('teorico-b:test'));const q=(await x.preguntas([t.ids[t.i]]))[0];`;
+    const responder = async (bien) => { const i = await js(`${banco}const k=${bien}?q.correcta:(q.correcta+1)%3;document.querySelectorAll('.opcion')[k].click();return q.id`); await hasta(`document.querySelector('.explica')`); return i; };
+    const terminar = async (bien) => { const ids = []; for (let k = 0; k < 25; k++) { if (await js(`return !!document.querySelector('.resultado')`)) break; ids.push(await responder(bien)); if (k === 0) await foto(bien ? 'acierto' : 'fallo'); await js(`document.querySelector('#sig').click()`); await espera(30); } return ids; };
+    const fallada = await responder(false); ok('Corrección inmediata con motivo de cada opción', await js(`return document.querySelectorAll('.porque').length===2&&document.querySelector('.opcion.correcta')&&document.querySelector('.explica').innerText.length>30`));
+    ok('La fallada entra en el banco', await js(`await new Promise(r=>setTimeout(r,500));return !!${E}.fallos['${fallada}']`));
+    await pulsa('Ver en el temario'); ok('Enlace de la explicación al temario', await hasta(`document.querySelector('.modal .prosa')`)); await tecla('Escape', 'Escape', 27); await hasta(`!document.querySelector('.modal-fondo')`);
+    await js(`document.querySelector('#sig').click()`);
+
+    // Recarga a medias: el test continúa y el progreso sigue
+    await espera(500); await cdp('Page.reload'); ok('Persistencia tras recargar', await hasta(`document.querySelectorAll('.opcion').length===3||document.querySelector('.resultado')`) && await js(`return !!${E}.fallos['${fallada}']`));
+    await js(`sessionStorage.removeItem('teorico-b:test');location.hash='#/';location.reload()`); await espera(300); await hasta(`/Qué toca hoy/.test(document.querySelector('#vista').innerText)`);
+
+    // Test por tema con teclado
+    await ir('#/practica'); await js(`const d=document.querySelectorAll('details.pleg')[3];d.open=true`); await pulsa('Test de todo el bloque', 'details[open] button');
+    ok('Test por tema de 10', await hasta(`location.hash==='#/test'&&/de 10/.test(document.querySelector('.test-cab').innerText)`));
+    await tecla('b', 'KeyB', 66); const tk = await hasta(`document.querySelector('.explica')`, 2000); await tecla('Enter', 'Enter', 13); ok('Atajos de teclado', tk && await hasta(`/ 2 de 10/.test(document.querySelector('.test-cab').innerText)`, 2000));
+    await terminar(true); ok('Resultado del test', await hasta(`document.querySelector('.resultado')`));
+
+    // Banco de fallos: dos aciertos en sesiones distintas lo sacan; un fallo lo reinicia
+    const repaso = async (bien) => { await ir('#/fallos', `/Mis fallos/.test(document.querySelector('#vista').innerText)`); await pulsa('Repasar mis fallos'); await hasta(`location.hash==='#/test'&&document.querySelector('.opcion')`); await terminar(bien); await espera(500); };
+    await repaso(true); const a1 = await js(`return ${E}.fallos['${fallada}']?.aciertos`);
+    await repaso(false); const a2 = await js(`return ${E}.fallos['${fallada}']?.aciertos`);
+    await repaso(true); await repaso(true); const fuera = await js(`return Object.keys(${E}.fallos).length`);
+    ok('Banco de fallos: 1 acierto, vuelta a cero, salida con 2', a1 === 1 && a2 === 0 && fuera === 0, `${a1}/${a2}/${fuera}`);
+
+    // Simulacro: responder, cambiar, dudosa, pausar con recarga, reanudar y entregar
+    const simular = async (fallos, entero) => {
+      await ir('#/simulacro', `/Empezar simulacro/.test(document.querySelector('#vista').innerText)`); await pulsa('Empezar simulacro'); await hasta(`document.querySelectorAll('.mapa-preg button').length===30`);
+      const sinCorr = await js(`document.querySelectorAll('.opcion')[0].click();await new Promise(r=>setTimeout(r,60));document.querySelectorAll('.opcion')[1].click();await new Promise(r=>setTimeout(r,60));return !document.querySelector('.explica,.opcion.correcta')&&document.querySelectorAll('.opcion.elegida').length===1`);
+      if (entero) { ok('Simulacro sin corrección y con cambio de respuesta', sinCorr); await pulsa('Dudosa'); await foto('simulacro'); await espera(300); await cdp('Page.reload'); await hasta(`document.querySelectorAll('.mapa-preg button').length===30||/Reanudar/.test(document.querySelector('#vista').innerText)`); await pulsa('Reanudar'); ok('Reanudar el simulacro tras cerrar', await hasta(`document.querySelectorAll('.mapa-preg button.resp').length===1&&document.querySelectorAll('.mapa-preg button.dud').length===1`)); }
+      const corr = await js(`const D=await import('./js/data.js');const s=(await import('./js/store.js')).st().simulacroEnCurso;const q=await D.preguntas(s.preguntas);window.__blo=new Set(q.map(x=>x.bloque)).size;return q.map(x=>x.correcta)`);
+      await js(`const c=${JSON.stringify(corr)};for(let i=0;i<30;i++){document.querySelectorAll('.mapa-preg button')[i].click();const k=i<${fallos}?(c[i]+1)%3:c[i];document.querySelectorAll('.opcion')[k].click()}`);
+      const bl = await js(`return window.__blo`);
+      await pulsa('Entregar examen'); await hasta(`document.querySelector('.modal-fondo')`); await pulsa('Entregar', '.modal button'); await hasta(`document.querySelector('.resultado')`); return bl;
+    };
+    const bl = await simular(3, true); ok('Preguntas de todos los bloques', bl === idx.b.length, bl + ' bloques'); ok('3 fallos: APTO', await js(`return document.querySelector('.nota').innerText==='APTO'`)); await foto('resultado');
+    ok('Revisión de fallos y dudosas', await js(`return /Fallos \\(3\\)/.test(document.querySelector('#vista').innerText)&&/Dudosas \\(1\\)/.test(document.querySelector('#vista').innerText)&&document.querySelectorAll('.explica').length===3`));
+    await simular(4, false); ok('4 fallos: NO APTO', await js(`return document.querySelector('.nota').innerText==='NO APTO'`));
+    // Agotar el tiempo
+    await ir('#/simulacro', `/Empezar simulacro/.test(document.querySelector('#vista').innerText)`); await pulsa('Empezar simulacro'); await hasta(`document.querySelectorAll('.mapa-preg button').length===30`); await js(`(await import('./js/store.js')).st().simulacroEnCurso.restante=1`); ok('Se entrega solo al agotar el tiempo', await hasta(`/tiempo agotado/.test(document.querySelector('#vista').innerText)`, 6000));
+
+    // Trampas, rápido, tarjetas, buscador, plan
+    await ir('#/trampas'); await js(`[...document.querySelectorAll('#vista button')].find(b=>!b.disabled).click()`); ok('Modo trampas', await hasta(`location.hash==='#/test'&&document.querySelector('.opcion')`)); await js(`sessionStorage.removeItem('teorico-b:test')`);
+    await cdp('Page.navigate', { url: url + '?r=1' }); await hasta(`document.querySelector('#vista .btn')`); await pulsa('Test rápido'); ok('Test rápido de 5', await hasta(`/de 5/.test(document.querySelector('.test-cab')?.innerText||'')`));
+    await js(`sessionStorage.removeItem('teorico-b:test')`); await cdp('Page.navigate', { url: url + '?r=2' }); await hasta(`document.querySelector('#vista .btn')`);
+    for (const k of [0, 1]) { await ir('#/'); await ir('#/senales/tarjetas', `/Rondas/.test(document.querySelector('#vista').innerText)`); await js(`document.querySelectorAll('.segmentos button')[${k}].click()`); await pulsa('Empezar'); await espera(200); await foto('tarjetas' + k); ok('Tarjetas de señales, sentido ' + (k + 1), await hasta(`document.querySelectorAll('.opcion').length===3&&!/\\[object|null/.test(document.querySelector('#vista').innerText)`, 3000)); }
+    await ir('#/buscar?q=velocidad'); ok('Buscador', await hasta(`document.querySelectorAll('#vista mark').length>0`)); await foto('buscar');
+    await ir('#/plan'); await js(`const d=new Date(Date.now()+40*864e5).toISOString().slice(0,10);const i=document.querySelector('#vista input[type=date]');i.value=d;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))`); await pulsa('Guardar'); ok('Plan de estudio', await hasta(`/(preguntas|apartados)/.test(document.querySelector('#vista').innerText)&&JSON.parse(localStorage.getItem('teorico-b:progreso')).plan`)); await foto('planhecho');
+    await ir('#/estadisticas'); await foto('estadisticashechas');
+    // Reporte
+    await ir('#/temario/' + idx.apt[0], `document.querySelector('.prosa')`); await pulsa('Reportar un error'); await hasta(`document.querySelector('.modal textarea')`); await js(`document.querySelector('.modal textarea').value='nota de prueba'`); await js(`[...document.querySelectorAll('.modal button')].at(-1).click()`); await espera(500); ok('Reportar apartado', await js(`return ${E}.reportes?.length===1`));
+
+    // Exportar e importar (código y archivo): se fusiona, no se pisa
+    const r = await js(`const S=await import('./js/store.js');S.guardar(true);const cod=await S.exportarCodigo(),arch=JSON.stringify(S.exportar());const a=JSON.parse(localStorage.getItem('teorico-b:progreso'));
+      S.borrarTodo();const x=(await import('./js/data.js'));const id=(await x.indice()).preg.at(-1).id;S.registrarRespuesta(id,false,S.nuevaSesion());S.guardar(true);
+      S.fusionar(await S.leerCodigo(cod));S.guardar(true);const b=JSON.parse(localStorage.getItem('teorico-b:progreso'));S.fusionar(JSON.parse(arch));S.guardar(true);const c=JSON.parse(localStorage.getItem('teorico-b:progreso'));
+      const n=o=>Object.keys(o).length;return {todo:Object.keys(a.preg).every(k=>b.preg[k]&&b.preg[k].ult===a.preg[k].ult),propia:!!b.preg[id],sim:b.simulacros.length===a.simulacros.length,lei:n(b.leidos)===n(a.leidos),idem:n(c.preg)===n(b.preg)&&c.simulacros.length===b.simulacros.length,rep:c.reportes.length}`);
+    ok('Exportar e importar fusiona sin pisar', r.todo && r.propia && r.sim && r.lei && r.idem && r.rep === 1, JSON.stringify(r));
+
+    // Sin conexión: se apaga el servidor y se recarga
+    await new Promise((z) => { srv.close(z); srv.closeAllConnections(); }); srv = null;
+    await cdp('Page.navigate', { url: url + '?sin=red' }); ok('Arranca sin conexión', await hasta(`/Qué toca hoy|Tu progreso/.test(document.querySelector('#vista').innerText)`));
+    await ir('#/temario/' + idx.apt.at(-1), `document.querySelector('.prosa')`); ok('Temario sin conexión', await js(`return !!document.querySelector('.prosa')`));
+    await ir('#/practica'); await pulsa('Test de todo'); ok('Test sin conexión', await hasta(`location.hash==='#/test'&&document.querySelector('.opcion')`)); await ir('#/senales'); ok('Señales sin conexión', await hasta(`document.querySelectorAll('.senal-mini').length>0`));
+    ok('Sin errores de JavaScript', !errores.length, errores.slice(0, 3).join(' | ').slice(0, 400));
+    ws.close();
+  } catch (e) { ok('La prueba se interrumpió', false, e.stack); } finally { nav.kill(); if (srv) { srv.close(); srv.closeAllConnections(); } await espera(300); try { fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5 }); } catch { /* perfil en uso */ } }
+  return res;
+}
+const cual = process.argv[4];
+const m = cual !== '1280' ? await probar(380, 780, 8301) : [], d = cual !== '380' ? await probar(1280, 800, 8302) : [];
+let malos = 0;
+for (const [e] of [...m, ...d]) if (e === 'MAL') malos++;
+console.log(malos ? `\n${malos} comprobaciones fallidas` : '\nTODO CORRECTO'); clearTimeout(tope); cerrar(); setTimeout(() => process.exit(malos ? 1 : 0), 500);

@@ -1,0 +1,7 @@
+# Borradores por bloque y material descargado que no se publica
+_trabajo/
+fuentes/boe/
+fuentes/dgt/
+fuentes/reformas/*.xml
+tools/_*.mjs
+.claude/

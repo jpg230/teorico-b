@@ -1,0 +1,267 @@
+{
+  "pic-coche-frente": {
+    "viewBox": "0 0 100 70",
+    "svg": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M17 0H83Q86 0 87 3L92 19H94Q100 19 100 25V53.5H94V70H76V53.5H24V70H6V53.5H0V25Q0 19 6 19H8L13 3Q14 0 17 0ZM19 4L14.5 19H85.5L81 4ZM8.5 34a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0ZM80.5 34a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z\"/>",
+    "desc": "Turismo visto de frente (techo con parabrisas, dos faros redondos y dos ruedas). Señales: R-102 (mitad superior), R-103, R-120, R-404, R-507, S-3, S-4, S-28, S-29, S-47 y S-48. Para R-109/R-416 usa pic-explosivos, que ya lo incluye."
+  },
+  "pic-coche-detras": {
+    "viewBox": "0 0 100 72",
+    "svg": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M24 0H76Q79 0 80 3L87 21Q100 23 100 33V56H95V72H77V60H23V72H5V56H0V33Q0 23 13 21L20 3Q21 0 24 0ZM26 5L20.5 21H79.5L74 5ZM37 40V47H63V40Z\"/>",
+    "desc": "Turismo visto por detrás (luneta y matrícula rectangular, sin faros). Es el coche de las señales de adelantamiento y de congestión: R-305 (uno rojo a la izquierda y otro negro a la derecha), R-306 (el negro de la derecha), R-502, R-503, P-31 (tres escalonados), P-35 (dos) y panel S-891."
+  },
+  "pic-coche-lado": {
+    "viewBox": "0 0 100 44",
+    "svg": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3 31V20Q3 14 9 13L21 11L31 2.5Q33 1 36 1H62Q66 1 69 3.5L82 14L94 17Q99 18.5 99 24V32Q99 35 96 35H89.3A9.8 9.8 0 0 0 69.7 35H33.3A9.8 9.8 0 0 0 13.7 35H6Q3 35 3 31ZM35.5 5L27 13.5H51.5V5ZM55.5 5V13.5H76L66.5 5.6Q66 5 65 5Z\"/><circle cx=\"23.5\" cy=\"36\" r=\"6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><circle cx=\"23.5\" cy=\"36\" r=\"1.7\" fill=\"currentColor\"/><circle cx=\"79.5\" cy=\"36\" r=\"6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><circle cx=\"79.5\" cy=\"36\" r=\"1.7\" fill=\"currentColor\"/>",
+    "desc": "Turismo genérico visto de lado, mirando a la derecha (dos ventanillas, dos ruedas con llanta). No procede de una señal concreta: sirve de base para los turismos de perfil de R-300 (separación mínima, donde solo asoma medio coche por cada lado), P-28 y los coches pequeños del cartel S-21. Para P-33 y S-890c usa pic-visibilidad-reducida."
+  },
+  "pic-camion-lado": {
+    "viewBox": "0 0 100 41",
+    "svg": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M33.5 0H100V32H0V27.5H4.6V20Q4.6 16.4 8 16.4H19L23.3 3.6Q23.8 2.3 25.3 2.3H33.5ZM25.6 5L21.8 15H31.3V5Z\"/><circle cx=\"20\" cy=\"33.5\" r=\"7.2\" fill=\"currentColor\"/><circle cx=\"79\" cy=\"33.5\" r=\"7.2\" fill=\"currentColor\"/>",
+    "desc": "Camión visto de lado, mirando a la izquierda (cabina con ventanilla a la izquierda, caja grande a la derecha, dos ruedas). Señales: R-106, R-107 (con la masa en blanco sobre la caja), R-203 (con la cota de longitud debajo), R-406, R-509 y panel S-880a."
+  },
+  "pic-camion-detras": {
+    "viewBox": "0 0 100 96",
+    "svg": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0H95Q100 0 100 5V84H94V96H72V84H28V96H6V84H0V5Q0 0 5 0ZM0 35V37.5H100V35ZM10 66V71H27V66Z\"/>",
+    "desc": "Camión visto por detrás (caja alta con una junta horizontal y dos ruedas). Señales: R-306 (en rojo, a la izquierda del turismo negro) y R-503 (en negro)."
+  },
+  "pic-autobus": {
+    "viewBox": "0 0 120 41",
+    "svg": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M2 0H118Q120 0 120 2V33H94.8A5.8 5.8 0 0 0 83.2 33H39.8A5.8 5.8 0 0 0 28.2 33H0V2Q0 0 2 0ZM3 3.5V17H19V3.5ZM22 3.5V17H40V3.5ZM61 3.5V17H79V3.5ZM82 3.5V17H97V3.5ZM44 3.5V29H50V3.5ZM52 3.5V29H58V3.5ZM101 3.5V29H107V3.5ZM109 3.5V29H115V3.5Z\"/><circle cx=\"34\" cy=\"33\" r=\"5.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\"/><circle cx=\"34\" cy=\"33\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"89\" cy=\"33\" r=\"5.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\"/><circle cx=\"89\" cy=\"33\" r=\"1.8\" fill=\"currentColor\"/>",
+    "desc": "Autobús urbano visto de lado (fila de ventanas, puertas altas en el centro y en el extremo derecho, dos ruedas con llanta). Señales: S-19 (parada de autobuses, dentro del recuadro blanco) y panel S-880c."
+  },
+  "pic-moto": {
+    "viewBox": "0 0 100 74",
+    "svg": "<circle cx=\"14.3\" cy=\"59.6\" r=\"12.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.2\"/><circle cx=\"85.7\" cy=\"59.6\" r=\"12.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.2\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M44.2 0.4A7.4 7.4 0 1 1 44.1 0.4ZM36.4 8.6L40.6 11.8L41.8 8.4Z\"/><path fill=\"currentColor\" d=\"M47.5 15.5L60 17.5Q64 19 66 23L71 34Q72.5 40 68.5 43L62 44L57 40L52 31L45.5 25Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"6.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48.5 21L36.2 30.9L25.5 32.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"7.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M64.5 40L46.5 45.8L55.8 64\"/>",
+    "desc": "Motocicleta con conductor con casco, mirando a la izquierda (solo se ven las dos ruedas y el motorista inclinado hacia delante). Señales: R-102 (mitad inferior), R-104, R-405, R-508 y S-49."
+  },
+  "pic-ciclomotor": {
+    "viewBox": "0 0 100 63",
+    "svg": "<circle cx=\"15.6\" cy=\"46.6\" r=\"13.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.6\"/><circle cx=\"83\" cy=\"46.6\" r=\"14.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.8\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.6 46.6L35.5 4\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"6.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M34 3.4H45\"/><circle cx=\"22.3\" cy=\"18.5\" r=\"2.7\" fill=\"currentColor\"/><path fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M34.5 15.5L46.5 16L50.5 26.5L47 33L35 28.5Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M41 29Q43.5 46.6 55 46.6H89\"/><path fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" d=\"M62.5 15.5H97.5V21.8H68.5Z\"/>",
+    "desc": "Ciclomotor sin conductor, mirando a la izquierda (manillar y depósito a la izquierda, portabultos sobre la rueda trasera). Señales: R-105, R-407b y R-510."
+  },
+  "pic-bici": {
+    "viewBox": "0 0 100 55",
+    "svg": "<circle cx=\"16.2\" cy=\"38.6\" r=\"14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><circle cx=\"83.8\" cy=\"38.6\" r=\"14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><circle cx=\"16.2\" cy=\"38.6\" r=\"2.4\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.2 38.6L32.9 2.2H44.5M27.7 13.3H70.7M28.4 13.8L54.7 38.6H83.8L71.8 13.3M59.1 38.6L73.4 7.4\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M68.5 7.2L79 5.2\"/>",
+    "desc": "Bicicleta sin ciclista, mirando a la izquierda (manillar a la izquierda, sillín a la derecha). Señales: R-114, R-119 (mitad inferior), R-407a, R-421, R-505, R-516, S-33, S-35, S-36, S-38, S-40 a S-44, S-49 y paneles S-880d y S-880f."
+  },
+  "pic-ciclista": {
+    "viewBox": "0 0 100 95",
+    "svg": "<circle cx=\"15.9\" cy=\"78.9\" r=\"14.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\"/><circle cx=\"83.8\" cy=\"78.9\" r=\"14.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.5 43.5L42.5 41M38 42.4L15.9 78.9M32.5 51.5H70M33 52L55.7 78.9L72.2 47M67 46.6L78.5 45.8M70 51.5L83.8 78.9H55.7\"/><circle cx=\"60.7\" cy=\"7.2\" r=\"6.9\" fill=\"currentColor\"/><path fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" d=\"M56.5 18L66.5 14.8Q70 14.5 71 18L76.5 38Q77 42 74.5 44.5L69.5 49L61.5 45.5L60.5 35Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M58.5 19.5L41 40.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M68 45.5L51.5 54.5L58 75\"/>",
+    "desc": "Ciclista sobre su bicicleta, mirando a la izquierda. Señales: P-22b, P-22a (sobre el paso para ciclistas), P-20c (junto al peatón), S-45, S-46 y S-47."
+  },
+  "pic-peaton": {
+    "viewBox": "0 0 56 100",
+    "svg": "<circle cx=\"28\" cy=\"9\" r=\"8.6\" fill=\"currentColor\"/><path fill=\"currentColor\" d=\"M19 21.5Q28 19 38.5 21.5L40 30L38 60H20L18 32Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.5 25L4 52\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37.5 24.5L52 37.5L51 51\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M25 58L19 78L10 96\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"8.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33 58L40 76L50 94\"/>",
+    "desc": "Peatón adulto caminando hacia la derecha (un brazo extendido atrás y otro doblado, piernas abiertas). Señales: R-116, R-410, R-513, P-20b, P-20a (sobre el paso de cebra), P-20c, S-13, S-41 a S-44 y S-46."
+  },
+  "pic-ninos": {
+    "viewBox": "0 0 100 75",
+    "svg": "<circle cx=\"27.9\" cy=\"7\" r=\"6.8\" fill=\"currentColor\"/><ellipse cx=\"36.2\" cy=\"6\" rx=\"4.6\" ry=\"2.8\" fill=\"currentColor\" transform=\"rotate(-10 36.2 6)\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M31.5 20L33.5 34\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M27 18.5L18 34.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M38 18.5L59 28.5\"/><polygon fill=\"currentColor\" points=\"8.8,35 20.8,43.4 12.4,55.4 0.5,47\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M32.5 36.5L31.5 54L33.9 71.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M36.5 37L44.6 48.2L59 45.8\"/><circle cx=\"75.2\" cy=\"14.1\" r=\"6.6\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M75.5 26L74.5 39\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M70 25.5L60.5 29\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M82 25.5L92 34.5\"/><polygon fill=\"currentColor\" points=\"88.5,35 99.5,37 97.5,49.5 86.5,47.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M71.6 41L68.5 57.8L69.7 71.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M78.5 41L83.3 50.6L93.5 50\"/>",
+    "desc": "Dos niños corriendo hacia la izquierda cogidos de la mano, cada uno con su cartera (la niña, con coleta, a la izquierda). Señal P-21a."
+  },
+  "pic-adulto-nino": {
+    "viewBox": "0 0 70 100",
+    "svg": "<circle cx=\"20\" cy=\"9\" r=\"8\" fill=\"currentColor\"/><path fill=\"currentColor\" d=\"M13 20H27Q30 20 30 23V63H10V23Q10 20 13 20Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.5 25V60\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M34 24L49.5 57\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14.5 62V95\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M25.5 62V95\"/><circle cx=\"59.5\" cy=\"56\" r=\"6\" fill=\"currentColor\"/><path fill=\"currentColor\" d=\"M54 65H65Q66.5 65 66.5 66.5V83H52.5V66.5Q52.5 65 54 65Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M54 67L49.5 57\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M68 68L69 79\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M56.5 83V97\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M63 83V97\"/>",
+    "desc": "Adulto de pie que lleva de la mano a un niño (adulto a la izquierda). Señales: S-33 (senda ciclable, parte superior), S-47 y S-48 (zona de plataforma única, abajo a la izquierda)."
+  },
+  "pic-tractor": {
+    "viewBox": "0 0 100 86",
+    "svg": "<circle cx=\"78.5\" cy=\"64\" r=\"13.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"13\"/><circle cx=\"13.5\" cy=\"70\" r=\"8.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><polygon fill=\"currentColor\" points=\"4,37 47,35.5 49.5,59 10,59\"/><rect x=\"30\" y=\"54\" width=\"40\" height=\"6\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linejoin=\"round\" d=\"M47 36L57.5 2.5H86.5V42\"/><circle cx=\"74\" cy=\"14.5\" r=\"4.6\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M74.5 23L68 42\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M70 26L54 33.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M51.5 30.5L55.5 37\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M67 44H56V56\"/>",
+    "desc": "Tractor agrícola con conductor en la cabina, mirando a la izquierda (rueda trasera grande a la derecha). Señales: R-111, R-419 y R-514."
+  },
+  "pic-carro-mano": {
+    "viewBox": "0 0 100 52",
+    "svg": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 34L67 27.5\"/><circle cx=\"28\" cy=\"36\" r=\"8.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"36\" r=\"2.2\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M57.5 29L59 42\"/><circle cx=\"78.5\" cy=\"4.6\" r=\"4.4\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"7.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M80.5 12L75.5 29\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M77 14L67.5 27.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M77 30L87 40L97 47\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M75 31L75.5 39L81 47\"/>",
+    "desc": "Persona empujando hacia la izquierda un carro de mano de una rueda. Señal R-115."
+  },
+  "pic-traccion-animal": {
+    "viewBox": "0 0 100 61",
+    "svg": "<path fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linejoin=\"round\" d=\"M2.6 16.7L6.5 18L13 21.7L21.7 28.9L32.6 29.8L42.4 30.4L46 32.6L49.6 38L50.4 46.7L47.8 45.7L46.7 39L46 41.3L47.4 50L47.4 59.8H44.1L44.6 51L42.4 45.7L40.2 44.6L34.8 53.3L32.6 59.8H29.3L31.5 52.2L34.8 43.5H23.9L21.7 44.6L22.8 52.2L21.7 59.8H18.5L19.1 52.2L17 45.7L14.1 43.5L7.6 46.7L8.7 53.3L12 57.6L9.8 58.7L5.4 54.3L4.8 46.7L9.8 41.3L9.8 35.9L8.3 29.3L5.4 28.3L2.6 32.6L0.4 30.4L0.4 23.9L1.7 19.6Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M45 41.5L99 45.5\"/><polygon fill=\"currentColor\" points=\"55.9,23.3 99.3,27.6 97.4,44.1 55.9,44.1\"/><circle cx=\"75\" cy=\"47.8\" r=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\"/><circle cx=\"75\" cy=\"47.8\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"65.2\" cy=\"2.9\" r=\"2.9\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M65.5 9.5V21\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M62.5 10L52.5 13.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M63 23H53.5V33\"/>",
+    "desc": "Vehículo de tracción animal: caballo a la izquierda tirando de un carro con conductor sentado, mirando a la izquierda. Señales: R-113, R-408 y R-511."
+  },
+  "pic-jinete": {
+    "viewBox": "0 0 100 85",
+    "svg": "<path fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" d=\"M2.8 14.2L5.3 17.4L8.5 15.9L17 18.4L25.4 24.8L31.8 30.7L45.6 32.8L60.4 31.6L72 32.8L77.3 35.4L84.8 37.5L91.1 46L96.4 56.6L100 60.4L94.3 60.8L87.9 57.6L82.6 49.2L78.4 43.9L77.3 49.2L79.9 60.8L76.9 69.3L83.3 75.2L79.5 77.3L73.1 73.5L74.2 62.9L69.9 55.5L65.7 56.6L60.4 67.2L56.2 79.9L56.6 84.1H48.7L50.9 77.8L54 67.2L56.2 57.6L45.6 58.7L37.1 57.6L40.3 69.3L38.1 79.9L39.2 84.1H32.4L33.3 77.8L34.5 69.3L30.7 59.8L24.4 56.6L17.6 59.8L14.8 67.2L22.2 71.4L24.4 75.2L17 75.7L10.6 71.4L10 60.8L15.9 53.4L14.8 46L12.7 37.5L11.7 30.1L8.5 34.3L4.2 37.9L0.6 36.4L0 31.1L1.1 21.6Z\"/><circle cx=\"41.3\" cy=\"4.6\" r=\"4.4\" fill=\"currentColor\"/><path fill=\"currentColor\" d=\"M38 11.5L45.6 8.9Q48 8.6 49.5 11L53 18.4L56.6 30.1L52 34L41 34L39.2 30.1Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39.5 13.5L32 28.5\"/>",
+    "desc": "Jinete sobre un caballo al paso con una mano levantada, mirando a la izquierda (animal de montura). Señales: R-117, R-409 y R-512."
+  },
+  "pic-vaca": {
+    "viewBox": "0 0 100 71",
+    "svg": "<path fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M2.6 0.7L5.6 6.6L9.8 5.6L12.5 0.7L14.1 6.6L18.7 8.9L31.2 11.5L57.4 16.4L77 15.4L91.8 14.1L96 16.4L97.7 31.1L99.3 45.9L96.7 50.8L91.8 45.9L90.8 70.5H79.3V59H75.4L72.1 54.8L63.9 51.5L44.3 47.5L42.6 70.5H30.5V47.5L23 37.7L16.4 31.1L11.5 29.5L6.6 31.8L1 27.9L1.6 19.7L3.3 9.8Z\"/>",
+    "desc": "Animal doméstico (vaca o toro) de perfil, mirando a la izquierda, con dos cuernos cortos. Señal P-23."
+  },
+  "pic-ciervo": {
+    "viewBox": "0 0 84 100",
+    "svg": "<path fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" d=\"M10.8 16.4L17.6 13.1L27.7 13.9L29.5 8.1L32 2.3L34 4.3L33.5 10.6L36.5 13.1L39.5 7.3L42.8 8.1L47.1 0L48.4 2.3L46.1 9.8L41.6 14.9L36.5 18.1L34 27L35.3 35.8L49.1 48.4L65.5 54.7L70.5 57.7L72.3 66L76.3 77.3L80.6 89.9L83.6 99.5H80.6L75.6 91.2L69.3 79.9L61.7 71L49.1 67.8L34 62.2L23.9 55.9L20.2 47.1L18.4 34.5L18.9 24.4L15.1 21.9L11.3 19.4Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 51.5L3.2 52.6\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.6 54L10.5 64.5L18.5 70.5\"/>",
+    "desc": "Animal en libertad: ciervo con cornamenta saltando hacia la izquierda (patas delanteras recogidas, traseras estiradas hacia abajo a la derecha). Señal P-24."
+  },
+  "pic-remolque": {
+    "viewBox": "0 0 100 34",
+    "svg": "<rect x=\"0.5\" y=\"0\" width=\"28\" height=\"20.5\" fill=\"currentColor\"/><rect x=\"28\" y=\"17\" width=\"17\" height=\"3.5\" fill=\"currentColor\"/><rect x=\"44\" y=\"8.5\" width=\"56\" height=\"12\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"24.5\" r=\"6.2\" fill=\"currentColor\"/><circle cx=\"58.5\" cy=\"24.5\" r=\"6.2\" fill=\"currentColor\"/><circle cx=\"87.5\" cy=\"24.5\" r=\"6.2\" fill=\"currentColor\"/><rect x=\"3\" y=\"30.6\" width=\"92\" height=\"2.6\" fill=\"currentColor\"/>",
+    "desc": "Vehículo con remolque visto de lado (vehículo tractor a la izquierda, remolque bajo a la derecha, línea de suelo). Señales: panel S-880b y R-112 (en esta, con la masa en blanco sobre el remolque)."
+  },
+  "pic-caravana": {
+    "viewBox": "0 0 100 57",
+    "svg": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M0.8 9Q0.8 3.5 7 2.6Q38 -1.5 70 3Q76 4 77.3 10L80.5 42V48.6H45.9A11 11 0 0 0 23.9 48.6H3Q0.8 48.6 0.8 46ZM5.5 10V24.3H34V10ZM56 10V41H71V10Z\"/><circle cx=\"34.9\" cy=\"47.7\" r=\"8.4\" fill=\"currentColor\"/><rect x=\"45\" y=\"46.4\" width=\"55\" height=\"2.4\" fill=\"currentColor\"/><circle cx=\"95.2\" cy=\"52.6\" r=\"3.1\" fill=\"currentColor\"/>",
+    "desc": "Caravana (remolque-vivienda) vista de lado, con la lanza y la rueda jockey a la derecha. Señales de servicio: S-113 y S-116 (en esta, bajo la tienda de campaña)."
+  },
+  "pic-tienda-campana": {
+    "viewBox": "0 0 100 66",
+    "svg": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M49.5 11.3L89.7 62.2H10.3ZM49.5 46.7L38.5 62.2H61.5Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M41.5 1.3L52.5 13M58.5 1.3L47 13\"/><rect x=\"0\" y=\"62\" width=\"100\" height=\"3.4\" fill=\"currentColor\"/>",
+    "desc": "Tienda de campaña triangular con los palos cruzados arriba y línea de suelo. Señales de servicio: S-107 (campamento) y S-116 (encima de la caravana)."
+  },
+  "pic-surtidor": {
+    "viewBox": "0 0 115 100",
+    "svg": "<rect x=\"38.3\" y=\"0.7\" width=\"43.4\" height=\"12\" rx=\"2.5\" fill=\"currentColor\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M34 10.7H87.7Q91.7 10.7 91.7 14.7V55Q91.7 59 87.7 59L82 70V94H43V70L34 59Q30 59 30 55V14.7Q30 10.7 34 10.7ZM38.3 19V45.7H81.7V19Z\"/><rect x=\"8\" y=\"94\" width=\"107\" height=\"5.6\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"6.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.5 22L26 10\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M23 29L5 72Q2 80.5 8 81.5Q13.5 82 16.5 73L28 50\"/>",
+    "desc": "Surtidor de carburante con la manguera a la izquierda. Señales de servicio: S-105 y sus variantes S-105b, S-105c, S-105d y S-105f (en estas, combinado con GLP o con el punto de recarga eléctrica) y S-106."
+  },
+  "pic-mercancias-peligrosas": {
+    "viewBox": "0 0 100 120",
+    "svg": "<path fill=\"currentColor\" d=\"M9 1H91Q94 1 94.2 4L97 80H3L5.8 4Q6 1 9 1Z\"/><rect x=\"16\" y=\"9\" width=\"68\" height=\"63\" rx=\"2\" fill=\"#FF8A00\"/><rect x=\"0\" y=\"83\" width=\"100\" height=\"8\" rx=\"1.5\" fill=\"currentColor\"/><rect x=\"4\" y=\"94\" width=\"17\" height=\"25\" rx=\"4\" fill=\"currentColor\"/><rect x=\"79\" y=\"94\" width=\"17\" height=\"25\" rx=\"4\" fill=\"currentColor\"/><rect x=\"20\" y=\"104.5\" width=\"60\" height=\"4\" fill=\"currentColor\"/><circle cx=\"50\" cy=\"106.5\" r=\"5\" fill=\"currentColor\"/>",
+    "desc": "Vehículo de mercancías peligrosas visto por detrás: caja con panel naranja (color fijo; el resto toma currentColor: negro en R-108, blanco en R-414), parachoques y eje con dos ruedas. Señales: R-108 y R-414."
+  },
+  "pic-contaminante-agua": {
+    "viewBox": "0 0 100 86",
+    "svg": "<ellipse cx=\"50\" cy=\"22\" rx=\"43\" ry=\"21.5\" fill=\"#FF8A00\"/><rect x=\"3\" y=\"38\" width=\"94\" height=\"7.5\" rx=\"1\" fill=\"#FF8A00\"/><rect x=\"11\" y=\"50\" width=\"7.5\" height=\"19\" rx=\"3.5\" fill=\"currentColor\"/><rect x=\"81.5\" y=\"50\" width=\"7.5\" height=\"19\" rx=\"3.5\" fill=\"currentColor\"/><rect x=\"16\" y=\"58\" width=\"68\" height=\"3.2\" fill=\"currentColor\"/><circle cx=\"50\" cy=\"59.6\" r=\"3.8\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linejoin=\"round\" d=\"M1 74Q13 70 25.5 74T50 74T74.5 74T99 74\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linejoin=\"round\" d=\"M1 82Q13 78 25.5 82T50 82T74.5 82T99 82\"/>",
+    "desc": "Vehículo que transporta productos contaminantes del agua: cisterna naranja (color fijo) sobre un eje con dos ruedas y dos líneas onduladas de agua debajo. Señales: R-110 y R-415."
+  },
+  "pic-explosivos": {
+    "viewBox": "0 0 100 112",
+    "svg": "<path fill=\"#FF8A00\" d=\"M12 42Q3 40 6 31Q0 23 11 18Q11 7 23 9Q29 0 41 5Q50 -1 59 5Q71 0 77 9Q89 7 89 18Q100 23 94 31Q97 40 88 42Z\"/><path fill=\"#111111\" d=\"M50 13Q59 22 56 30Q61 28 60 37L57 42H43Q37 35 43.5 26Q46 31 48 28Q46 20 50 13Z\"/><path fill=\"#FF8A00\" d=\"M50 30Q54 36 52 42H47.5Q45.5 36 50 30Z\"/><path fill=\"none\" stroke=\"#111111\" stroke-width=\"2.6\" stroke-linecap=\"round\" d=\"M29 17L33.5 22M22 28L29 30.5M71 17L66.5 22M78 28L71 30.5M37.5 10.5L40 16M62.5 10.5L60 16\"/><g transform=\"translate(7 45) scale(0.86)\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M17 0H83Q86 0 87 3L92 19H94Q100 19 100 25V53.5H94V70H76V53.5H24V70H6V53.5H0V25Q0 19 6 19H8L13 3Q14 0 17 0ZM19 4L14.5 19H85.5L81 4ZM8.5 34a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0ZM80.5 34a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z\"/></g>",
+    "desc": "Vehículo que transporta mercancías explosivas o inflamables: turismo de frente con una nube de explosión naranja y una llama y chispas negras encima (colores fijos; el coche toma currentColor: negro en R-109, blanco en R-416). Señales: R-109 y R-416."
+  },
+  "pic-patinete": {
+    "viewBox": "0 0 100 85",
+    "svg": "<circle cx=\"10.7\" cy=\"72.7\" r=\"8.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.2\"/><circle cx=\"87\" cy=\"71.7\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.2\"/><circle cx=\"87\" cy=\"71.7\" r=\"2.2\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.7 72.7L28.3 2.2H44.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.5 46.3L33.5 66.5Q36 70.7 41 70.7H87\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M38.5 73Q43.5 78.5 49 73\"/><path fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linejoin=\"round\" d=\"M45.2 36H55.4V42.5Q55.4 47.5 51.5 47.5H49.2Q45.2 47.5 45.2 42.5Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M47.6 36V31M53 36V31\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M52.5 47.5Q55.5 58 55.2 69\"/>",
+    "desc": "Vehículo de movilidad personal (patinete eléctrico con su enchufe), mirando a la izquierda (manillar a la izquierda). Señales: R-118, R-119 (mitad superior), R-420, R-421, R-515, R-516, S-37 a S-40, S-43, S-44 y paneles S-880e y S-880f."
+  },
+  "pic-tranvia": {
+    "viewBox": "0 0 100 64",
+    "svg": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\" d=\"M33 2L48 12.5L33 22.5L18.5 12.5Z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M12 23H88Q91 23 91 26V50H9V26Q9 23 12 23ZM12 27.5V38H17V27.5ZM20.5 27.5V38H31V27.5ZM34.5 27.5V38H45V27.5ZM48.5 27.5V38H59V27.5ZM80 27.5V38H87.5V27.5ZM63 27.5V46H68.5V27.5ZM71 27.5V46H76.5V27.5Z\"/><rect x=\"14\" y=\"50\" width=\"72\" height=\"3\" fill=\"currentColor\"/><circle cx=\"24\" cy=\"55\" r=\"4\" fill=\"currentColor\"/><circle cx=\"35\" cy=\"55\" r=\"4\" fill=\"currentColor\"/><circle cx=\"65\" cy=\"55\" r=\"4\" fill=\"currentColor\"/><circle cx=\"76\" cy=\"55\" r=\"4\" fill=\"currentColor\"/><rect x=\"0\" y=\"60\" width=\"100\" height=\"2.6\" fill=\"currentColor\"/>",
+    "desc": "Tranvía visto de lado con el pantógrafo en rombo sobre el techo y la línea del raíl debajo. Señales: P-6 y S-20 (parada de tranvías, dentro del recuadro blanco)."
+  },
+  "pic-tren": {
+    "viewBox": "0 0 100 122",
+    "svg": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M50 0A7.5 7.5 0 1 1 49.9 0ZM46.8 7.5a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M19 9H81Q88 9 88 16V87Q88 94 81 94H19Q12 94 12 87V16Q12 9 19 9ZM22 22.5V26H78V22.5ZM25 32Q22 32 22 35V52Q22 55 25 55H75Q78 55 78 52V35Q78 32 75 32ZM22.5 76a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM64.5 76a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z\"/><rect x=\"30\" y=\"94\" width=\"40\" height=\"7\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linejoin=\"round\" d=\"M2 109H98M8 120H92M31 100L15 121M69 100L85 121\"/>",
+    "desc": "Locomotora de tren vista de frente sobre la vía (ventanal ancho, dos faros redondos, luz superior). Señal P-8."
+  },
+  "pic-avion": {
+    "viewBox": "0 0 100 100",
+    "svg": "<path fill=\"currentColor\" d=\"M5 44.5Q0 49.5 5 54.5H86L98.5 53V46L86 44.5Z\"/><polygon fill=\"currentColor\" points=\"37,46 62,2 72,2 60.5,46\"/><polygon fill=\"currentColor\" points=\"37,53 62,97 72,97 60.5,53\"/><polygon fill=\"currentColor\" points=\"85,46 92.5,33 98.5,33 96.5,46\"/><polygon fill=\"currentColor\" points=\"85,53 92.5,66 98.5,66 96.5,53\"/>",
+    "desc": "Avión visto en planta con el morro hacia la izquierda y las alas en flecha. Señal P-12."
+  },
+  "pic-flecha-recta": {
+    "viewBox": "0 0 50 100",
+    "svg": "<path fill=\"currentColor\" d=\"M25 0L50 47L32.2 43.5V100H17.8V43.5L0 47Z\"/>",
+    "desc": "Flecha recta hacia arriba (punta ancha, astil estrecho). Señales: R-400c, S-11, S-11a, S-11b y S-49; girada 90° sirve para R-400a (derecha), R-400b (izquierda), S-12a y S-12b, y en diagonal para R-401a, R-401b y R-401c (envuelve el <use> en un <g transform=\"rotate(...)\">)."
+  },
+  "pic-flecha-giro-derecha": {
+    "viewBox": "0 0 88 104",
+    "svg": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"11.6\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" d=\"M6 104V50Q6 26 30 26H56\"/><polygon fill=\"currentColor\" points=\"50,1.5 88,26 50,50.5 54,26\"/>",
+    "desc": "Flecha que sube y gira a la derecha en curva (punta hacia la derecha). Señal R-400d."
+  },
+  "pic-flecha-giro-izquierda": {
+    "viewBox": "0 0 88 104",
+    "svg": "<g transform=\"translate(88 0) scale(-1 1)\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"11.6\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" d=\"M6 104V50Q6 26 30 26H56\"/><polygon fill=\"currentColor\" points=\"50,1.5 88,26 50,50.5 54,26\"/></g>",
+    "desc": "Flecha que sube y gira a la izquierda en curva (punta hacia la izquierda). Señal R-400e."
+  },
+  "pic-flecha-recta-derecha": {
+    "viewBox": "0 0 88 100",
+    "svg": "<path fill=\"currentColor\" d=\"M19.5 0L39 29L24.4 26V100H14.6V26L0 29Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"9.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" d=\"M19.5 80Q19.5 56 42 56H62\"/><polygon fill=\"currentColor\" points=\"58,37 88,56 58,75 61,56\"/>",
+    "desc": "Flecha doble: recta hacia arriba con un ramal que sale en curva a la derecha (únicas direcciones permitidas: recto y derecha). Señal R-403a."
+  },
+  "pic-flecha-recta-izquierda": {
+    "viewBox": "0 0 88 100",
+    "svg": "<g transform=\"translate(88 0) scale(-1 1)\"><path fill=\"currentColor\" d=\"M19.5 0L39 29L24.4 26V100H14.6V26L0 29Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"9.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" d=\"M19.5 80Q19.5 56 42 56H62\"/><polygon fill=\"currentColor\" points=\"58,37 88,56 58,75 61,56\"/></g>",
+    "desc": "Flecha doble: recta hacia arriba con un ramal que sale en curva a la izquierda (recto e izquierda). Señal R-403b."
+  },
+  "pic-flecha-doble": {
+    "viewBox": "0 0 100 72",
+    "svg": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"10.6\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" d=\"M50 72V50Q50 18.5 31 18.5H24M50 50Q50 18.5 69 18.5H76\"/><polygon fill=\"currentColor\" points=\"27,1 0,18.5 27,36 24,18.5\"/><polygon fill=\"currentColor\" points=\"73,1 100,18.5 73,36 76,18.5\"/>",
+    "desc": "Flecha en Y: un astil que sube y se bifurca en dos puntas, a la izquierda y a la derecha. Señal R-403c."
+  },
+  "pic-flecha-cambio-sentido": {
+    "viewBox": "0 0 96 100",
+    "svg": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" d=\"M90.5 100V39A33.5 33.5 0 0 0 23.5 39V40\"/><polygon fill=\"currentColor\" points=\"0,30 23.5,36 47,30 23.5,65\"/>",
+    "desc": "Flecha de cambio de sentido en U invertida: sube por la derecha, gira y baja por la izquierda terminando en punta hacia abajo. Señal S-22 (cambio de sentido al mismo nivel)."
+  },
+  "pic-banda-giro-derecha": {
+    "viewBox": "0 0 100 100",
+    "svg": "<path fill=\"currentColor\" d=\"M0 100V13Q0 0 13 0H81L100 10L81 20H20V100L10 90Z\"/>",
+    "desc": "Flecha gruesa en ángulo recto: sube y gira a la derecha, con punta en pico y cola en V. Señal R-302 (giro a la derecha prohibido); la barra roja se dibuja encima."
+  },
+  "pic-banda-giro-izquierda": {
+    "viewBox": "0 0 100 100",
+    "svg": "<path fill=\"currentColor\" d=\"M100 100V13Q100 0 87 0H19L0 10L19 20H80V100L90 90Z\"/>",
+    "desc": "Flecha gruesa en ángulo recto: sube y gira a la izquierda, con punta en pico y cola en V. Señal R-303 (giro a la izquierda prohibido); la barra roja se dibuja encima."
+  },
+  "pic-banda-cambio-sentido": {
+    "viewBox": "0 0 72.5 100",
+    "svg": "<path fill=\"currentColor\" d=\"M0 91V36.25A36.25 36.25 0 0 1 72.5 36.25V100L63 90L53.5 100V36.25A17.25 17.25 0 0 0 19 36.25V91L9.5 100Z\"/>",
+    "desc": "Flecha gruesa en U invertida (sube por la derecha y baja por la izquierda, con pico abajo a la izquierda y cola en V abajo a la derecha). Señal R-304 (media vuelta prohibida); la barra roja se dibuja encima."
+  },
+  "pic-banda-curva-derecha": {
+    "viewBox": "0 0 100 112",
+    "svg": "<path fill=\"currentColor\" d=\"M0 112V92A89 89 0 0 1 96.8 3.3L94.8 25.3A67 67 0 0 0 22 92V112L11 102Z\"/>",
+    "desc": "Banda gruesa que sube y se curva hacia la derecha, con cola en V. Señal P-13a (curva peligrosa hacia la derecha); en espejo (<g transform=\"scale(-1 1)\">) sirve para P-13b."
+  },
+  "pic-flechas-dos-sentidos": {
+    "viewBox": "0 0 100 80",
+    "svg": "<path fill=\"currentColor\" d=\"M11.7 0H26.7V42.5H38.4L19.2 80L0 42.5H11.7Z\"/><path fill=\"currentColor\" d=\"M80.8 0L100 37.5H88.3V80H73.3V37.5H61.6Z\"/>",
+    "desc": "Dos flechas verticales paralelas: la de la izquierda hacia abajo y la de la derecha hacia arriba. Señal P-25 (circulación en los dos sentidos)."
+  },
+  "pic-flechas-glorieta": {
+    "viewBox": "0 0 100 100",
+    "svg": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" d=\"M71.53 27.7A31 31 0 0 0 35.45 22.63\"/><polygon fill=\"currentColor\" points=\"42.88,34.01 31.9,9.35 22.75,40.08\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" d=\"M58.54 79.8A31 31 0 0 0 80.98 51.08\"/><polygon fill=\"currentColor\" points=\"67.4,51.83 94.26,54.65 72.22,31.36\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" d=\"M19.92 42.5A31 31 0 0 0 33.57 76.29\"/><polygon fill=\"currentColor\" points=\"39.71,64.16 23.84,86 55.04,78.56\"/>",
+    "desc": "Tres flechas curvas que giran en sentido contrario a las agujas del reloj formando un círculo. Señales: P-4 (en negro) y R-402 (en blanco)."
+  },
+  "pic-flecha-panel": {
+    "viewBox": "0 0 100 32",
+    "svg": "<rect x=\"0\" y=\"12\" width=\"68\" height=\"8\" fill=\"currentColor\"/><polygon fill=\"currentColor\" points=\"66,0 100,16 66,32\"/>",
+    "desc": "Flecha horizontal fina hacia la derecha, de panel complementario. Señales: S-820 y mitad derecha de S-830; en espejo, S-821 y mitad izquierda de S-830."
+  },
+  "pic-copo-nieve": {
+    "viewBox": "0 0 100 100",
+    "svg": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"6.4\" stroke-linejoin=\"miter\" d=\"M50 50L50 3M39.96 11.85L50 23L60.04 11.85M50 50L90.7 26.5M78.02 22.23L73.38 36.5L88.05 39.62M50 50L90.7 73.5M88.05 60.38L73.38 63.5L78.02 77.77M50 50L50 97M60.04 88.15L50 77L39.96 88.15M50 50L9.3 73.5M21.98 77.77L26.62 63.5L11.95 60.38M50 50L9.3 26.5M11.95 39.62L26.62 36.5L21.98 22.23\"/>",
+    "desc": "Copo de nieve de seis brazos con puntas en V. Señales: P-34 (pavimento deslizante por hielo o nieve), panel S-890a (dos copos blancos sobre fondo negro), S-129 y el distintivo de R-412b."
+  },
+  "pic-bocina": {
+    "viewBox": "0 0 100 39",
+    "svg": "<path fill=\"currentColor\" d=\"M0 0L23.3 6.2L71 11.5Q77 12.5 77 17Q77 22.3 71 22.3H40L23.3 28.2L0 35Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"8.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M36.5 31.3H80\"/><ellipse cx=\"89.3\" cy=\"30.1\" rx=\"10.6\" ry=\"8.7\" fill=\"currentColor\"/>",
+    "desc": "Bocina o claxon de pera: pabellón ancho a la izquierda y pera de goma a la derecha. Señal R-310 (advertencias acústicas prohibidas); la barra roja se dibuja encima."
+  },
+  "pic-semaforo": {
+    "viewBox": "0 0 26 100",
+    "svg": "<circle cx=\"13\" cy=\"13\" r=\"12\" fill=\"#E1001A\"/><circle cx=\"13\" cy=\"50\" r=\"12\" fill=\"#FF8A00\"/><circle cx=\"13\" cy=\"87\" r=\"12\" fill=\"#009B3A\"/>",
+    "desc": "Semáforo: tres discos en vertical, rojo arriba, ámbar en el centro y verde abajo (colores fijos, sin caja). Señal P-3."
+  },
+  "pic-barrera": {
+    "viewBox": "0 0 100 90",
+    "svg": "<path fill=\"currentColor\" d=\"M0 16H100V30H0ZM0 64H100V78H0ZM12 8L20.5 0L29 8V90H12ZM41.5 8L50 0L58.5 8V90H41.5ZM71 8L79.5 0L88 8V90H71Z\"/>",
+    "desc": "Barrera o valla de paso a nivel: tres estacas verticales acabadas en punta cruzadas por dos travesaños horizontales. Señal P-7."
+  },
+  "pic-faro": {
+    "viewBox": "0 0 100 68",
+    "svg": "<path fill=\"currentColor\" d=\"M64.5 1A35.5 28 0 0 1 64.5 57Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.6\" d=\"M62 6L0.4 38.6M62 17L10.2 44.5M62 28L19.9 50.3M62 39L29.7 56.1M62 50L39.5 61.9\"/>",
+    "desc": "Faro encendido: media luna a la derecha con cinco haces inclinados hacia abajo a la izquierda (alumbrado de cruce). Señales: R-413 y S-24 (en esta, seguido de un signo de interrogación)."
+  },
+  "pic-peaje": {
+    "viewBox": "0 0 100 126",
+    "svg": "<path fill=\"currentColor\" d=\"M0 0H40V126H25V20H0ZM44.5 0H58V126H44.5ZM100 0H63V126H78V20H100Z\"/>",
+    "desc": "Símbolo de peaje/telepeaje: una T partida en tres barras verticales (las laterales con remate horizontal hacia fuera). Señales: R-418 y S-32."
+  },
+  "pic-exclamacion": {
+    "viewBox": "0 0 20 100",
+    "svg": "<path fill=\"currentColor\" d=\"M2.5 7Q2.5 0 10 0Q17.5 0 17.5 7L14 70H6Z\"/><circle cx=\"10\" cy=\"89\" r=\"9.5\" fill=\"currentColor\"/>",
+    "desc": "Signo de exclamación (barra que se estrecha hacia abajo y punto). Señal P-50 (otros peligros)."
+  },
+  "pic-visibilidad-reducida": {
+    "viewBox": "0 0 100 65",
+    "svg": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33 1.9H53.7M28.4 8.3H62M24.8 14.3H63.4M22 20.1H55.1M18.5 26.2H51M15.7 32.5H51M12.4 38.6H51M8.3 44.6H51M4.7 51H51M1.2 57.3H56.5M5.5 63.2H56.5\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M50 23.4H80Q83 23.4 85 25.6L95.5 38.5Q99.5 43 99.5 47V52Q99.5 55.1 96.5 55.1H91.1A9.8 9.8 0 0 0 71.5 55.1H50ZM58 27.5V39H89L81 28.5Q80.2 27.5 79 27.5Z\"/><circle cx=\"81.3\" cy=\"53.6\" r=\"6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><circle cx=\"81.3\" cy=\"53.6\" r=\"1.8\" fill=\"currentColor\"/>",
+    "desc": "Turismo de lado mirando a la derecha que sale de una serie de líneas horizontales de niebla (a la izquierda). Señales: P-33 (visibilidad reducida) y panel S-890c."
+  },
+  "pic-obras": {
+    "viewBox": "0 0 100 86",
+    "svg": "<circle cx=\"58.3\" cy=\"7.4\" r=\"7.2\" fill=\"currentColor\"/><path fill=\"currentColor\" d=\"M9 7Q10 2.5 16 2.5H43Q50 3 51.5 11L49.5 26L41 34L33.5 25L28.5 36L15.5 34L8 20Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"8.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18.5 33L12.5 58L8 80.5H13.5\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"8.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 35L26.5 60L21.5 80.5H28\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.5 19.5L58 70\"/><circle cx=\"5\" cy=\"19\" r=\"3.2\" fill=\"currentColor\"/><polygon fill=\"currentColor\" points=\"40,85.5 53,74.5 65,66.5 75,67.5 87,76.5 100,85.5\"/>",
+    "desc": "Obrero inclinado cavando con una pala junto a un montón de tierra (a la derecha). Señal P-18 (obras), sobre fondo amarillo."
+  }
+}

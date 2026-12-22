@@ -1,0 +1,20 @@
+{
+ "peligro": "Las señales de **advertencia de peligro** avisan de que un riesgo está cerca para que adaptes la conducción. La mayoría son triángulos con la punta hacia arriba, borde rojo y fondo blanco; en obras, el fondo es amarillo. Las balizas P-9 y P-10 y las aspas P-11 y P-11a son las excepciones a la forma triangular.\n\n! Distingue «paso para peatones» (P-20a, con las rayas del paso) de «peatones» (P-20b, sin rayas): la segunda avisa de un lugar frecuentado por peatones.",
+ "prioridad": "Estas señales dicen quién pasa primero. El triángulo invertido es ceda el paso y el octógono rojo es stop: ninguna otra señal tiene esas formas.\n\n! R-5 y R-6 se confunden: mira tu flecha. Si la tuya es la **roja** (R-5), esperas tú. Si la tuya es la **blanca** (R-6, azul y cuadrada), pasas tú.",
+ "prohibicion-entrada": "Son redondas, con borde rojo, y afectan a quien se las encuentra de frente desde el lugar en que están colocadas. El pictograma dice a quién se prohíbe entrar.\n\n! «Circulación prohibida» (R-100, círculo blanco vacío) vale para **ambos sentidos**. «Entrada prohibida» (R-101, barra blanca) impide **entrar** por ese lado.",
+ "restriccion-paso": "Impiden el paso a los vehículos que superen la cifra indicada, o a todos hasta que cumplan una condición. Fíjate en qué mide cada una: masa total, masa por eje, longitud, anchura o altura.",
+ "prohibicion": "También redondas con borde rojo, prohíben o limitan una maniobra o una conducta. Como norma general empiezan a regir desde la vertical de la señal.\n\n! Una sola barra diagonal: prohibido **estacionar**, pero puedes parar. Dos barras en aspa: prohibido **parar y estacionar**.",
+ "obligacion": "Son redondas, de fondo azul y símbolo blanco. Indican algo que **debes** hacer.\n\n! La misma cifra cambia de sentido según la forma y el color: redonda con borde rojo es velocidad **máxima**; redonda azul, velocidad **mínima**; cuadrada azul, velocidad máxima **aconsejada**.",
+ "fin": "Indican dónde deja de aplicarse una señal anterior. Repiten su símbolo, tachado.",
+ "indicacion": "Informan de algo útil para circular: tipo de vía, sentido, pasos, aparcamientos o zonas especiales. Suelen ser cuadradas o rectangulares de fondo azul. Algunas sí llevan consigo reglas, como las de autopista, zona de coexistencia o zona de estancia y juego.\n\n! Zona de estancia y juego (S-28): máximo **10 km/h**. Zona de coexistencia (S-47): máximo **20 km/h**.",
+ "carriles": "Informan de cuántos carriles hay, hacia dónde van, cuáles aparecen o terminan y qué reglas tiene cada uno. Colócate con antelación en el que te conviene.",
+ "servicio": "Anuncian servicios útiles para quien circula. Son rectangulares o cuadradas, de fondo azul, con el símbolo del servicio.",
+ "paneles": "Se colocan debajo de otra señal y la completan: precisan distancia, longitud, sentido, horario o vehículos afectados. Nunca se leen por separado.",
+ "presenalizacion": "Se sitúan antes del cruce o la salida para que elijas carril con tiempo. El color del fondo te dice por qué tipo de vía seguirás.",
+ "direccion": "Se colocan en el propio cruce o salida y señalan el camino hacia cada destino.",
+ "identificacion": "Permiten saber en qué carretera estás. El color y las letras cambian según el tipo de vía y la red a la que pertenece.",
+ "localizacion": "Indican lugares y puntos de la vía, como límites, ríos o hitos kilométricos. Sirven para situarte y para decir dónde estás al pedir ayuda.",
+ "confirmacion": "Confirman, pasado un cruce, que sigues en la vía que querías, con destinos y distancias.",
+ "poblado": "Marcan el comienzo y el final del poblado.\n\n! La señal de entrada a poblado no solo informa: desde ella se aplican las reglas de circulación **en poblado**.",
+ "otras": "Completan el catálogo otras señales de uso menos frecuente."
+}

@@ -1,0 +1,110 @@
+// Pintado del contenido: apartados del temario (texto, tablas desde normativa.json, recuadros, esquemas, señales),
+// ficha de una señal y diálogo de reporte.
+import * as D from './data.js';
+import { h, md, num, modal, aviso, chip, ico, cargando, pon, anade } from './ui.js';
+import { anadirReporte } from './store.js';
+
+let REC = null;
+export function recursos() {
+  if (!REC) REC = Promise.all([D.normativa(), D.senales().catch(() => ({ senales: [], porId: new Map(), familias: [] })), D.esquemas().catch(() => ({}))]).then(([norm, sen, esq]) => ({ norm, sen, esq }));
+  return REC;
+}
+
+// Valor de una cifra de normativa.json con formato español. Las tablas del temario se pintan siempre desde ahí.
+export function cifra(norm, clave, conUnidad = false) {
+  const c = norm.cifras[clave];
+  if (!c) return '¿' + clave + '?';
+  const v = typeof c.valor === 'number' ? num(c.valor) : String(c.valor);
+  return conUnidad && c.unidad ? `${v} ${c.unidad}` : v;
+}
+function celda(norm, c) {
+  if (typeof c === 'string' && c.startsWith('@')) return h('td', { class: 'n' }, cifra(norm, c.slice(1)));
+  if (typeof c === 'number') return h('td', { class: 'n' }, num(c));
+  return h('td', { html: md(c ?? '') });
+}
+export function pintarTabla(norm, ref) {
+  const t = norm.tablas[ref];
+  if (!t) return h('p', { class: 'tenue' }, `(Tabla no disponible: ${ref})`);
+  const env = h('div', { class: 'tabla-env' },
+    h('table', { class: 'tabla' },
+      h('caption', null, t.titulo),
+      h('thead', null, h('tr', null, t.columnas.map((c) => h('th', { scope: 'col' }, c)))),
+      h('tbody', null, t.filas.map((f) => h('tr', null, f.map((c) => celda(norm, c)))))));
+  for (const n of t.notas || []) anade(env, h('p', { class: 'tabla-notas', html: md(n) }));
+  if (t.fuente) anade(env, h('p', { class: 'tabla-notas' }, 'Fuente: ' + t.fuente));
+  return env;
+}
+
+const quitaRotulo = (s, re) => String(s || '').replace(re, '');
+
+export function miniSenal(s, alPulsar) {
+  return h('button', { class: 'senal-mini', type: 'button', onclick: () => (alPulsar ? alPulsar(s) : fichaSenal(s)), 'aria-label': `${s.id}: ${s.nombre}` },
+    h('div', { class: 'dib', html: D.svgSenal(s) }), h('b', null, s.id), h('span', null, s.nombre));
+}
+
+export function fichaSenal(s) {
+  modal({
+    titulo: s.id,
+    cuerpo: h('div', null,
+      h('div', { class: 'senal-grande', html: D.svgSenal(s) }),
+      h('h3', null, s.nombre, ' ', s.nueva ? chip('Nueva o modificada en 2025', 'info') : null),
+      h('p', null, s.significado),
+      s.nota ? h('p', { class: 'tenue peq' }, s.nota) : null,
+      h('button', { class: 'btn chico fantasma', type: 'button', onclick: () => dialogoReporte('senal', s.id, `Señal ${s.id}`) }, 'Reportar un error en esta señal')),
+  });
+}
+
+export function pintarApartado(a, { norm, sen, esq }) {
+  const cont = h('div', { class: 'prosa' });
+  for (const b of a.bloques || []) {
+    switch (b.t) {
+      case 'p': anade(cont, h('p', { html: md(b.x) })); break;
+      case 'h': anade(cont, h('h3', null, b.x)); break;
+      case 'lista': anade(cont, h('ul', null, (b.items || []).map((i) => h('li', { html: md(i) })))); break;
+      case 'tabla': anade(cont, pintarTabla(norm, b.ref)); break;
+      case 'tablalibre': anade(cont, h('div', { class: 'tabla-env' }, h('table', { class: 'tabla' },
+        b.titulo ? h('caption', null, b.titulo) : null,
+        h('thead', null, h('tr', null, (b.cab || []).map((c) => h('th', { scope: 'col' }, c)))),
+        h('tbody', null, (b.filas || []).map((f) => h('tr', null, f.map((c) => h('td', { html: md(c) })))))))); break;
+      case 'ejemplo': anade(cont, h('div', { class: 'caja ejemplo' }, h('span', { class: 'rot' }, 'Ejemplo'), h('span', { html: md(quitaRotulo(b.x, /^\s*ejemplo[:.]\s*/i)) }))); break;
+      case 'trampa': anade(cont, h('div', { class: 'caja trampa' }, h('span', { class: 'rot' }, 'Ojo, trampa de examen'), h('span', { html: md(quitaRotulo(b.x, /^\s*ojo,?\s*trampa( de examen)?[:.]\s*/i)) }))); break;
+      case 'aviso': anade(cont, h('div', { class: 'caja aviso' }, h('span', { class: 'rot' }, b.rot || 'Aviso'), h('span', { html: md(b.x) }))); break;
+      case 'esquema': {
+        const e = esq[b.ref];
+        if (e && e.svg) anade(cont, h('figure', { class: 'esquema' }, h('div', { html: e.svg }), h('figcaption', null, b.pie || e.pie || e.titulo || '')));
+        break;
+      }
+      case 'senales': {
+        const l = (b.ids || []).map((id) => sen.porId.get(id)).filter(Boolean);
+        if (l.length) anade(cont, h('div', { class: 'senales-fila' }, l.map((s) => miniSenal(s))));
+        break;
+      }
+      default: break;
+    }
+  }
+  return cont;
+}
+
+export async function modalApartado(id) {
+  const x = await D.indice();
+  const meta = x.aptPorId.get(id);
+  if (!meta) return;
+  const cuerpo = h('div', null, cargando());
+  modal({ titulo: meta.titulo, cuerpo });
+  const [t, rec] = await Promise.all([D.temario(meta.bloque), recursos()]);
+  const a = t.apartados.find((y) => y.id === id);
+  pon(cuerpo, 
+    h('p', { class: 'articulos' }, (a.articulos || []).join(' · ')),
+    pintarApartado(a, rec),
+    h('a', { class: 'btn chico', href: `#/temario/${id}`, onclick: () => document.querySelector('.modal-fondo')?.remove() }, 'Abrir en el temario'));
+}
+
+export function dialogoReporte(tipo, ref, etiqueta) {
+  const nota = h('textarea', { placeholder: '¿Qué te parece dudoso o erróneo? (opcional)', 'aria-label': 'Nota' });
+  modal({
+    titulo: 'Reportar',
+    cuerpo: h('div', null, h('p', { class: 'tenue' }, `${etiqueta || ref}. Se guardará en tu lista de reportes (Ajustes), que puedes exportar para revisarla.`), nota),
+    acciones: [{ texto: 'Cancelar' }, { texto: 'Guardar reporte', clase: 'pri', al: () => { anadirReporte(tipo, ref, nota.value.trim()); aviso('Reporte guardado'); } }],
+  });
+}
+export { ico };
