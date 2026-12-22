@@ -18,3 +18,8 @@ Decisiones tomadas sin consultar, con su motivo.
 14. **Web de la DGT con contenido ajeno.** El 22/12/2026 unas 56 páginas de www.dgt.es devolvían publicidad de apuestas. Se sustituyeron por su copia de web.archive.org y se descartaron las irrecuperables.
 15. **Letra de la correcta.** La asigna la herramienta de importación, para que el reparto entre A, B y C sea equilibrado y no siga el orden de quien redacta.
 
+## Cierre del 22/12/2026
+- Se cambió a Opus 5.6 y se paró cerca del 40 % de la ventana de uso, por orden del usuario. Las auditorías de los bloques 1, 5, 8, 9 y 10 las hizo Sonnet para gastar menos; las de 2 y 4, Opus.
+- Las señales de orientación (dificultad 3) salen poco en los simulacros, para que no desplacen al resto.
+- Un dato sin respaldo legible en las fuentes guardadas se retira del mapa, del temario y del banco: colores del estado de la circulación y anulación del ISA.
+- `.nojekyll`: GitHub Pages sirve los ficheros tal cual.

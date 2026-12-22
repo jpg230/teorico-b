@@ -13,7 +13,7 @@ Un auditor que no ha redactado el bloque responde a ciegas, solo con las fuentes
 | 6 | 168 | 168 | 0 | 5 | 0 | 2 |
 | 7 | 412 | **pendiente** | | | | |
 | 8 | 305 | 305 | 0 | 7 | 0 | 0 |
-| 9 | 312 | **interrumpida, hay que repetirla** | | | | |
+| 9 | 312 | 312 | 0 | 6 | 0 | 0 |
 | 10 | 319 | 319 | 0 | 7 | 0 | 2 |
 
 Motivo de las correcciones: enunciados a los que faltaba un dato (quién entró primero en un estrechamiento) y artículos mal citados o incompletos. Las 2 eliminadas trataban los colores del estado de la circulación, sin fuente legible; se retiró también su punto.
