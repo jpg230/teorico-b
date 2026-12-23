@@ -81,6 +81,10 @@ export const ico = {
   descargar: I('<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/>'),
   subir: I('<path d="M12 16V4"/><path d="M7 8l5-5 5 5"/><path d="M4 21h16"/>'),
   copiar: I('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
+  voz: I('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/>'),
+  pausa: I('<path d="M8 5v14"/><path d="M16 5v14"/>', 'stroke-width="3"'),
+  comparar: I('<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>'),
+  repasar: I('<path d="M4 6h10"/><path d="M4 12h7"/><path d="M4 18h6"/><path d="M14 16l3 3 5-7"/>'),
   logo: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14324f"/><path d="M32 9l25 43H7z" fill="#fff" stroke="#e1001a" stroke-width="6" stroke-linejoin="round"/><text x="32" y="46" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="900" font-size="24" fill="#14324f">B</text></svg>',
 };
 export const icono = (nombre) => h('span', { html: ico[nombre] || '', style: 'display:contents' });

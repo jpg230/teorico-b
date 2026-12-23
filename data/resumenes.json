@@ -1,0 +1,1483 @@
+{
+ "resumenes": {
+  "1": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Las normas rigen en vías **públicas y privadas** de uso común. Quedan fuera las privadas cerradas al público, solo para propietarios y dependientes.",
+      "Peatón es también quien lleva andando una bici o un ciclomotor de dos ruedas.",
+      "**No son vehículos de motor:** ciclomotores, tranvías, vehículos para movilidad reducida, bicis de pedaleo asistido y patinetes (VMP).",
+      "Plataforma = **calzada + arcenes**.",
+      "Parada: voluntaria, **menos de 2 minutos** y sin abandonar el vehículo. Detención: obligada por emergencia, tráfico o norma, dure lo que dure.",
+      "Autopista: sin acceso desde las propiedades de al lado. Autovía: acceso limitado. Vía para automóviles: una sola calzada."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cifras"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Qué",
+      "Cifra"
+     ],
+     "filas": [
+      [
+       "Pedaleo asistido",
+       "Motor de 250 W; corta antes de 25 km/h"
+      ],
+      [
+       "VMP",
+       "Entre 6 y 25 km/h, una plaza"
+      ],
+      [
+       "Ciclomotor",
+       "45 km/h; 50 cm³ o 4 kW"
+      ],
+      [
+       "Turismo",
+       "Hasta 9 plazas con el conductor"
+      ],
+      [
+       "Remolque ligero",
+       "MMA hasta 750 kg"
+      ],
+      [
+       "Conductor en la masa en orden de marcha",
+       "75 kg"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Vías y luces"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Ciclomotor no es vehículo de motor; la **motocicleta**, sí.",
+      "Usuarios vulnerables: peatones, ciclistas, conductores de VMP y **motoristas con sus pasajeros**.",
+      "Poblado: el que tiene señales de entrada y salida.",
+      "Pista-bici: solo ciclos, separada del tráfico. Senda ciclable: ciclos y peatones.",
+      "Antiniebla delantera: **para ver**. Trasera: **para ser visto** con niebla densa.",
+      "Señal de emergencia: todos los intermitentes a la vez."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "En prácticas de autoescuela el conductor es **el profesor**, no el alumno."
+    },
+    {
+     "t": "trampa",
+     "x": "La **tara** incluye el combustible, pero no al conductor. La **MMA** es el tope; la masa en carga, lo que pesa ahora."
+    },
+    {
+     "t": "trampa",
+     "x": "La travesía está dentro de poblado, pero **no es vía urbana**."
+    },
+    {
+     "t": "trampa",
+     "x": "Remolque enganchado: **tren de carretera**. Semirremolque apoyado: **vehículo articulado**."
+    },
+    {
+     "t": "trampa",
+     "x": "Categoría ambiental **A** = los más contaminantes, no los mejores."
+    }
+   ],
+   "puntos": [
+    "p01-005",
+    "p01-009",
+    "p01-010",
+    "p01-017",
+    "p01-018",
+    "p01-031",
+    "p01-048",
+    "p01-050",
+    "p01-052",
+    "p01-064",
+    "p01-074",
+    "p01-076",
+    "p01-096",
+    "p01-103",
+    "p01-125",
+    "p01-129",
+    "p01-130",
+    "p01-162",
+    "p01-163",
+    "p01-170",
+    "p01-189",
+    "p01-190",
+    "p01-191",
+    "p01-202",
+    "p01-224",
+    "p01-225",
+    "p01-227",
+    "p01-228",
+    "p01-237",
+    "p01-032",
+    "p01-095",
+    "p01-145",
+    "p01-150",
+    "p01-159",
+    "p01-200",
+    "p01-214",
+    "p01-215"
+   ]
+  },
+  "2": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Con el **B**: coches de hasta 3.500 kg de MMA y 9 plazas; ciclomotores, triciclos (de más de 15 kW, desde los 21) y cuatriciclos.",
+      "Con **más de 3 años** de B, motos hasta 125 cm³, solo en España.",
+      "Llevas permiso de conducción, permiso de circulación y tarjeta ITV. El seguro es obligatorio, pero no hace falta llevar el recibo.",
+      "Permiso caducado: **no puedes conducir** ni un día.",
+      "Teórico: **30 preguntas, 30 minutos, 3 fallos** como máximo."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cifras"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Qué",
+      "Cifra"
+     ],
+     "filas": [
+      [
+       "Remolque de más de 750 kg, solo con B",
+       "Conjunto hasta 3.500 kg; hasta 4.250, código 96"
+      ],
+      [
+       "Vigencia del B",
+       "10 años; 5 desde los 65"
+      ],
+      [
+       "Puntos",
+       "12; novel 8; máximo 15"
+      ],
+      [
+       "Alcohol (general)",
+       "4 puntos hasta 0,50 mg/l; 6 si lo superas"
+      ],
+      [
+       "Móvil en la mano / sin sujetarlo",
+       "6 puntos / 3 puntos"
+      ],
+      [
+       "Señal L (V-13)",
+       "1 año"
+      ],
+      [
+       "ITV turismo",
+       "Exento 4 años; bienal hasta 10; luego anual"
+      ],
+      [
+       "Venta: vendedor / comprador",
+       "10 días / 30 días"
+      ],
+      [
+       "Recuperar saldo sin infracciones",
+       "2 años"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Documentos y trámites"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Seguro, permiso de circulación e ITV son del **vehículo**; el permiso de conducción, de la persona.",
+      "Cambio de domicilio o de datos: comunícalo en **15 días**.",
+      "El duplicado repone el documento, pero no alarga su validez.",
+      "Permiso internacional: dura 1 año y no sirve en España.",
+      "Los puntos son de la persona: valen para todos los vehículos.",
+      "La baja temporal voluntaria dura 1 año y se puede prorrogar."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "Novel para puntos: **hasta 3 años**. Tasa reducida en el baremo: **menos de 2 años**. La L: **1 año**."
+    },
+    {
+     "t": "trampa",
+     "x": "ITV **desfavorable**: solo al taller y a la ITV. **Negativa**: sale en grúa."
+    },
+    {
+     "t": "trampa",
+     "x": "La ITV caducada es grave, pero **no quita puntos**."
+    },
+    {
+     "t": "trampa",
+     "x": "Dejar caducar el permiso no obliga a examinarte otra vez: renuevas."
+    },
+    {
+     "t": "trampa",
+     "x": "El seguro obligatorio **no cubre las lesiones del conductor culpable**; sí las de sus ocupantes."
+    }
+   ],
+   "puntos": [
+    "p02-057",
+    "p02-059",
+    "p02-060",
+    "p02-061",
+    "p02-065",
+    "p02-068",
+    "p02-093",
+    "p02-098",
+    "p02-117",
+    "p02-124",
+    "p02-152",
+    "p02-158",
+    "p02-159",
+    "p02-164",
+    "p02-179",
+    "p02-183",
+    "p02-185",
+    "p02-196",
+    "p02-203",
+    "p02-215",
+    "p02-221",
+    "p02-235",
+    "p02-243",
+    "p02-270",
+    "p02-296",
+    "p02-297",
+    "p02-322",
+    "p02-346",
+    "p02-348",
+    "p02-363",
+    "p02-384",
+    "p02-134",
+    "p02-135",
+    "p02-153",
+    "p02-262",
+    "p02-308"
+   ]
+  },
+  "3": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "**Orden de mando:** agente > señales circunstanciales y balizas > semáforos > señales verticales > marcas viales.",
+      "Entre señales del mismo tipo, manda **la más restrictiva**.",
+      "Agente con el brazo levantado: se detienen todos, salvo quien no pueda hacerlo con seguridad o ya esté dentro del cruce.",
+      "Brazos en cruz: paran quienes lo ven **de frente o de espaldas**.",
+      "Brazo que sube y baja: **reduce**, no pares.",
+      "Silbato: toques cortos, paras; un toque largo, sigues."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Semáforos"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Luz",
+      "Significa"
+     ],
+     "filas": [
+      [
+       "Amarillo fijo",
+       "Detente, salvo que no puedas con seguridad"
+      ],
+      [
+       "Amarillo intermitente",
+       "Precaución y cede si corresponde"
+      ],
+      [
+       "Roja intermitente",
+       "Prohibido pasar (paso a nivel, puente móvil, bomberos)"
+      ],
+      [
+       "Flecha verde sobre semáforo rojo",
+       "Puedes seguir esa dirección, sin prioridad"
+      ],
+      [
+       "Aspa roja de carril",
+       "No ocupar el carril"
+      ],
+      [
+       "Flecha oblicua de carril",
+       "Cámbiate hacia donde apunta"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Señales y marcas"
+    },
+    {
+     "t": "senales",
+     "ids": [
+      "R-1",
+      "R-2",
+      "R-100",
+      "R-101",
+      "R-307",
+      "R-308"
+     ]
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Línea **continua**: no se atraviesa ni se pisa. Si hay continua y discontinua juntas, mira la de tu lado.",
+      "Transversal continua: línea de detención. Discontinua: de ceda el paso.",
+      "Amarilla discontinua: no estacionar. Amarilla continua: ni parar ni estacionar.",
+      "Fondo **amarillo**: obras. Fondo naranja: otra circunstancia.",
+      "Redonda roja: velocidad máxima. Redonda azul: mínima. Cuadrada azul: máxima aconsejada.",
+      "Panel rojo y blanco: no pasas. Azul y blanco: marca la curva."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cifras"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Qué",
+      "Cifra"
+     ],
+     "filas": [
+      [
+       "V-6, vehículo largo",
+       "Más de 12 m"
+      ],
+      [
+       "V-5, vehículo lento",
+       "No pasa de 40 km/h"
+      ],
+      [
+       "V-13, conductor novel",
+       "1 año"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "Si una señal de tipo superior es más permisiva, **manda igualmente**."
+    },
+    {
+     "t": "trampa",
+     "x": "La flecha verde de carril **no te libra** de un semáforo circular en rojo."
+    },
+    {
+     "t": "trampa",
+     "x": "**R-100** prohíbe circular en los dos sentidos; **R-101** prohíbe entrar por ese lado."
+    },
+    {
+     "t": "trampa",
+     "x": "**R-307** prohíbe parar y estacionar (aspa); **R-308**, solo estacionar."
+    },
+    {
+     "t": "trampa",
+     "x": "En obras la señal de entrada prohibida **sigue siendo roja**."
+    },
+    {
+     "t": "trampa",
+     "x": "**R-5**: esperas tú. **R-6** (azul y cuadrada): pasas tú."
+    }
+   ],
+   "puntos": [
+    "p03-023",
+    "p03-024",
+    "p03-025",
+    "p03-026",
+    "p03-027",
+    "p03-029",
+    "p03-057",
+    "p03-059",
+    "p03-060",
+    "p03-062",
+    "p03-064",
+    "p03-097",
+    "p03-098",
+    "p03-124",
+    "p03-125",
+    "p03-126",
+    "p03-127",
+    "p03-128",
+    "p03-132",
+    "p03-133",
+    "p03-134",
+    "p03-135",
+    "p03-138",
+    "p03-139",
+    "p03-216",
+    "p03-229",
+    "p03-230",
+    "p03-231",
+    "p03-281",
+    "p03-282",
+    "p03-312",
+    "p03-314",
+    "p03-315",
+    "p03-345",
+    "p03-357"
+   ]
+  },
+  "4": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Debes poder **detenerte dentro de lo que ves**, aunque no superes el límite.",
+      "Modera, y para si hace falta, ante peatones, niños, ciclistas, animales, pasos de peatones sin semáforo, pavimento deslizante o poca visibilidad.",
+      "Distancia de detención = reacción + frenado.",
+      "Deja **2 segundos** con el de delante; 3 o más con mojado."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cifras"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "Fuera de poblado",
+     "cab": [
+      "Vehículo",
+      "Autopista/autovía",
+      "Convencional"
+     ],
+     "filas": [
+      [
+       "Turismo y moto",
+       "120",
+       "90"
+      ],
+      [
+       "Autobús, mixto adaptable, derivado de turismo",
+       "100",
+       "90"
+      ],
+      [
+       "Camión, furgoneta, turismo con remolque",
+       "90",
+       "80"
+      ]
+     ]
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Poblado: **20** plataforma única, **30** un carril por sentido, **50** dos o más. Travesía: 50. Autopista o autovía en poblado: 80.",
+      "Mínima en autopista y autovía: **60**. En el resto, la mitad del límite genérico.",
+      "Camino sin pavimentar: 30. Bicis y ciclomotores: 45.",
+      "Fuera de poblado, transporte escolar y mercancías peligrosas: 10 km/h menos.",
+      "Más de 3.500 kg de MMA o de 10 m de largo, si no van a adelantar: **50 m** (no en poblado ni donde se prohíbe adelantar)."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cómo reducir y adaptarte"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Antes de reducir mucho: comprueba, **advierte** y frena sin brusquedad. Solo un peligro inminente te libra.",
+      "Cruce señalizado con visibilidad casi nula: máximo **50 km/h**.",
+      "Turismo con remolque o camión: nada de usar la tabla del turismo.",
+      "Si no llegas a la mínima y hay peligro de alcance: **señal de emergencia**.",
+      "De noche, detente dentro de la zona que alumbran tus luces.",
+      "Con hielo, la distancia de frenado puede ser hasta **10 veces** mayor.",
+      "A 50 km/h muere cerca del 50 % de los peatones atropellados; a 30, alrededor del 5 %.",
+      "El exceso se mide con el límite; la velocidad **excesiva**, con las circunstancias."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "La convencional solo permite 100 si hay separación física **y el titular lo ha fijado**. Ya no existe el margen de 20 km/h para adelantar."
+    },
+    {
+     "t": "trampa",
+     "x": "El tiempo de reacción (unos 0,75 s) depende de ti; los **metros** que recorres en él crecen con la velocidad."
+    },
+    {
+     "t": "trampa",
+     "x": "Doblar la velocidad **cuadruplica** la energía del choque."
+    },
+    {
+     "t": "trampa",
+     "x": "No existe el exceso de velocidad leve: es grave o muy grave."
+    }
+   ],
+   "puntos": [
+    "p04-001",
+    "p04-003",
+    "p04-018",
+    "p04-041",
+    "p04-042",
+    "p04-052",
+    "p04-055",
+    "p04-056",
+    "p04-061",
+    "p04-063",
+    "p04-075",
+    "p04-077",
+    "p04-078",
+    "p04-079",
+    "p04-085",
+    "p04-087",
+    "p04-094",
+    "p04-095",
+    "p04-133",
+    "p04-137",
+    "p04-139",
+    "p04-148",
+    "p04-161",
+    "p04-165",
+    "p04-175",
+    "p04-180",
+    "p04-194",
+    "p04-010",
+    "p04-035",
+    "p04-105",
+    "p04-120",
+    "p04-122",
+    "p04-151",
+    "p04-184"
+   ]
+  },
+  "5": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Siempre **R.S.M.**: retrovisor, señal y maniobra.",
+      "Quien se incorpora **cede**. En poblado, facilita la salida del autobús desde su parada, parando si hace falta.",
+      "Giro a la izquierda en calle de sentido único: pegado al **borde izquierdo**.",
+      "Se adelanta por la izquierda. Por la derecha: si el otro va a girar o parar a la izquierda, tranvía central, o poblado con dos o más carriles marcados.",
+      "Cuando te adelantan: cíñete a la derecha y no aceleres."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Prohibido"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Maniobra",
+      "Dónde no"
+     ],
+     "filas": [
+      [
+       "Cambiar de sentido",
+       "Sin visibilidad, pasos a nivel, túneles, autopista y autovía salvo lugar habilitado, donde no se puede adelantar"
+      ],
+      [
+       "Marcha atrás",
+       "Autopista y autovía, siempre"
+      ],
+      [
+       "Adelantar",
+       "Sin visibilidad, pasos para peatones, pasos a nivel, cruces con vía ciclista"
+      ],
+      [
+       "Parar",
+       "Curvas y rasantes sin visibilidad, túneles, intersecciones, pasos, carril bici, carril bus, plazas de discapacitados"
+      ],
+      [
+       "Solo estacionar",
+       "Carga y descarga, vado, doble fila, acera, zona limitada sin título"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cifras"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Qué",
+      "Cifra"
+     ],
+     "filas": [
+      [
+       "Marcha atrás complementaria",
+       "Máximo 15 m, sin invadir cruces"
+      ],
+      [
+       "Adelantar a ciclistas y peatones",
+       "1,5 m; fuera de poblado, 20 km/h menos que el límite"
+      ],
+      [
+       "Parada",
+       "Menos de 2 minutos"
+      ],
+      [
+       "Obstáculo grave",
+       "Dejar menos de 3 m libres"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Al dejar el coche"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "En interurbana, fuera de la calzada, a la derecha.",
+      "Cuesta arriba, **primera**; cuesta abajo, **marcha atrás**. Con cambio automático, la posición de estacionamiento."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "Si no puedes entrar, espera al **principio** del carril de aceleración, no al final."
+    },
+    {
+     "t": "trampa",
+     "x": "En intersecciones puedes adelantar a una moto; en un **paso para peatones o a nivel**, a nadie."
+    },
+    {
+     "t": "trampa",
+     "x": "Con más de un carril por sentido, para adelantar a un ciclista **cambias de carril por completo**."
+    },
+    {
+     "t": "trampa",
+     "x": "En un túnel con **dos o más** carriles por sentido no rige la prohibición de adelantar por túnel."
+    },
+    {
+     "t": "trampa",
+     "x": "Bajarte del coche, aunque sea un minuto, ya es **estacionar**."
+    }
+   ],
+   "puntos": [
+    "p05-001",
+    "p05-002",
+    "p05-009",
+    "p05-012",
+    "p05-014",
+    "p05-024",
+    "p05-027",
+    "p05-043",
+    "p05-046",
+    "p05-048",
+    "p05-055",
+    "p05-059",
+    "p05-064",
+    "p05-065",
+    "p05-067",
+    "p05-069",
+    "p05-087",
+    "p05-093",
+    "p05-095",
+    "p05-096",
+    "p05-098",
+    "p05-100",
+    "p05-113",
+    "p05-116",
+    "p05-117",
+    "p05-118",
+    "p05-123",
+    "p05-128",
+    "p05-138",
+    "p05-152",
+    "p05-156",
+    "p05-165",
+    "p05-180",
+    "p05-196"
+   ]
+  },
+  "6": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Ceder es no obligar al otro a frenar ni desviarse bruscamente.",
+      "Orden: **agente, semáforo, señal**. Sin nada, pasa el de la **derecha**.",
+      "Excepciones: vía pavimentada antes que sin pavimentar, tranvía, quien está dentro de la glorieta y quien circula por autopista o autovía.",
+      "Ceda el paso: cedes, paras solo si hace falta. **Stop**: paras siempre.",
+      "En glorieta se sale **desde el carril exterior** y señalizando.",
+      "No entres en un cruce si vas a quedarte dentro."
+     ]
+    },
+    {
+     "t": "senales",
+     "ids": [
+      "P-1",
+      "R-1",
+      "R-2",
+      "R-3",
+      "R-5",
+      "R-6"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Ciclistas, peatones y animales"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "El ciclista tiene prioridad en carril bici, paso ciclista o arcén señalizados, cuando giras para entrar en otra vía, y el grupo cuyo primero ya ha entrado.",
+      "Peatón: pasos para peatones, aceras, al girar aunque no haya paso, arcén, parada de transporte y filas escolares.",
+      "Animales: cañada señalizada, al girar y al cruzar un arcén."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Estrechamientos"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Sin señales, pasa quien entró primero.",
+      "Gran pendiente (**7 %** o más): pasa **el que sube**, salvo que llegue antes a un apartadero.",
+      "Marcha atrás: retrocede quien está más abajo en la lista: especiales que exceden, conjuntos, tracción animal, turismo con remolque ligero y autocaravanas, autobuses, camiones y furgones, turismos, especiales que no exceden y cuadriciclos, tres ruedas, motos y bicis."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Prioritarios"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Solo en **servicio urgente**, con luz (y sirena salvo que sea seguro omitirla).",
+      "Apártate a la derecha. En retención, forma el carril de emergencia.",
+      "Luz **roja** delantera de un coche policial detrás: para a la derecha y no salgas.",
+      "Coche particular con un herido grave: claxon intermitente y luces de emergencia, **respetando las normas**."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "Con ceda o stop **no hay regla de la derecha**: cedes a ambos lados."
+    },
+    {
+     "t": "trampa",
+     "x": "La **P-1** avisa de que la prioridad es tuya."
+    },
+    {
+     "t": "trampa",
+     "x": "Una calle estrecha o mala pero pavimentada **no pierde** la preferencia."
+    },
+    {
+     "t": "trampa",
+     "x": "Turismo y autobús: pasa el autobús; en cuesta fuerte, pasa **quien sube**."
+    },
+    {
+     "t": "trampa",
+     "x": "El prioritario nunca puede desobedecer a un agente."
+    }
+   ],
+   "puntos": [
+    "p06-001",
+    "p06-002",
+    "p06-006",
+    "p06-011",
+    "p06-012",
+    "p06-016",
+    "p06-017",
+    "p06-018",
+    "p06-021",
+    "p06-032",
+    "p06-037",
+    "p06-039",
+    "p06-041",
+    "p06-051",
+    "p06-052",
+    "p06-063",
+    "p06-064",
+    "p06-068",
+    "p06-070",
+    "p06-072",
+    "p06-079",
+    "p06-081",
+    "p06-083",
+    "p06-089",
+    "p06-095",
+    "p06-097",
+    "p06-101",
+    "p06-102",
+    "p06-113",
+    "p06-115",
+    "p06-120"
+   ]
+  },
+  "7": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Circula por la derecha. Varios carriles fuera de poblado: normalmente el derecho. En poblado, con carriles marcados, el que te convenga.",
+      "Retención en autopista o autovía: carril de emergencia **entre el carril izquierdo y el de su derecha**; los de la izquierda se van a la izquierda, el resto a la derecha.",
+      "Por autopista y autovía no: bicis, ciclomotores, VMP ni tracción animal. Los ciclistas mayores de 14, solo por el arcén de **autovía**.",
+      "Carril reversible o habilitado: **luz de cruce** a cualquier hora.",
+      "El brazo del conductor anula la luz que lo contradiga.",
+      "Peatón sin acera fuera de poblado: por la **izquierda**."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Luces"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Situación",
+      "Luz"
+     ],
+     "filas": [
+      [
+       "De noche en poblado",
+       "Cruce"
+      ],
+      [
+       "De noche fuera, mal iluminada, más de 40 km/h",
+       "Carretera, sin deslumbrar"
+      ],
+      [
+       "Niebla o lluvia intensa",
+       "Antiniebla delantera, cruce o carretera"
+      ],
+      [
+       "Niebla espesa, lluvia muy intensa",
+       "Además, antiniebla trasera"
+      ],
+      [
+       "Túnel",
+       "Obligatorias a cualquier hora"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cifras"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Qué",
+      "Cifra"
+     ],
+     "filas": [
+      [
+       "Carga sobresaliendo por detrás en turismo",
+       "10 % de la longitud; 15 % si es indivisible"
+      ],
+      [
+       "Anchura / altura máximas",
+       "2,55 m / 4 m"
+      ],
+      [
+       "Túnel sin adelantar",
+       "100 m o 4 s; más de 3.500 kg, 150 m o 6 s"
+      ],
+      [
+       "VMP",
+       "Desde 15 años"
+      ],
+      [
+       "Distancia a ciclista delante en ciudad",
+       "5 m"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Túneles, patinetes y mal tiempo"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Avería en túnel: señal de emergencia, posición, motor apagado, pide auxilio y sal.",
+      "**Incendio**: llave puesta, puertas abiertas y huye. **Retención**: quédate dentro.",
+      "VMP: nunca por acera, travesía ni vía interurbana por la calzada.",
+      "Aquaplaning: sujeta el volante y **no frenes** bruscamente.",
+      "Nieve: marcha larga al subir, corta al bajar."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "Calle de ciudad sin farolas: **cruce**, no carretera."
+    },
+    {
+     "t": "trampa",
+     "x": "Claxon para avisar de que adelantas: **solo fuera de poblado**."
+    },
+    {
+     "t": "trampa",
+     "x": "Al repostar apagas motor, luces, radio y móvil."
+    },
+    {
+     "t": "trampa",
+     "x": "De noche, al adelantar, quien adelanta pone cortas; el adelantado mantiene las largas **hasta que lo rebasan**."
+    },
+    {
+     "t": "trampa",
+     "x": "La carga que sobresale **por detrás** lleva panel V-20 de día y de noche; de noche, además, luz roja. Si sobresale por delante, de noche va luz blanca."
+    }
+   ],
+   "puntos": [
+    "p07-049",
+    "p07-057",
+    "p07-063",
+    "p07-080",
+    "p07-089",
+    "p07-095",
+    "p07-100",
+    "p07-103",
+    "p07-117",
+    "p07-119",
+    "p07-135",
+    "p07-147",
+    "p07-148",
+    "p07-153",
+    "p07-172",
+    "p07-182",
+    "p07-188",
+    "p07-190",
+    "p07-193",
+    "p07-198",
+    "p07-203",
+    "p07-217",
+    "p07-224",
+    "p07-226",
+    "p07-236",
+    "p07-245",
+    "p07-260",
+    "p07-270",
+    "p07-309",
+    "p07-312",
+    "p07-331",
+    "p07-336",
+    "p07-398",
+    "p07-414",
+    "p07-422"
+   ]
+  },
+  "8": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Móvil solo **sin manos y sin auriculares**. Legal no es seguro.",
+      "Pantallas e internet, no; el GPS sí, pero sin tocarlo en marcha.",
+      "Negarse a las pruebas es infracción. Están obligados todos los conductores, también ciclistas y VMP.",
+      "Con drogas **no hay tasa**: basta la presencia, salvo medicación recetada que no te afecte.",
+      "Solo el **tiempo** elimina el alcohol; ni café ni ducha."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Tasas"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Conductor",
+      "Aire (mg/l)",
+      "Sangre (g/l)"
+     ],
+     "filas": [
+      [
+       "General",
+       "0,25",
+       "0,5"
+      ],
+      [
+       "Novel (2 años) y profesionales",
+       "0,15",
+       "0,3"
+      ],
+      [
+       "Menor de edad",
+       "0",
+       "0"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cifras"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Qué",
+      "Cifra"
+     ],
+     "filas": [
+      [
+       "Entre las dos pruebas",
+       "Mínimo 10 minutos"
+      ],
+      [
+       "Pico de alcoholemia",
+       "30 a 90 minutos"
+      ],
+      [
+       "Descanso",
+       "Cada 2 horas o 200 km, 20 a 30 minutos"
+      ],
+      [
+       "Sueño necesario",
+       "7 a 9 horas"
+      ],
+      [
+       "Horas de más sueño",
+       "3 a 5 h y 14 a 16 h"
+      ],
+      [
+       "Tiempo de reacción",
+       "0,5 a 1 segundo"
+      ],
+      [
+       "Móvil",
+       "Riesgo por 4"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Al volante"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "El alcohol da **falsa seguridad**, alarga la reacción y produce efecto túnel.",
+      "Somnolencia: para y duerme 20 a 30 minutos.",
+      "Mira lejos y deja espacio; si alguien se te pega por detrás, **aumenta la distancia** con el de delante.",
+      "Ciclistas, motoristas y peatones no tienen carrocería: máxima precaución."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "Superar es ir **por encima**: justo 0,25 no supera el límite general."
+    },
+    {
+     "t": "trampa",
+     "x": "El análisis de contraste lo pagas por adelantado; si sale negativo, te devuelven el depósito."
+    },
+    {
+     "t": "trampa",
+     "x": "Las distracciones causan más accidentes **de día y en carretera**, sobre todo autopistas."
+    },
+    {
+     "t": "trampa",
+     "x": "La música relajante ayuda con el estrés, pero **perjudica si tienes sueño**."
+    },
+    {
+     "t": "trampa",
+     "x": "El estimulante no quita la fatiga: **la oculta**."
+    }
+   ],
+   "puntos": [
+    "p08-038",
+    "p08-058",
+    "p08-065",
+    "p08-069",
+    "p08-077",
+    "p08-093",
+    "p08-130",
+    "p08-132",
+    "p08-133",
+    "p08-138",
+    "p08-141",
+    "p08-157",
+    "p08-161",
+    "p08-165",
+    "p08-204",
+    "p08-214",
+    "p08-240",
+    "p08-242",
+    "p08-243",
+    "p08-339",
+    "p08-343",
+    "p08-364",
+    "p08-458"
+   ]
+  },
+  "9": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Seguridad **activa** evita el accidente (frenos, neumáticos, luces). **Pasiva** reduce daños (cinturón, airbag, reposacabezas, casco).",
+      "Cinturón: todos, en todas las vías.",
+      "Menor de edad que mide **135 cm o menos**: sistema de retención y detrás.",
+      "Dotación del turismo: **baliza V-16, un chaleco y rueda de repuesto** o sistema alternativo.",
+      "Con ABS, frena **a fondo** sin aflojar: conservas la dirección.",
+      "El conductor, chaleco al salir a la calzada o arcén en vía interurbana."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cifras"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Qué",
+      "Cifra"
+     ],
+     "filas": [
+      [
+       "Dibujo del neumático",
+       "1,6 mm legal; 3 mm recomendado"
+      ],
+      [
+       "Reposacabezas",
+       "A 4 cm como máximo"
+      ],
+      [
+       "Pecho al volante",
+       "25 cm; nunca menos de 10"
+      ],
+      [
+       "Silla infantil recomendada",
+       "Hasta 150 cm"
+      ],
+      [
+       "Reflectante de noche",
+       "Visible a 150 m"
+      ],
+      [
+       "Rueda de emergencia",
+       "80 km/h"
+      ],
+      [
+       "Apagar motor parado",
+       "Más de 60 segundos"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Ruedas, casco y ahorro"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Presión **en frío**, al menos una vez al mes. Desgaste central: presión alta.",
+      "Moto: casco y calzado cerrado en toda vía; guantes en interurbana.",
+      "Bici: casco en interurbana; menores de 16, siempre. VMP: siempre.",
+      "Aceite: el nivel en frío; el cambio en caliente.",
+      "Consume menos: marchas largas, velocidad uniforme y bajar con marcha, sin acelerar."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Ayudas y mecánica"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "El airbag **complementa** al cinturón, no lo sustituye.",
+      "ABS: evita que las ruedas se bloqueen. Control de tracción: que patinen. ESP: mantiene la trayectoria.",
+      "Aviso de colisión frontal: solo avisa. Frenada automática: frena si no reaccionas.",
+      "Nivel 2 de automatización: el responsable sigues siendo **tú**.",
+      "Aceite sin presión: para en cuanto sea seguro.",
+      "En una bajada larga usa el **freno motor**: reduce marchas."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "Taxistas, repartidores y profesores **ya no** están exentos del cinturón."
+    },
+    {
+     "t": "trampa",
+     "x": "Con silla a contramarcha delante, **desactiva el airbag**."
+    },
+    {
+     "t": "trampa",
+     "x": "Antiniebla trasera **obligatoria**; delantera, opcional."
+    },
+    {
+     "t": "trampa",
+     "x": "Extintor, botiquín y gafas de repuesto **no** son obligatorios en un turismo."
+    },
+    {
+     "t": "trampa",
+     "x": "Bajar en punto muerto es peligroso y **no** es conducción eficiente."
+    }
+   ],
+   "puntos": [
+    "p09-001",
+    "p09-002",
+    "p09-016",
+    "p09-051",
+    "p09-055",
+    "p09-058",
+    "p09-086",
+    "p09-095",
+    "p09-097",
+    "p09-104",
+    "p09-110",
+    "p09-118",
+    "p09-121",
+    "p09-139",
+    "p09-181",
+    "p09-184",
+    "p09-217",
+    "p09-310",
+    "p09-352",
+    "p09-353",
+    "p09-403",
+    "p09-410",
+    "p09-448",
+    "p09-175",
+    "p09-185",
+    "p09-189",
+    "p09-390"
+   ]
+  },
+  "10": {
+   "bloques": [
+    {
+     "t": "h",
+     "x": "Lo imprescindible"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "**PAS**: proteger, avisar (112) y socorrer, en ese orden.",
+      "Debe auxiliar el implicado, el que lo presencia y el que se entera.",
+      "No des de beber, no quites el casco y no muevas al herido salvo peligro vital.",
+      "Coche inmovilizado: **V-16 conectada**, chaleco antes de salir. Con lugar seguro, fuera; si no, dentro con cinturón.",
+      "Solo remolca un vehículo de auxilio."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Primeros auxilios"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Caso",
+      "Qué hacer"
+     ],
+     "filas": [
+      [
+       "Inconsciente y respira",
+       "De lado si lo dejas solo"
+      ],
+      [
+       "No respira",
+       "RCP: 30 compresiones y 2 ventilaciones, 100 por minuto"
+      ],
+      [
+       "Hemorragia",
+       "Presión directa, arteria y, al final, torniquete"
+      ],
+      [
+       "Shock",
+       "Pies más altos que la cabeza"
+      ],
+      [
+       "Quemadura",
+       "Agua fría; no romper ampollas"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Sanciones y delitos"
+    },
+    {
+     "t": "tablalibre",
+     "titulo": "",
+     "cab": [
+      "Qué",
+      "Cifra"
+     ],
+     "filas": [
+      [
+       "Leve / grave / muy grave",
+       "Hasta 100 / 200 / 500 €"
+      ],
+      [
+       "Drogas o negarse",
+       "1.000 €"
+      ],
+      [
+       "Pronto pago",
+       "50 % en 20 días naturales"
+      ],
+      [
+       "Delito de alcohol",
+       "Más de 0,60 mg/l o 1,2 g/l"
+      ],
+      [
+       "Delito de velocidad",
+       "Más de 60 km/h de exceso en urbana, 80 en interurbana"
+      ],
+      [
+       "Comprobar respiración",
+       "10 segundos"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Avisar y retirar"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Al 112: lugar exacto y sentido, vehículos, heridos y riesgos. No cuelgues hasta que te lo digan.",
+      "Con heridas leves y la vía segura no hace falta esperar, **salvo que algún implicado pida** la autoridad.",
+      "Con muertos o heridos graves no cambies el estado de las cosas, salvo por seguridad.",
+      "Vehículo que aún circula pero necesita ayuda: arcén derecho hasta la primera salida.",
+      "No socorrer y marcharte tras causar el accidente pueden ser delito."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Trampas"
+    },
+    {
+     "t": "trampa",
+     "x": "La gasa empapada **no se retira**."
+    },
+    {
+     "t": "trampa",
+     "x": "La baliza V-16 **no llama** al 112; los triángulos ya no valen en coches españoles."
+    },
+    {
+     "t": "trampa",
+     "x": "El primer tramo de velocidad es **grave**, aunque cueste 100 € y no quite puntos."
+    },
+    {
+     "t": "trampa",
+     "x": "Conducir con el permiso caducado es infracción; **sin haberlo tenido nunca o sin puntos**, delito."
+    },
+    {
+     "t": "trampa",
+     "x": "Cinturón de un adulto: paga él. Casco del pasajero: responde **el conductor**."
+    }
+   ],
+   "puntos": [
+    "p10-004",
+    "p10-006",
+    "p10-010",
+    "p10-019",
+    "p10-044",
+    "p10-060",
+    "p10-064",
+    "p10-092",
+    "p10-096",
+    "p10-097",
+    "p10-100",
+    "p10-107",
+    "p10-134",
+    "p10-149",
+    "p10-259",
+    "p10-317",
+    "p10-319",
+    "p10-323",
+    "p10-335",
+    "p10-357",
+    "p10-414",
+    "p10-417",
+    "p10-446",
+    "p10-449",
+    "p10-463",
+    "p10-009",
+    "p10-011",
+    "p10-048",
+    "p10-137",
+    "p10-473",
+    "p10-478"
+   ]
+  }
+ }
+}

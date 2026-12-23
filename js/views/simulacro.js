@@ -2,13 +2,13 @@
 import { st, guardar, guardarSimulacro, registrarRespuesta, nuevaSesion } from '../store.js';
 import * as D from '../data.js';
 import { h, ico, barra, chip, cab, pct, mmss, fecha, barajar, confirmar, aviso, cargando, pon, anade } from '../ui.js';
-import { pintarPregunta, pintarExplicacion } from '../quiz.js';
+import { pintarPregunta, pintarExplicacion, iniciar } from '../quiz.js';
 import { recursos } from '../contenido.js';
 import { reparto } from '../oficiales.js';
 
 const icono = (n) => h('span', { html: ico[n], style: 'display:contents' });
 
-// Cuántas preguntas toca a cada bloque: según lo contado en los exámenes oficiales cargados o, si no hay bastantes, por igual
+// Cuántas preguntas toca a cada bloque: según lo contado en los test de la DGT o, si no hay bastantes, por igual
 function cupos(N, bloques, rep) {
   if (!rep || !rep.fiable) {
     const base = Math.floor(N / bloques.length), cupo = new Map(bloques.map((b) => [b.n, base]));
@@ -17,17 +17,20 @@ function cupos(N, bloques, rep) {
   }
   const f = barajar(bloques).map((b) => { const v = (N * (rep.n.get(b.n) || 0)) / rep.total; return { n: b.n, ent: Math.floor(v), res: v % 1 }; }).sort((a, b) => b.res - a.res);
   let faltan = N - f.reduce((s, y) => s + y.ent, 0);
-  return new Map(f.map((y) => [y.n, y.ent + (faltan-- > 0 ? 1 : 0)]));
+  const cupo = new Map(f.map((y) => [y.n, y.ent + (faltan-- > 0 ? 1 : 0)]));
+  // Ningún bloque se queda fuera: el que saldría con cero toma una del que más tiene
+  for (const [k, v] of cupo) if (!v) { const mayor = [...cupo].sort((a, b) => b[1] - a[1])[0][0]; cupo.set(mayor, cupo.get(mayor) - 1); cupo.set(k, 1); }
+  return cupo;
 }
 
 // Preguntas al azar repartidas entre los bloques, sin repetir punto del mapa
 async function componer(x) {
   const N = x.examen.preguntas, bloques = x.bloques.filter((b) => x.preg.some((q) => q.bloque === b.n));
-  const cupo = cupos(N, bloques, await reparto());
+  const cupo = cupos(N, bloques, await reparto(x));
   const ids = [], puntos = new Set();
   for (const b of bloques) {
-    // Los carteles de orientación menos habituales (señal con dificultad 3) solo entran de vez en cuando
-    const pool = barajar(x.preg.filter((q) => q.bloque === b.n && !(q.senal && q.dif === 3 && Math.random() > 0.1)));
+    // Predomina la ruta esencial, como en el examen. Los carteles de orientación menos habituales (señal con dificultad 3) solo entran de vez en cuando
+    const pool = barajar(x.preg.filter((q) => q.bloque === b.n && !(q.senal && q.dif === 3 && Math.random() > 0.1) && (q.esencial || Math.random() < 0.3)));
     let n = 0; const resto = [];
     for (const q of pool) { if (n >= cupo.get(b.n)) break; if (q.puntos.some((p) => puntos.has(p))) { resto.push(q); continue; } ids.push(q.id); q.puntos.forEach((p) => puntos.add(p)); n++; }
     for (const q of resto) { if (n >= cupo.get(b.n)) break; ids.push(q.id); n++; }
@@ -184,6 +187,11 @@ async function resultado(cont, x, id) {
     h('div', { class: 'tarjeta' }, h('h2', null, 'Por bloque'),
       h('ul', { class: 'lista' }, Object.entries(s.porBloque || {}).sort((a, b) => a[0] - b[0]).map(([n, b]) => h('li', null, h('div', { class: 'item', style: 'cursor:default' },
         h('span', { class: 'num' }, n), h('span', { class: 'crece' }, h('div', null, (x.bloquePorN.get(Number(n)) || {}).titulo || ''), barra([[pct(b.ok, b.t), ''], [pct(b.t - b.ok, b.t), 'b3']])), h('strong', null, `${b.ok}/${b.t}`)))))));
+  if (s.oficial && s.detalle && s.fallos) { // practicar en la app los mismos puntos que se han fallado en el examen oficial
+    const qs = await D.preguntas(s.detalle.filter((d) => d.r !== null).map((d) => d.q)), r = new Map(s.detalle.map((d) => [d.q, d.r]));
+    const pts = [...new Set(qs.filter((q) => r.get(q.id) !== q.correcta).flatMap((q) => q.puntos || []))], ids = [...new Set(pts.flatMap((p) => barajar(x.pregDePunto.get(p) || []).slice(0, 2)))].slice(0, 20);
+    if (ids.length) anade(cont, h('button', { class: 'btn bloque', type: 'button', style: 'margin-bottom:14px', onclick: () => iniciar({ tipo: 'ids', titulo: 'Lo que has fallado', ids, volver: `#/simulacro/resultado/${s.id}` }) }, `Practicar lo que has fallado (${ids.length})`));
+  }
   if (!s.detalle) { anade(cont, h('p', { class: 'tenue' }, 'El detalle de este simulacro ya no se conserva.')); return; }
   const [lista, rec] = await Promise.all([D.preguntas(s.detalle.map((d) => d.q)), recursos()]);
   const porId = new Map(lista.map((q) => [q.id, q]));

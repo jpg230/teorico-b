@@ -13,16 +13,18 @@ export async function render(cont) {
   const flojo = bloqueMasFlojo(x, e, r);
   const li = listo(x, e, r);
   const pl = plan(x, e, r);
-  const sigApt = x.leer.find((a) => !e.leidos[a.id]);
+  const sigApt = x.leer.find((a) => a.esencial && !e.leidos[a.id]) || x.leer.find((a) => !e.leidos[a.id]);
+  const nada = !r.resp.n && !r.apartados.leidos;
   const sinLeer = r.apartados.total - r.apartados.leidos;
   const icono = (n) => h('span', { html: ico[n], style: 'display:contents' });
 
   const tareas = [];
   if (e.simulacroEnCurso) tareas.push(h('a', { class: 'item', href: '#/simulacro' }, h('span', { class: 'num' }, icono('reloj')), h('span', { class: 'crece' }, h('div', { class: 'titulo' }, 'Tienes un simulacro a medias'), h('div', { class: 'sub' }, 'Puedes reanudarlo donde lo dejaste')), icono('flecha')));
   if (r.fallos > 0) tareas.push(h('button', { class: 'item', type: 'button', onclick: () => iniciar({ tipo: 'fallos' }) }, h('span', { class: 'num' }, icono('fallo')), h('span', { class: 'crece' }, h('div', { class: 'titulo' }, `Repasar mis fallos (${r.fallos})`), h('div', { class: 'sub' }, 'Salen del banco al acertarlas dos veces seguidas en sesiones distintas')), icono('flecha')));
+  if (r.repaso > 0) tareas.push(h('button', { class: 'item', type: 'button', onclick: () => iniciar({ tipo: 'repaso' }) }, h('span', { class: 'num' }, icono('plan')), h('span', { class: 'crece' }, h('div', { class: 'titulo' }, `Repasos de hoy (${r.repaso})`), h('div', { class: 'sub' }, 'Preguntas que fallaste y toca volver a ver')), icono('flecha')));
   if (flojo) { const b = x.bloquePorN.get(flojo.n);
     tareas.push(h('button', { class: 'item', type: 'button', onclick: () => iniciar({ tipo: 'tema', bloque: flojo.n }) }, h('span', { class: 'num' }, flojo.n), h('span', { class: 'crece' }, h('div', { class: 'titulo' }, `Tu bloque más flojo: ${b.titulo}`), h('div', { class: 'sub' }, flojo.motivo === 'aciertos' ? `${Math.round(flojo.p * 100)} % de aciertos` : `Has visto el ${Math.round(flojo.p * 100)} % de sus preguntas`)), icono('flecha'))); }
-  if (sigApt) tareas.push(h('a', { class: 'item', href: `#/temario/${sigApt.id}` }, h('span', { class: 'num' }, icono('libro')), h('span', { class: 'crece' }, h('div', { class: 'titulo' }, `Seguir leyendo: ${sigApt.titulo}`), h('div', { class: 'sub' }, `${sinLeer} ${sinLeer === 1 ? 'apartado' : 'apartados'} del temario sin leer`)), icono('flecha')));
+  if (sigApt) tareas.push(h('a', { class: 'item', href: `#/temario/${sigApt.id}` }, h('span', { class: 'num' }, icono('libro')), h('span', { class: 'crece' }, h('div', { class: 'titulo' }, `${nada ? 'Empieza por aquí' : 'Seguir leyendo'}: ${sigApt.titulo}`), h('div', { class: 'sub' }, sigApt.esencial ? `Ruta esencial: ${r.esencial.leidos} de ${r.esencial.apartados} apartados leídos` : `${sinLeer} ${sinLeer === 1 ? 'apartado' : 'apartados'} del temario sin leer`)), icono('flecha')));
   if (!tareas.length) tareas.push(h('div', { class: 'item' }, h('span', { class: 'crece' }, h('div', { class: 'titulo' }, 'Todo al día'), h('div', { class: 'sub' }, 'Haz un simulacro para mantenerte en forma'))));
 
   let heroe;
@@ -51,10 +53,10 @@ export async function render(cont) {
       h('div', { class: 'fila entre' }, h('h2', { style: 'margin:0' }, 'Tu progreso'), h('a', { href: '#/estadisticas', class: 'peq' }, 'Ver estadísticas')),
       h('div', { class: 'datos', style: 'margin:12px 0' },
         dato(`${pct(r.resp.ok, r.resp.n)} %`, 'aciertos'),
-        dato(`${pct(r.puntos.dominados, r.puntos.total)} %`, 'puntos dominados'),
+        dato(`${pct(r.esencial.dominados, r.esencial.total)} %`, 'ruta esencial dominada'),
         dato(`${pct(r.apartados.leidos, r.apartados.total)} %`, 'temario leído')),
-      barra([[pct(r.puntos.dominados, r.puntos.total), ''], [pct(r.puntos.vistos, r.puntos.total), 'b2']], true),
+      barra([[pct(r.esencial.dominados, r.esencial.total), ''], [pct(r.esencial.vistos, r.esencial.total), 'b2']], true),
       h('p', { class: 'peq tenue', style: 'margin-top:10px' }, h('span', { class: 'luz' + (li.listo ? ' si' : '') }),
-        li.listo ? 'Listo para examen: cinco últimos simulacros aptos y más del 90 % de los puntos dominados.' : `Listo para examen: aún no (${li.aptosSeguidos} de 5 simulacros aptos seguidos; ${Math.round(li.pctPuntos)} % de puntos dominados de 90 %).`)));
+        li.listo ? 'Listo para examen: cinco últimos simulacros aptos y más del 90 % de la ruta esencial dominada.' : `Listo para examen: aún no (${li.aptosSeguidos} de 5 simulacros aptos seguidos; ${Math.round(li.pctPuntos)} % de la ruta esencial dominada, de 90 %).`)));
 }
 export { chip };

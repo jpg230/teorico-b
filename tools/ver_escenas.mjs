@@ -1,0 +1,8 @@
+// Hoja con los dibujos de situación para revisarlos. Uso: node tools/ver_escenas.mjs salida.html [fichero.json] [desde] [cuántos]
+import fs from 'node:fs'; import { dibujar } from '../js/escenas.js'; import { leer, nn, existe } from './lib.mjs';
+const [, , sal, fich = 'data/escenas.json', desde = 0, cuantos = 24] = process.argv;
+const d = leer(fich), S = leer('data/senales.json'), pi = leer('data/senales-pictos.json'), sen = { porId: new Map(S.senales.map((s) => [s.id, s])) };
+const banco = new Map(); for (let i = 1; i <= 10; i++) if (existe(`data/preguntas/b${nn(i)}.json`)) for (const q of leer(`data/preguntas/b${nn(i)}.json`).preguntas) banco.set(q.id, q);
+const lista = (Array.isArray(d) ? d : Object.entries(d.escenas || d)).slice(+desde, +desde + +cuantos);
+const sprite = Object.entries(pi.simbolos || pi).map(([id, s]) => typeof s === 'string' ? (s.trim().startsWith('<symbol') ? s : `<symbol id="${id}" viewBox="0 0 100 100">${s}</symbol>`) : `<symbol id="${id}" viewBox="${s.viewBox || '0 0 100 100'}">${s.svg || ''}</symbol>`).join('');
+fs.writeFileSync(sal, `<!doctype html><meta charset="utf-8"><style>body{font:12px system-ui;margin:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#fff}div{border:1px solid #ccc;padding:4px}svg{width:100%;display:block}small{color:#555}</style><svg style="position:absolute;width:0;height:0">${sprite}</svg>` + lista.map(([id, z]) => { const q = banco.get(id); return `<div>${dibujar(z, sen)}<b>${id}</b> ${q ? q.enunciado : ''}${q ? `<br><small>${q.opciones.map((o, i) => (i === q.correcta ? '✔' : '') + o).join(' · ')}</small>` : ''}</div>`; }).join(''));

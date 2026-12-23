@@ -12997,6 +12997,50 @@
    "nota": "Cifra orientativa de la DGT («pueden ser necesarios hasta»): preguntarla siempre como aproximada."
   },
   {
+   "id": "p04-214",
+   "bloque": 4,
+   "subtema": "b04-s01",
+   "tipo": "pauta",
+   "texto": "Los límites de velocidad se establecen para garantizar la seguridad y la fluidez de la circulación.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    1
+   ]
+  },
+  {
+   "id": "p04-215",
+   "bloque": 4,
+   "subtema": "b04-s04",
+   "tipo": "pauta",
+   "texto": "La mayoría de los atropellos con muerte del peatón se producen en vías urbanas.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "p04-216",
+   "bloque": 4,
+   "subtema": "b04-s01",
+   "tipo": "pauta",
+   "texto": "El navegador puede ayudar a controlar la velocidad, pero la fuente de información principal es siempre el velocímetro.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    1,
+    14
+   ]
+  },
+  {
    "id": "p05-001",
    "bloque": 5,
    "subtema": "b05-s01",
@@ -16407,6 +16451,51 @@
    "doble": false,
    "materias": [
     1
+   ]
+  },
+  {
+   "id": "p05-263",
+   "bloque": 5,
+   "subtema": "b05-s10",
+   "tipo": "pauta",
+   "texto": "En los ascensos prolongados los ciclistas pueden cambiar bruscamente de trayectoria por el esfuerzo del pedaleo, así que hay que extremar el cuidado al adelantarlos.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "p05-264",
+   "bloque": 5,
+   "subtema": "b05-s10",
+   "tipo": "pauta",
+   "texto": "Una bicicleta que lleva un pasajero se desestabiliza con más facilidad, por lo que hay que aumentar la precaución al adelantarla.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "p05-265",
+   "bloque": 5,
+   "subtema": "b05-s10",
+   "tipo": "pauta",
+   "texto": "No deben hacerse señales acústicas cerca de los ciclistas: pueden asustarse y perder el equilibrio.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    3,
+    8
    ]
   },
   {
@@ -23232,6 +23321,20 @@
    ]
   },
   {
+   "id": "p07-459",
+   "bloque": 7,
+   "subtema": "b07-s22",
+   "tipo": "pauta",
+   "texto": "Para salir de una zona de barro donde patinan las ruedas motrices hay que colocar junto a ellas material que les dé adherencia.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    6
+   ]
+  },
+  {
    "id": "p08-010",
    "bloque": 8,
    "subtema": "b08-s09",
@@ -26670,6 +26773,120 @@
    ]
   },
   {
+   "id": "p08-579",
+   "bloque": 8,
+   "subtema": "b08-s14",
+   "tipo": "pauta",
+   "texto": "Los efectos secundarios de un medicamento pueden variar de una persona a otra según su edad, su fatiga o su estado físico.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    4
+   ]
+  },
+  {
+   "id": "p08-580",
+   "bloque": 8,
+   "subtema": "b08-s16",
+   "tipo": "pauta",
+   "texto": "Un mismo factor, como la falta de sueño, los sedantes o la monotonía de la vía, puede afectar de manera distinta a dos conductores.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    4
+   ]
+  },
+  {
+   "id": "p08-581",
+   "bloque": 8,
+   "subtema": "b08-s16",
+   "tipo": "pauta",
+   "texto": "Un síntoma de fatiga al conducir es que disminuye el número de correcciones que se hacen con el volante.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    4
+   ]
+  },
+  {
+   "id": "p08-582",
+   "bloque": 8,
+   "subtema": "b08-s17",
+   "tipo": "pauta",
+   "texto": "El conductor con sueño acepta un mayor nivel de riesgo.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    4
+   ]
+  },
+  {
+   "id": "p08-583",
+   "bloque": 8,
+   "subtema": "b08-s24",
+   "tipo": "pauta",
+   "texto": "A las personas mayores les resultan más difíciles las situaciones de tráfico complejas, como incorporarse a una vía donde se circula a alta velocidad.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "p08-584",
+   "bloque": 8,
+   "subtema": "b08-s05",
+   "tipo": "pauta",
+   "texto": "La mayor parte de las distracciones se relacionan con el estado psicofísico y el comportamiento del propio conductor.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    4
+   ]
+  },
+  {
+   "id": "p08-585",
+   "bloque": 8,
+   "subtema": "b08-s05",
+   "tipo": "pauta",
+   "texto": "El accidente más frecuente por usar el teléfono móvil mientras se conduce es la salida de la vía.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "p08-586",
+   "bloque": 8,
+   "subtema": "b08-s04",
+   "tipo": "pauta",
+   "texto": "El criterio del conductor debe prevalecer sobre las indicaciones del navegador.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    4
+   ]
+  },
+  {
    "id": "p09-001",
    "bloque": 9,
    "subtema": "b09-s01",
@@ -29986,6 +30203,179 @@
    "materias": [
     14,
     1
+   ]
+  },
+  {
+   "id": "p09-477",
+   "bloque": 9,
+   "subtema": "b09-s05",
+   "tipo": "pauta",
+   "texto": "La ropa es fundamental para quien va en motocicleta, porque su cuerpo está directamente expuesto a las inclemencias del tiempo.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    9,
+    14
+   ]
+  },
+  {
+   "id": "p09-478",
+   "bloque": 9,
+   "subtema": "b09-s05",
+   "tipo": "pauta",
+   "texto": "Si el casco no tiene pantalla de protección, conviene usar gafas para proteger los ojos.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    9,
+    14
+   ]
+  },
+  {
+   "id": "p09-479",
+   "bloque": 9,
+   "subtema": "b09-s07",
+   "tipo": "pauta",
+   "texto": "En las motocicletas con mandos de freno independientes, el freno delantero se acciona generalmente en el manillar con la mano derecha.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14
+   ]
+  },
+  {
+   "id": "p09-480",
+   "bloque": 9,
+   "subtema": "b09-s07",
+   "tipo": "pauta",
+   "texto": "Al llevar un pasajero en la motocicleta es más difícil que se bloquee la rueda trasera al frenar.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14
+   ]
+  },
+  {
+   "id": "p09-481",
+   "bloque": 9,
+   "subtema": "b09-s17",
+   "tipo": "pauta",
+   "texto": "Cambiar el carenado de una motocicleta puede afectar a su aerodinámica y a su consumo.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14,
+    16
+   ]
+  },
+  {
+   "id": "p09-482",
+   "bloque": 9,
+   "subtema": "b09-s10",
+   "tipo": "pauta",
+   "texto": "La exposición continuada a temperaturas altas endurece y agrieta las gomas de las escobillas del limpiaparabrisas.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14
+   ]
+  },
+  {
+   "id": "p09-483",
+   "bloque": 9,
+   "subtema": "b09-s06",
+   "tipo": "pauta",
+   "texto": "Conviene sustituir los neumáticos de invierno cuando suben las temperaturas, porque con calor se desgastan más deprisa.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14
+   ]
+  },
+  {
+   "id": "p09-484",
+   "bloque": 9,
+   "subtema": "b09-s17",
+   "tipo": "pauta",
+   "texto": "Si el vehículo ha estado mucho tiempo al sol, hay que abrir las ventanillas para ventilarlo antes de poner el aire acondicionado.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14,
+    16
+   ]
+  },
+  {
+   "id": "p09-485",
+   "bloque": 9,
+   "subtema": "b09-s12",
+   "tipo": "pauta",
+   "texto": "Un aceite de motor demasiado fluido pierde capacidad de lubricar y de proteger las piezas.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14
+   ]
+  },
+  {
+   "id": "p09-486",
+   "bloque": 9,
+   "subtema": "b09-s07",
+   "tipo": "pauta",
+   "texto": "Si para frenar hay que pisar a fondo el pedal, lo más probable es que haya un fallo en el sistema de frenos.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    14
+   ]
+  },
+  {
+   "id": "p09-487",
+   "bloque": 9,
+   "subtema": "b09-s17",
+   "tipo": "pauta",
+   "texto": "Evitar los cambios de marcha innecesarios ahorra combustible.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    16
+   ]
+  },
+  {
+   "id": "p09-488",
+   "bloque": 9,
+   "subtema": "b09-s01",
+   "tipo": "pauta",
+   "texto": "El vehículo es el factor que menos accidentes causa como factor principal, gracias a las mejoras técnicas en su diseño y construcción.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    2,
+    14
    ]
   },
   {
@@ -33431,6 +33821,49 @@
    "doble": false,
    "materias": [
     2
+   ]
+  },
+  {
+   "id": "p10-534",
+   "bloque": 10,
+   "subtema": "b10-s12",
+   "tipo": "pauta",
+   "texto": "Los accidentes de tráfico generan daños materiales, costes sanitarios y costes administrativos.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    2
+   ]
+  },
+  {
+   "id": "p10-535",
+   "bloque": 10,
+   "subtema": "b10-s12",
+   "tipo": "pauta",
+   "texto": "La rehabilitación de las víctimas forma parte de los gastos sanitarios de los accidentes.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    2
+   ]
+  },
+  {
+   "id": "p10-536",
+   "bloque": 10,
+   "subtema": "b10-s12",
+   "tipo": "pauta",
+   "texto": "En vías interurbanas, la infracción más habitual de los peatones atropellados es estar o caminar por la calzada de forma antirreglamentaria.",
+   "norma": "DGT",
+   "articulo": "revista Tráfico y Seguridad Vial",
+   "cifras": [],
+   "doble": false,
+   "materias": [
+    2,
+    8
    ]
   },
   {

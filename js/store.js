@@ -13,10 +13,11 @@ function nuevoEstado() {
     modificado: Date.now(),
     dispositivo: Math.random().toString(36).slice(2, 10),
     sesion: 0,                 // contador de sesiones de test (cada test o simulacro es una sesión)
-    preg: {},                  // qid -> { n, ok, ko, pri (ts primera respuesta), ult (ts última), bien (última respuesta correcta), racha }
+    preg: {},                  // qid -> { n, ok, ko, pri (ts primera respuesta), ult (ts última), bien (última respuesta correcta), racha, paso y prox (repaso con calendario) }
     fallos: {},                // qid -> { desde, aciertos (0|1), sesion (última sesión en que se acertó), ts }
     leidos: {},                // id de apartado -> ts
     senales: {},               // id de señal -> { ok, ko, ult }
+    cifras: {},                // id de cifra -> { ok, ko, racha, ult }
     simulacros: [],            // { id, ts, total, fallos, sinResponder, apto, segundos, porBloque, detalle:[{q, r, d}] }
     simulacroEnCurso: null,    // { id, inicio, preguntas:[qid], respuestas:[idx|null], dudosas:[bool], restante (s), actual }
     actividad: {},             // 'AAAA-MM-DD' -> { preg, ok, leidos, sim }
@@ -117,9 +118,21 @@ export function racha() {
 // ---------- Sesiones y respuestas ----------
 export function nuevaSesion() { const e = cargar(); e.sesion = (e.sesion || 0) + 1; guardar(); return e.sesion; }
 
+// Repaso con calendario: lo que se ha fallado alguna vez vuelve a salir a los 3, 7, 16, 35 y 75 días de haberlo recuperado
+const DIA = 86400000;
+export const PASOS = [3, 7, 16, 35, 75];
+const PROGRESO_ANTIGUO = 3 * DIA; // respuestas anteriores a esta función, que no guardaban la fecha
+export function tocaRepaso(qid, e = cargar()) { // ts en que toca repasarla, o null
+  const p = e.preg[qid];
+  if (!p || !p.bien || e.fallos[qid]) return null;
+  if (p.prox) return p.prox;
+  return p.ko > 0 && p.paso === undefined ? p.ult + PROGRESO_ANTIGUO : null;
+}
+
 // Registra una respuesta. Devuelve { entraEnFallos, saleDeFallos }
 export function registrarRespuesta(qid, correcta, sesion) {
   const e = cargar(); const ahora = Date.now();
+  const tocaba = tocaRepaso(qid, e);
   const p = e.preg[qid] || (e.preg[qid] = { n: 0, ok: 0, ko: 0, pri: ahora, ult: 0, bien: false, racha: 0 });
   if (!p.pri) p.pri = ahora;
   p.n++; p.ult = ahora; p.bien = !!correcta;
@@ -131,11 +144,15 @@ export function registrarRespuesta(qid, correcta, sesion) {
     // Toda pregunta fallada entra en el banco; si ya estaba, el contador vuelve a cero
     if (!f) r.entraEnFallos = true;
     e.fallos[qid] = { desde: f ? f.desde : ahora, aciertos: 0, sesion: null, ts: ahora };
+    p.paso = 0; delete p.prox;
   } else if (f) {
     // Sale del banco al acertarla dos veces seguidas en sesiones distintas
     if (f.sesion !== sesion) { f.aciertos = (f.aciertos || 0) + 1; f.sesion = sesion; f.ts = ahora; }
-    if (f.aciertos >= 2) { delete e.fallos[qid]; r.saleDeFallos = true; }
-  }
+    if (f.aciertos >= 2) { delete e.fallos[qid]; r.saleDeFallos = true; p.paso = 0; p.prox = ahora + PASOS[0] * DIA; }
+  } else if (tocaba && ahora >= tocaba - DIA / 2) { // acertada cuando tocaba: el siguiente repaso se aleja
+    p.paso = (p.paso || 0) + 1; r.repaso = PASOS[p.paso] || 0;
+    if (r.repaso) p.prox = ahora + r.repaso * DIA; else delete p.prox;
+  } else if (tocaba && !p.prox) { p.paso = p.paso || 0; p.prox = tocaba; }
   guardar();
   return r;
 }
@@ -150,6 +167,11 @@ export function marcarLeido(id, leido = true) {
 export function registrarSenal(id, correcta) {
   const e = cargar(); const s = e.senales[id] || (e.senales[id] = { ok: 0, ko: 0, ult: 0 });
   if (correcta) s.ok++; else s.ko++; s.ult = Date.now(); guardar();
+}
+
+export function registrarCifra(id, correcta) {
+  const e = cargar(); const c = e.cifras[id] || (e.cifras[id] = { ok: 0, ko: 0, racha: 0, ult: 0 });
+  if (correcta) { c.ok++; c.racha++; } else { c.ko++; c.racha = 0; } c.ult = Date.now(); guardar();
 }
 
 export function guardarSimulacro(sim) {
@@ -222,6 +244,7 @@ export function fusionar(otroBruto) {
   }
   for (const [a, t] of Object.entries(o.leidos || {})) { if (!e.leidos[a]) res.leidos++; e.leidos[a] = Math.max(e.leidos[a] || 0, t || 0); }
   for (const [s, v] of Object.entries(o.senales || {})) { const m = e.senales[s]; if (!m || (v.ult || 0) > (m.ult || 0)) e.senales[s] = v; }
+  for (const [s, v] of Object.entries(o.cifras || {})) { const m = e.cifras[s]; if (!m || (v.ult || 0) > (m.ult || 0)) e.cifras[s] = v; }
   const ids = new Set(e.simulacros.map((s) => s.id));
   for (const s of o.simulacros || []) if (!ids.has(s.id)) { e.simulacros.push(s); res.simulacros++; }
   e.simulacros.sort((a, b) => a.ts - b.ts);

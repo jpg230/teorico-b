@@ -30,3 +30,15 @@ Decisiones tomadas sin consultar, con su motivo.
 - **Reparto de los simulacros.** No hay reparto oficial publicado por temas. Con al menos 90 preguntas oficiales cargadas, los simulacros siguen el reparto contado en ellas; mientras tanto, usan el de la app, y la pantalla «Qué cae en el examen» lo dice.
 - **Tres grupos.** Entra: estudio normal. Ampliación (`docs/alcance.json`, 214 puntos): encaja en las materias, pero es un detalle poco probable; queda fuera de test, simulacros y estadísticas salvo que se active en Ajustes. Fuera: 20 puntos ajenos al permiso B, borrados. La clasificación es criterio propio a partir del Anexo V, a falta de los test oficiales.
 - **Vídeos de percepción del riesgo.** La DGT los anunció el 15/10/2025 para el último trimestre de ese año. No consta comunicación oficial de que se apliquen, así que el simulacro sigue sin vídeo y la app lo avisa.
+
+## Exámenes de la DGT, ruta esencial y material de repaso (23/12/2026)
+- **Preguntas de la DGT por otra vía.** El servidor de los test (sedeapl.dgt.gob.es) sigue sin responder. La DGT publica test de la prueba común en su revista «Tráfico y Seguridad Vial»: se han reunido 391 preguntas de los números 240 y 257 a 279 (2017-2026). Sustituye, solo para este archivo privado y por petición expresa, la regla de no usar la revista. Nada de ese texto ni de sus fotos está en el repositorio ni en la web: van en `privado/` (ignorado por git), para uso personal, y se cargan en cada dispositivo.
+- **Agrupación en exámenes.** La revista publica test de 14, 15 o 50 preguntas. Se han agrupado en 13 exámenes de 30; el último repite 4 para completar. No son, por tanto, exámenes tal como se pusieron en un aula.
+- **Preguntas desfasadas.** Se excluyen 5 que hoy no tienen ninguna opción correcta. En otras 4 la app enseña un aviso, porque la norma ha cambiado o la revista tiene una errata.
+- **Reparto de los simulacros.** Usan el recuento por bloque de esas 391 preguntas (`docs/reparto-dgt.json`, solo números), con al menos una pregunta de cada bloque. Es una orientación: la DGT no publica el reparto real.
+- **Contenido añadido.** Al comparar esas preguntas con el mapa faltaban 30 detalles: tienen ya su punto, su explicación y su pregunta de redacción propia.
+- **Ruta esencial.** 920 puntos (`docs/esencial.json`): lo que preguntan esos test y lo básico de cada materia, según `docs/ESPECIFICACION-ESENCIAL.md`. Un apartado es esencial si tiene al menos 4 de esos puntos o el 40 % de los suyos. Lo demás no se borra: queda para después.
+- **«Listo para examen».** Cinco últimos simulacros aptos y el 90 % de la ruta esencial dominada, en vez del 90 % de todo el mapa.
+- **Repaso con calendario.** Al salir del banco de fallos, la pregunta vuelve a los 3, 7, 16, 35 y 75 días. Si se falla, vuelve al banco.
+- **Dibujos.** Solo donde ayudan a entender la situación, sin revelar la respuesta.
+- **Voz.** Usa las voces en español del propio dispositivo; no se envía nada a ningún servicio desde la app.

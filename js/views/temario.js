@@ -1,9 +1,10 @@
 // Temario: índice de bloques, bloque, apartado, buscador y novedades normativas.
-import { st, marcarLeido } from '../store.js';
+import { st, guardar, marcarLeido } from '../store.js';
 import * as D from '../data.js';
 import { h, ico, barra, chip, cab, pct, md, esc, norm, sinMarcas, fecha, vacio, pon, anade } from '../ui.js';
 import { estadoPregunta, resumen } from '../stats.js';
 import { pintarApartado, recursos, dialogoReporte, miniSenal } from '../contenido.js';
+import { barraVoz } from '../voz.js';
 import { iniciar } from '../quiz.js';
 
 const icono = (n) => h('span', { html: ico[n], style: 'display:contents' });
@@ -15,6 +16,14 @@ export async function render(cont, [param]) {
   return apartado(cont, x, param);
 }
 
+// Qué parte del temario se muestra: la ruta esencial (por defecto) o todo
+const soloEsencial = () => ((st().ajustes || {}).ruta || 'esencial') === 'esencial';
+function selectorRuta(x, alCambiar) {
+  const n = x.leer.filter((a) => a.esencial).length;
+  return h('div', { class: 'segmentos', role: 'group', 'aria-label': 'Qué apartados mostrar', style: 'margin-top:12px' }, [['esencial', `Ruta esencial (${n})`], ['todo', `Todo (${x.leer.length})`]].map(([k, t]) =>
+    h('button', { type: 'button', 'aria-pressed': (soloEsencial() ? 'esencial' : 'todo') === k ? 'true' : 'false', onclick: () => { const e = st(); e.ajustes = { ...e.ajustes, ruta: k, ts: Date.now() }; guardar(true); alCambiar(); } }, t)));
+}
+
 function formBuscar(q = '') {
   const inp = h('input', { type: 'search', name: 'q', placeholder: 'Buscar en el temario…', value: q, 'aria-label': 'Buscar en el temario', autocomplete: 'off' });
   return h('form', { class: 'fila', role: 'search', onsubmit: (ev) => { ev.preventDefault(); const v = inp.value.trim(); if (v) location.hash = '#/buscar?q=' + encodeURIComponent(v); } },
@@ -23,17 +32,19 @@ function formBuscar(q = '') {
 
 // ---------- Índice ----------
 function indiceTemario(cont, x) {
-  const e = st(), r = resumen(x, e);
+  const e = st(), r = resumen(x, e), es = soloEsencial(), L = x.leer.filter((a) => !es || a.esencial), leidos = (l) => l.filter((a) => e.leidos[a.id]).length;
   anade(cont, cab('Temario'),
-    h('div', { class: 'tarjeta' }, formBuscar(),
+    h('div', { class: 'tarjeta' }, formBuscar(), selectorRuta(x, () => { cont.replaceChildren(); indiceTemario(cont, x); }),
+      es ? h('p', { class: 'tenue peq', style: 'margin-top:8px' }, 'Lo que más se pregunta. Empieza por aquí y deja el resto para después.') : null,
       h('div', { class: 'fila entre', style: 'margin-top:12px' },
-        h('span', { class: 'tenue peq' }, `${r.apartados.leidos} de ${r.apartados.total} apartados leídos`),
+        h('span', { class: 'tenue peq' }, `${leidos(L)} de ${L.length} apartados leídos`),
         h('a', { href: '#/novedades', class: 'peq' }, 'Novedades normativas')),
-      barra([[pct(r.apartados.leidos, r.apartados.total), '']])),
-    h('div', { class: 'tarjeta' }, h('ul', { class: 'lista' }, x.bloques.map((b) => { const s = r.bloques.get(b.n);
+      barra([[pct(leidos(L), L.length), '']])),
+    h('a', { class: 'btn bloque', style: 'margin-bottom:14px', href: '#/repasar' }, icono('repasar'), 'Resúmenes, cifras y lo que se confunde'),
+    h('div', { class: 'tarjeta' }, h('ul', { class: 'lista' }, x.bloques.map((b) => { const s = r.bloques.get(b.n), lb = L.filter((a) => a.bloque === b.n);
       return h('li', null, h('a', { class: 'item', href: `#/temario/b${String(b.n).padStart(2, '0')}` },
         h('span', { class: 'num' }, b.n),
-        h('span', { class: 'crece' }, h('div', { class: 'titulo' }, b.titulo), h('div', { class: 'sub' }, `${s.leidos} de ${s.apartados} apartados leídos · ${s.pDom} de ${s.puntos} puntos dominados`), barra([[pct(s.leidos, s.apartados), '']])),
+        h('span', { class: 'crece' }, h('div', { class: 'titulo' }, b.titulo), h('div', { class: 'sub' }, `${leidos(lb)} de ${lb.length} apartados leídos · ${s.pDom} de ${s.puntos} puntos dominados`), barra([[pct(leidos(lb), lb.length), '']])),
         icono('flecha'))); }))));
 }
 
@@ -42,15 +53,16 @@ function bloque(cont, x, n) {
   const b = x.bloquePorN.get(n);
   if (!b) { location.replace('#/temario'); return; }
   const e = st();
-  anade(cont, h('div', { class: 'migas' }, h('a', { href: '#/temario' }, 'Temario')), cab(`${n}. ${b.titulo}`, { atras: '#/temario' }));
+  anade(cont, h('div', { class: 'migas' }, h('a', { href: '#/temario' }, 'Temario')), cab(`${n}. ${b.titulo}`, { atras: '#/temario' }), selectorRuta(x, () => { cont.replaceChildren(); bloque(cont, x, n); }), h('div', { style: 'height:12px' }));
+  const es = soloEsencial();
   for (const s of b.subtemas) {
-    const aps = x.apartados.filter((a) => a.subtema === s.id);
+    const aps = x.apartados.filter((a) => a.subtema === s.id && (!es || a.esencial));
     if (!aps.length) continue;
     anade(cont, h('div', { class: 'tarjeta' }, h('h2', null, s.titulo),
       h('ul', { class: 'lista' }, aps.map((a) => { const qs = x.pregDeApartado(a.id); const dom = qs.filter((q) => estadoPregunta(q, e) === 'dominada').length;
         return h('li', null, h('a', { class: 'item', href: `#/temario/${a.id}` },
           h('span', { class: 'punto-estado' + (e.leidos[a.id] ? ' leido' : ''), 'aria-label': e.leidos[a.id] ? 'Leído' : 'Sin leer', html: e.leidos[a.id] ? ico.ok : '' }),
-          h('span', { class: 'crece' }, h('div', { class: 'titulo' }, a.titulo), h('div', { class: 'sub' }, `${dom} de ${qs.length} preguntas dominadas`, a.ampliacion ? ' · ampliación' : null)),
+          h('span', { class: 'crece' }, h('div', { class: 'titulo' }, a.titulo), h('div', { class: 'sub' }, `${dom} de ${qs.length} preguntas dominadas`, a.ampliacion ? ' · ampliación' : !es && a.esencial ? ' · esencial' : null)),
           icono('flecha'))); }))));
   }
 }
@@ -62,8 +74,8 @@ async function apartado(cont, x, id) {
   const [t, rec] = await Promise.all([D.temario(meta.bloque), recursos()]);
   const a = t.apartados.find((y) => y.id === id);
   const b = x.bloquePorN.get(meta.bloque);
-  const pos = x.apartados.findIndex((y) => y.id === id);
-  const ant = x.apartados[pos - 1], sig = x.apartados[pos + 1];
+  const ruta = x.apartados.filter((y) => y.id === id || !soloEsencial() || y.esencial), pos = ruta.findIndex((y) => y.id === id);
+  const ant = ruta[pos - 1], sig = ruta[pos + 1], prosa = pintarApartado(a, rec);
   const refB = `#/temario/b${String(meta.bloque).padStart(2, '0')}`;
   const pie = h('div');
   const pintarPie = () => {
@@ -85,7 +97,7 @@ async function apartado(cont, x, id) {
     h('div', { class: 'migas' }, h('a', { href: '#/temario' }, 'Temario'), ' › ', h('a', { href: refB }, `${meta.bloque}. ${b.titulo}`), ' › ', (x.subPorId.get(meta.subtema) || {}).titulo || ''),
     cab(a.titulo, { atras: refB }),
     h('p', { class: 'articulos' }, (a.articulos || []).join(' · ')),
-    h('div', { class: 'tarjeta' }, pintarApartado(a, rec)),
+    barraVoz(prosa), h('div', { class: 'tarjeta' }, prosa),
     pie);
   pintarPie();
 }

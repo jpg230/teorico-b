@@ -4,6 +4,7 @@ Aplicación web instalable para preparar el examen teórico del permiso B (Espa�
 
 - Temario y preguntas de redacción propia a partir de los textos consolidados del BOE. Ver [NORMATIVA.md](NORMATIVA.md), [COBERTURA.md](COBERTURA.md) y [AUDITORIA.md](AUDITORIA.md).
 - Señales dibujadas en SVG propio según el anexo I vigente del Reglamento General de Circulación.
+- Ruta esencial, simulacros, repaso con calendario, resúmenes, entrenador de cifras, comparador y lectura en voz alta.
 - Sin proceso de compilación: `node tools/servir.mjs 8080` la sirve en local.
 
 No es una publicación oficial de la DGT.

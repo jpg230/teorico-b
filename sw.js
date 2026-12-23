@@ -1,13 +1,16 @@
 // Service worker de Teórico B: guarda toda la app en caché para que funcione sin conexión.
 // La lista de ficheros y la versión las escribe tools/construir.mjs (no editar a mano entre las marcas).
 /* GENERADO-INICIO */
-const VERSION = '261222-f7a2240a';
+const VERSION = '261222-415c9153';
 const FICHEROS = [
   './',
   'index.html',
   'manifest.webmanifest',
   'data/indice.json',
   'css/app.css',
+  'data/cifras.json',
+  'data/comparador.json',
+  'data/escenas.json',
   'data/esquemas.json',
   'data/normativa.json',
   'data/novedades.json',
@@ -21,6 +24,7 @@ const FICHEROS = [
   'data/preguntas/b08.json',
   'data/preguntas/b09.json',
   'data/preguntas/b10.json',
+  'data/resumenes.json',
   'data/senales-pictos.json',
   'data/senales.json',
   'data/temario/b01.json',
@@ -42,6 +46,7 @@ const FICHEROS = [
   'js/app.js',
   'js/contenido.js',
   'js/data.js',
+  'js/escenas.js',
   'js/oficiales.js',
   'js/quiz.js',
   'js/stats.js',
@@ -53,9 +58,11 @@ const FICHEROS = [
   'js/views/oficiales.js',
   'js/views/plan.js',
   'js/views/practica.js',
+  'js/views/repasar.js',
   'js/views/senales.js',
   'js/views/simulacro.js',
-  'js/views/temario.js'
+  'js/views/temario.js',
+  'js/voz.js'
 ];
 /* GENERADO-FIN */
 const PREFIJO = 'teorico-b-';

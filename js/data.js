@@ -40,6 +40,10 @@ export async function indice() {
   x.cuenta = (p) => x.conAmpliacion || !x.ampliacion.has(p);
   x.leer = x.apartados.filter((a) => x.conAmpliacion || !a.ampliacion);
   if (!x.conAmpliacion) { x.preg = x.preg.filter((q) => q.puntos.some(x.cuenta)); x.puntos = x.puntos.filter(x.cuenta); }
+  // Ruta esencial: lo que más se pregunta. Se estudia primero y es lo que mide «Listo para examen»
+  x.esencial = new Set((b.esencial || []).filter(x.cuenta));
+  for (const a of x.apartados) { const n = a.puntos.filter((p) => x.esencial.has(p)).length; a.esencial = n >= 4 || (n > 0 && n >= a.puntos.length * 0.4); }
+  for (const q of x.pregTodas) q.esencial = q.puntos.some((p) => x.esencial.has(p));
   IDX = x;
   return x;
 }
@@ -48,6 +52,7 @@ export const normativa = () => json('normativa.json');
 export const mapa = () => json('mapa-contenidos.json');
 export const temario = (n) => json(`temario/b${nn(n)}.json`);
 export const esquemas = () => json('esquemas.json');
+export const escenas = () => json('escenas.json');
 export const novedades = () => json('novedades.json');
 
 const bancos = new Map();

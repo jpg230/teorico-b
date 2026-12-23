@@ -1,0 +1,17 @@
+{
+ "nota": "Preguntas por bloque contadas en los test de la revista Tráfico y Seguridad Vial (DGT), números 240 y 257 a 279 (2017-2026). Solo recuentos.",
+ "tests": 24,
+ "total": 391,
+ "bloques": {
+  "1": 3,
+  "2": 9,
+  "3": 65,
+  "4": 35,
+  "5": 49,
+  "6": 19,
+  "7": 61,
+  "8": 67,
+  "9": 61,
+  "10": 22
+ }
+}

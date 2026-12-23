@@ -236,3 +236,14 @@ details.pleg { border-top: 1px solid var(--borde); }
 details.pleg > summary { cursor: pointer; padding: 13px 4px; font-weight: 650; list-style: none; display: flex; align-items: center; gap: 12px; }
 details.pleg > summary::-webkit-details-marker { display: none; }
 details.pleg[open] > summary .flecha { transform: rotate(90deg); }
+
+/* Dibujos de situación, voz, cifras y comparador */
+.escena-preg { margin: 0 auto 14px; max-width: 420px; }
+.escena-preg svg { display: block; width: 100%; height: auto; max-height: 300px; border-radius: 12px; }
+.voz { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.voz select { width: auto; min-height: 40px; padding: 6px 10px; }
+.leyendo { background: var(--ambar-f, rgba(255, 200, 0, .22)); border-radius: 6px; box-shadow: 0 0 0 4px var(--ambar-f, rgba(255, 200, 0, .22)); }
+.cifra-op { font-weight: 700; font-size: 1.1rem; }
+.mini-pareja { display: flex; gap: 6px; } .mini-pareja svg { width: 34px; height: 34px; display: block; }
+.tabla.comparar th, .tabla.comparar td { vertical-align: top; min-width: 104px; } .tabla.comparar th:first-child { min-width: 78px; }
+.dib-comparar { display: grid; place-items: center; margin-bottom: 6px; } .dib-comparar svg { height: 72px; width: auto; max-width: 110px; }

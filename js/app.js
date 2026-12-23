@@ -23,12 +23,13 @@ const NAV = [
   { ruta: '#/simulacro', txt: 'Simulacro', ico: 'reloj', base: /^#\/simulacro/, ancho: true },
   { ruta: '#/oficiales', txt: 'Exámenes DGT', ico: 'bandera', base: /^#\/(oficiales|que-cae)/, ancho: true },
   { ruta: '#/fallos', txt: 'Mis fallos', ico: 'fallo', base: /^#\/fallos/, ancho: true },
+  { ruta: '#/repasar', txt: 'Repasar', ico: 'repasar', base: /^#\/(repasar|resumen|cifras|comparar)/, ancho: true },
   { ruta: '#/trampas', txt: 'Trampas', ico: 'trampa', base: /^#\/trampas/, ancho: true },
   { ruta: '#/senales', txt: 'Señales', ico: 'senal', base: /^#\/senales/ },
   { ruta: '#/estadisticas', txt: 'Estadísticas', ico: 'grafico', base: /^#\/estadisticas/, ancho: true },
   { ruta: '#/plan', txt: 'Plan de estudio', ico: 'plan', base: /^#\/plan/, ancho: true },
   { ruta: '#/ajustes', txt: 'Ajustes', ico: 'ajustes', base: /^#\/ajustes/, ancho: true },
-  { ruta: '#/mas', txt: 'Más', ico: 'mas', base: /^#\/(mas|simulacro|oficiales|que-cae|fallos|trampas|estadisticas|plan|ajustes)/, movil: true },
+  { ruta: '#/mas', txt: 'Más', ico: 'mas', base: /^#\/(mas|repasar|resumen|cifras|comparar|simulacro|oficiales|que-cae|fallos|trampas|estadisticas|plan|ajustes)/, movil: true },
 ];
 function pintarNav() {
   const nav = document.getElementById('nav');
@@ -52,6 +53,10 @@ const RUTAS = [
   [/^#\/que-cae$/, () => import('./views/oficiales.js'), 'queCae'],
   [/^#\/fallos$/, () => import('./views/practica.js'), 'fallos'],
   [/^#\/trampas$/, () => import('./views/practica.js'), 'trampas'],
+  [/^#\/repasar$/, () => import('./views/repasar.js')],
+  [/^#\/resumen(?:\/(\d+))?$/, () => import('./views/repasar.js'), 'resumen'],
+  [/^#\/cifras$/, () => import('./views/repasar.js'), 'cifras'],
+  [/^#\/comparar(?:\/([\w-]+))?$/, () => import('./views/repasar.js'), 'comparar'],
   [/^#\/senales(?:\/(tarjetas))?$/, () => import('./views/senales.js')],
   [/^#\/estadisticas$/, () => import('./views/estadisticas.js')],
   [/^#\/plan$/, () => import('./views/plan.js')],

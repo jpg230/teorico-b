@@ -1,7 +1,9 @@
 // Tests con corrección inmediata: selección de preguntas, pintado de la pregunta y motor del test.
-import { st, registrarRespuesta, nuevaSesion } from './store.js';
+import { st, guardar, registrarRespuesta, nuevaSesion, tocaRepaso } from './store.js';
 import * as D from './data.js';
 import { h, ico, aviso, barra, chip, barajar, confirmar, cargando, pct, pon, anade } from './ui.js';
+import { dibujar } from './escenas.js';
+import { hayVoz, leer, parar, estado } from './voz.js';
 import { modalApartado, dialogoReporte, recursos } from './contenido.js';
 
 export const TRAMPAS = {
@@ -25,9 +27,11 @@ export function elegir(candidatos, n, { soloNuevas = false } = {}) {
     if (!p || !p.n) sin.push(q); else if (e.fallos[q.id] || !p.bien) flojas.push(q); else resto.push(q);
   }
   let orden;
-  if (soloNuevas) orden = barajar(sin);
+  // Entre las no vistas, primero las de la ruta esencial
+  const nuevas = (l) => { const m = barajar(l); return [...m.filter((q) => q.esencial), ...m.filter((q) => !q.esencial)]; };
+  if (soloNuevas) orden = nuevas(sin);
   else {
-    const f = barajar(flojas), s = barajar(sin);
+    const f = barajar(flojas), s = nuevas(sin);
     const cupoF = Math.min(f.length, Math.max(1, Math.round(n * 0.3)));
     resto.sort((a, b) => (e.preg[a.id].ult || 0) - (e.preg[b.id].ult || 0));
     orden = [...f.slice(0, cupoF), ...s, ...f.slice(cupoF), ...resto];
@@ -63,6 +67,10 @@ export async function componer(desc) {
       const ids = Object.keys(e.fallos).filter((q) => x.pregPorId.has(q)).sort((a, b) => (e.fallos[a].ts || 0) - (e.fallos[b].ts || 0)).slice(0, desc.n || 20);
       return { titulo: 'Repaso de mis fallos', ids: barajar(ids), volver: '#/fallos', vacio: 'No tienes fallos pendientes de repaso.' };
     }
+    case 'repaso': {
+      const lim = Date.now() + 43200000, l = x.preg.map((q) => [q.id, tocaRepaso(q.id, e)]).filter(([, t]) => t && t <= lim).sort((a, b) => a[1] - b[1]).slice(0, desc.n || 20);
+      return { titulo: 'Repasos de hoy', ids: barajar(l.map(([id]) => id)), volver: '#/fallos', vacio: 'Hoy no toca ningún repaso.' };
+    }
     case 'trampa': {
       const c = x.preg.filter((q) => (desc.trampa && desc.trampa !== 'todas' ? q.trampa === desc.trampa : !!q.trampa));
       return { titulo: desc.trampa && TRAMPAS[desc.trampa] ? 'Trampas: ' + TRAMPAS[desc.trampa] : 'Modo trampas', ids: elegir(c, desc.n || 10), volver: '#/trampas', vacio: 'No hay preguntas de este tipo.' };
@@ -94,6 +102,8 @@ export function abandonar() { TEST = null; persistir(); }
 export function pintarPregunta(q, { elegida = null, corregir = false, alElegir = null, sen = null } = {}) {
   const cont = h('div', { class: 'pregunta' });
   if (q.senal && sen) { const s = sen.porId.get(q.senal); if (s && s.svg) anade(cont, h('div', { class: 'senal-preg', html: s.svg, role: 'img', 'aria-label': 'Señal a la que se refiere la pregunta' })); }
+  const z = !q.senal && !q.imagen && sen && sen.escenas && sen.escenas[q.id];
+  if (z) { let svg = ''; try { svg = dibujar(z, sen); } catch (err) { console.warn('Dibujo no disponible', q.id, err); } if (svg) anade(cont, h('div', { class: 'escena-preg', html: svg, role: 'img', 'aria-label': 'Dibujo de la situación' })); }
   if (q.imagen) anade(cont, h('img', { class: 'imagen-preg', src: q.imagen, alt: 'Imagen de la pregunta' }));
   anade(cont, h('p', { class: 'enunciado' }, q.enunciado));
   anade(cont, h('div', { class: 'opciones', role: 'group', 'aria-label': 'Respuestas' }, q.opciones.map((t, i) => {
@@ -110,7 +120,7 @@ export function pintarPregunta(q, { elegida = null, corregir = false, alElegir =
 export function pintarExplicacion(q, x, { elegida, extra = null } = {}) {
   const sinResp = elegida === null || elegida === undefined;
   const ok = elegida === q.correcta;
-  const apt = x.apartadoDePregunta(q.id);
+  const apt = q.oficial ? (q.puntos || []).map((p) => x.aptDePunto.get(p)).find(Boolean) : x.apartadoDePregunta(q.id);
   return h('div', { class: 'explica ' + (ok ? 'ok' : 'mal') },
     h('div', { class: 'veredicto' }, ok ? 'Correcto' : `${sinResp ? 'Sin responder' : 'Incorrecto'}. La respuesta correcta es la ${'ABC'[q.correcta]}.`),
     q.aviso ? h('p', null, chip('Ojo', 'duda'), ' ', q.aviso) : null,
@@ -120,6 +130,23 @@ export function pintarExplicacion(q, x, { elegida, extra = null } = {}) {
     h('div', { class: 'fila envuelve' },
       apt ? h('button', { class: 'btn chico', type: 'button', onclick: () => modalApartado(apt) }, h('span', { html: ico.libro, style: 'display:contents' }), 'Ver en el temario') : null,
       h('button', { class: 'btn chico fantasma', type: 'button', onclick: () => dialogoReporte('pregunta', q.id, `Pregunta ${q.id}`) }, 'Reportar')));
+}
+
+// Lectura en voz alta de la pregunta (sin corregir) o de la corrección
+function partesVoz(q, elegida) {
+  if (elegida === undefined) return [{ texto: q.enunciado }, ...q.opciones.map((o, i) => ({ texto: `Opción ${'ABC'[i]}: ${o}` }))];
+  return [{ texto: elegida === q.correcta ? 'Correcto.' : `Incorrecto. La correcta es la ${'ABC'[q.correcta]}: ${q.opciones[q.correcta]}` }, ...(q.aviso ? [{ texto: q.aviso }] : []), { texto: q.explicacion || '' }];
+}
+function botonesVoz(q, elegida) {
+  if (!hayVoz) return null;
+  const caja = h('div', { class: 'voz' });
+  const auto = () => !!(st().ajustes || {}).vozAuto;
+  const lee = () => leer(partesVoz(q, elegida), pinta);
+  const pinta = () => pon(caja,
+    h('button', { class: 'btn chico', type: 'button', onclick: () => (estado() === 'parado' ? lee() : parar()) }, h('span', { html: estado() === 'parado' ? ico.voz : ico.x, style: 'display:contents' }), estado() === 'parado' ? 'Escuchar' : 'Parar'),
+    h('label', { class: 'interruptor peq' }, h('input', { type: 'checkbox', checked: auto(), onchange: (ev) => { const e = st(); e.ajustes = { ...e.ajustes, vozAuto: ev.target.checked, ts: Date.now() }; guardar(true); if (ev.target.checked) lee(); else parar(); } }), 'Leer siempre'));
+  pinta(); if (auto()) lee();
+  return caja;
 }
 
 // ---------- Vista del test ----------
@@ -140,6 +167,7 @@ export async function vistaTest(cont) {
   };
 
   const pintar = () => {
+    parar();
     if (t.i >= t.ids.length) return fin();
     const q = porId.get(t.ids[t.i]);
     const r = t.resp[t.i];
@@ -148,16 +176,17 @@ export async function vistaTest(cont) {
       if (t.resp[t.i]) return;
       const ok = i === q.correcta;
       const efecto = registrarRespuesta(q.id, ok, t.sesion);
-      t.resp[t.i] = { r: i, ok, entra: efecto.entraEnFallos, sale: efecto.saleDeFallos };
+      t.resp[t.i] = { r: i, ok, entra: efecto.entraEnFallos, sale: efecto.saleDeFallos, rep: efecto.repaso };
       persistir(); pintar();
     };
     const siguiente = () => { t.i++; persistir(); pintar(); window.scrollTo(0, 0); };
-    const extra = r ? (r.entra ? h('p', null, chip('Añadida a tu banco de fallos', 'mal')) : r.sale ? h('p', null, chip('Sale de tu banco de fallos', 'ok')) : (!r.ok ? h('p', null, chip('Sigue en tu banco de fallos: contador a cero', 'mal')) : (st().fallos[q.id] ? h('p', null, chip('Un acierto más en otra sesión y sale del banco de fallos', 'duda')) : null))) : null;
+    const extra = r ? (r.entra ? h('p', null, chip('Añadida a tu banco de fallos', 'mal')) : r.sale ? h('p', null, chip('Sale de tu banco de fallos: vuelve a repasarse en 3 días', 'ok')) : r.rep ? h('p', null, chip(`Repaso superado: la verás de nuevo en ${r.rep} días`, 'ok')) : (!r.ok ? h('p', null, chip('Sigue en tu banco de fallos: contador a cero', 'mal')) : (st().fallos[q.id] ? h('p', null, chip('Un acierto más en otra sesión y sale del banco de fallos', 'duda')) : null))) : null;
     pon(cont, 
       h('div', { class: 'test-cab' },
         h('button', { class: 'icono-btn', type: 'button', 'aria-label': 'Salir del test', onclick: salir, html: ico.x }),
         h('div', { class: 'progreso' }, h('div', { class: 'peq tenue' }, `${t.titulo} · ${t.i + 1} de ${t.ids.length}`), barra([[pct(t.i + (corregida ? 1 : 0), t.ids.length), '']]))),
       pintarPregunta(q, { elegida: r ? r.r : null, corregir: corregida, alElegir: responder, sen: rec.sen }),
+      botonesVoz(q, r ? r.r : undefined),
       corregida ? pintarExplicacion(q, x, { elegida: r.r, extra }) : h('p', { class: 'tenue peq solo-escritorio' }, 'Teclado: ', h('kbd', null, 'A'), ' ', h('kbd', null, 'B'), ' ', h('kbd', null, 'C'), ' o ', h('kbd', null, '1'), ' ', h('kbd', null, '2'), ' ', h('kbd', null, '3'), ' para responder; ', h('kbd', null, 'Intro'), ' para continuar.'),
       corregida ? h('div', { class: 'pie-test' }, h('button', { class: 'btn pri bloque', type: 'button', id: 'sig', onclick: siguiente }, t.i + 1 < t.ids.length ? 'Siguiente' : 'Ver resultado')) : null);
     if (tecla) document.removeEventListener('keydown', tecla);
@@ -187,7 +216,7 @@ export async function vistaTest(cont) {
         h('p', null, ok === n ? '¡Todas correctas!' : `${n - ok} ${n - ok === 1 ? 'fallo ha' : 'fallos han'} pasado a tu banco de fallos para repasar.`),
         barra([[pct(ok, n), ''], [pct(n - ok, n), 'b3']], true)),
       h('div', { class: 'rejilla' },
-        h('button', { class: 'btn pri bloque', type: 'button', onclick: repetir }, desc.tipo === 'fallos' ? 'Seguir repasando fallos' : 'Otro test igual'),
+        h('button', { class: 'btn pri bloque', type: 'button', onclick: repetir }, desc.tipo === 'fallos' ? 'Seguir repasando fallos' : desc.tipo === 'repaso' ? 'Seguir con los repasos' : 'Otro test igual'),
         h('a', { class: 'btn bloque', href: volver, onclick: () => abandonar() }, 'Volver')),
       fallidas.length ? h('div', { class: 'tarjeta' }, h('h2', null, 'Repasa lo que has fallado'),
         h('ul', { class: 'lista' }, fallidas.map((id) => { const q = porId.get(id); const i = t.ids.indexOf(id);

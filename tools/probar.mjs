@@ -44,12 +44,12 @@ async function probar(ancho, alto, puerto) {
     // Todas las pantallas sin desbordar a lo ancho
     const idx = await js(`return await (await fetch('data/indice.json')).json().then(x=>({apt:x.apartados.map(a=>a[0]),preg:x.preg.length,b:x.bloques.map(b=>b.n)}))`);
     const mal = [];
-    for (const r of ['#/', '#/temario', '#/temario/b01', '#/buscar', '#/novedades', '#/practica', '#/simulacro', '#/fallos', '#/trampas', '#/senales', '#/senales/tarjetas', '#/estadisticas', '#/plan', '#/ajustes', '#/mas']) { await ir(r); await espera(120); if (await js(`return document.documentElement.scrollWidth>innerWidth+1`)) mal.push(r); if (['#/temario', '#/senales', '#/plan', '#/estadisticas', '#/ajustes', '#/practica'].includes(r)) await foto(r.replace(/\W/g, '')); }
+    for (const r of ['#/', '#/temario', '#/temario/b01', '#/buscar', '#/novedades', '#/practica', '#/simulacro', '#/fallos', '#/trampas', '#/senales', '#/senales/tarjetas', '#/estadisticas', '#/plan', '#/ajustes', '#/mas', '#/repasar', '#/resumen', '#/cifras', '#/comparar', '#/oficiales', '#/que-cae']) { await ir(r); await espera(120); if (await js(`return document.documentElement.scrollWidth>innerWidth+1`)) mal.push(r); if (['#/temario', '#/senales', '#/plan', '#/estadisticas', '#/ajustes', '#/practica'].includes(r)) await foto(r.replace(/\W/g, '')); }
     let vacios = 0;
     // Se pintan llamando a la vista: Chrome frena los cambios de dirección en ráfaga
     const lote = await js(`const mal=[];let v=0;const V=document.querySelector('#vista'),T=await import('./js/views/temario.js');for(const a of ${JSON.stringify(idx.apt)}){const c=document.createElement('div');V.replaceChildren(c);await T.render(c,[a]);if(!c.querySelector('.prosa'))v++;if(document.documentElement.scrollWidth>innerWidth+1||/no disponible|¿b\\d|\\[object|undefined/.test(V.textContent))mal.push(a)}return {mal,v}`);
     mal.push(...lote.mal); vacios = lote.v;
-    ok(`${idx.apt.length} apartados y 15 pantallas sin desbordar`, !mal.length && !vacios, [...mal.slice(0, 12), vacios ? vacios + ' sin cargar' : ''].join(' '));
+    ok(`${idx.apt.length} apartados y 21 pantallas sin desbordar`, !mal.length && !vacios, [...mal.slice(0, 12), vacios ? vacios + ' sin cargar' : ''].join(' '));
 
     // Lectura de un apartado y salto a sus preguntas
     await ir('#/temario/' + idx.apt[0], `document.querySelector('.prosa')`); await foto('apartado');
@@ -80,6 +80,20 @@ async function probar(ancho, alto, puerto) {
     await repaso(true); await repaso(true); const fuera = await js(`return Object.keys(${E}.fallos).length`);
     ok('Banco de fallos: 1 acierto, vuelta a cero, salida con 2', a1 === 1 && a2 === 0 && fuera === 0, `${a1}/${a2}/${fuera}`);
 
+    // Repaso con calendario: lo recuperado vuelve a los 3 días y, si se acierta entonces, se aleja a 7
+    const p1 = await js(`const p=${E}.preg['${fallada}'];return p.paso===0&&Math.round((p.prox-p.ult)/864e5)===3`);
+    await js(`const S=await import('./js/store.js');for(const p of Object.values(S.st().preg))if(p.prox)p.prox=Date.now()-1e6;S.guardar(true)`);
+    await ir('#/'); const p2 = await hasta(`/Repasos de hoy/.test(document.querySelector('#vista').innerText)`, 3000); await ir('#/fallos'); await foto('fallos'); await pulsa('Hacer los repasos'); await hasta(`location.hash==='#/test'&&document.querySelector('.opcion')`); await terminar(true); await espera(500);
+    ok('Repaso con calendario: 3 días y luego 7', p1 && p2 && await js(`const p=${E}.preg['${fallada}'];return p.paso===1&&Math.round((p.prox-p.ult)/864e5)===7`), `${p1}/${p2}`);
+
+    // Resúmenes, comparador, cifras, dibujos y voz
+    const rep = await js(`const mal=[];const V=document.querySelector('#vista'),R=await import('./js/views/repasar.js');const D=await import('./js/data.js');const C=await D.json('comparador.json');const pinta=async(f,a)=>{const c=document.createElement('div');V.replaceChildren(c);await f(c,[a]);if(document.documentElement.scrollWidth>innerWidth+1||/no disponible|¿b\\d|\\[object|undefined|NaN/.test(V.textContent)||V.textContent.length<200)mal.push(a)};for(let i=1;i<=10;i++)await pinta(R.resumen,String(i));for(const p of C.pares)await pinta(R.comparar,p.id);return mal`);
+    ok('10 resúmenes y todas las comparaciones', !rep.length, rep.join(' ')); await ir('#/resumen/4', `document.querySelector('.prosa')`); await foto('resumen'); await ir('#/comparar'); await foto('comparar'); await js(`document.querySelector('#vista a.item').click()`); await hasta(`document.querySelector('.comparar')`); await foto('comparacion');
+    await ir('#/cifras'); await pulsa('Todas mezcladas'); await hasta(`document.querySelector('.opcion')`); await foto('cifras'); for (let k = 0; k < 10; k++) { await js(`document.querySelector('.opcion').click()`); await js(`document.querySelector('#sig').click()`); } ok('Entrenador de cifras', await hasta(`document.querySelector('.resultado')`, 2000) && await js(`await new Promise(r=>setTimeout(r,500));return Object.keys(${E}.cifras).length===10`));
+    const malC = await js(`const {recursos}=await import('./js/contenido.js');const D=await import('./js/data.js');const {norm}=await recursos();const {cifra}=await import('./js/contenido.js');return (await D.json('cifras.json')).cifras.filter(c=>/¿/.test(cifra(norm,c.clave))).map(c=>c.id)`); ok('Todas las cifras tienen valor', !malC.length, malC.join(' '));
+    await js(`const Q=await import('./js/quiz.js');await Q.iniciar({tipo:'ids',ids:['q06-0014','q05-0052'],titulo:'Dibujos'})`); ok('Pregunta con dibujo', await hasta(`document.querySelector('.escena-preg svg')`)); await foto('dibujo'); ok('Botón de escuchar', await js(`return /Escuchar/.test(document.querySelector('.voz')?.innerText||'')`)); await js(`sessionStorage.removeItem('teorico-b:test')`); await cdp('Page.navigate', { url: url + '?r=0' }); await hasta(`document.querySelector('#vista .btn')`);
+    await ir('#/temario'); const nEs = await js(`return Number(document.querySelector('.segmentos button').innerText.match(/\\d+/)[0])`); ok('Ruta esencial', nEs > 100 && nEs < 300, nEs + ' apartados');
+
     // Simulacro: responder, cambiar, dudosa, pausar con recarga, reanudar y entregar
     const simular = async (fallos, entero) => {
       await ir('#/simulacro', `/Empezar simulacro/.test(document.querySelector('#vista').innerText)`); await pulsa('Empezar simulacro'); await hasta(`document.querySelectorAll('.mapa-preg button').length===30`);
@@ -98,7 +112,7 @@ async function probar(ancho, alto, puerto) {
 
     // Trampas, rápido, tarjetas, buscador, plan
     // Exámenes oficiales con un paquete inventado: carga, examen con su propia cuenta y reparto por temas
-    await ir('#/oficiales'); ok('Exámenes oficiales sin archivo', await hasta(`/uso personal y privado/.test(document.querySelector('#vista').innerText)`));
+    await ir('#/oficiales'); ok('Exámenes oficiales sin archivo', await hasta(`/uso personal/.test(document.querySelector('#vista').innerText)`));
     const antesOf = await js(`return [${E}.simulacros.length,Object.keys(${E}.preg).length]`);
     await js(`const O=await import(new URL('js/oficiales.js',document.baseURI).href);const t=(id)=>({id,titulo:'Prueba '+id,preguntas:Array.from({length:30},(_,i)=>({enunciado:'Pregunta '+i,opciones:['Una','Dos','Tres'],correcta:0,bloque:i<27?3:4}))});await O.guardarPaquete({app:'teorico-b-oficiales',tests:[t('a'),t('b'),t('c')]})`);
     await ir('#/que-cae'); ok('Qué cae: reparto contado', await hasta(`/90 % del examen/.test(document.querySelector('#vista').innerText)`));
@@ -107,7 +121,7 @@ async function probar(ancho, alto, puerto) {
     const trasOf = await js(`const e=${E};return [e.simulacros.length,Object.keys(e.preg).length,e.simulacros.at(-1).oficial,e.simulacros.at(-1).fallos]`);
     ok('Examen oficial con su propia cuenta', trasOf[0] === antesOf[0] + 1 && trasOf[1] === antesOf[1] && trasOf[2] === 'a' && trasOf[3] === 29, trasOf.join('/'));
     await ir('#/simulacro'); await pulsa('Empezar simulacro'); await hasta(`document.querySelector('.reloj')`);
-    const nb3 = await js(`return ${E}.simulacroEnCurso.preguntas.filter(q=>/^(q03|qs|ps)/.test(q)).length`); ok('Simulacro con el reparto oficial', nb3 === 27, nb3);
+    const nb3 = await js(`return ${E}.simulacroEnCurso.preguntas.filter(q=>/^(q03|qs|ps)/.test(q)).length`); ok('Simulacro con el reparto oficial', nb3 === 19, nb3);
     await js(`document.querySelector('.test-cab .icono-btn').click();const O=await import(new URL('js/oficiales.js',document.baseURI).href);await O.quitarPaquete()`);
     await ir('#/trampas'); await js(`[...document.querySelectorAll('#vista button')].find(b=>!b.disabled).click()`); ok('Modo trampas', await hasta(`location.hash==='#/test'&&document.querySelector('.opcion')`)); await js(`sessionStorage.removeItem('teorico-b:test')`);
     await cdp('Page.navigate', { url: url + '?r=1' }); await hasta(`document.querySelector('#vista .btn')`); await pulsa('Test rápido'); ok('Test rápido de 5', await hasta(`/de 5/.test(document.querySelector('.test-cab')?.innerText||'')`));

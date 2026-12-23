@@ -13,7 +13,7 @@ const URL_DGT = 'https://sedeapl.dgt.gob.es/WEB_EXAM_AUTO/';
 export async function render(cont) {
   const x = await D.indice(), e = st(), p = await O.paquete();
   const cargar = () => {
-    const inp = h('input', { type: 'file', accept: '.json,application/json' });
+    const inp = h('input', { type: 'file', accept: '.json,application/json,text/plain,application/octet-stream' });
     inp.addEventListener('change', async () => { const f = inp.files[0]; if (!f) return;
       try { const q = await O.guardarPaquete(JSON.parse(await f.text())); aviso(`Cargados ${q.tests.length} exámenes con ${q.porId.size} preguntas.`); repintar(); } catch (err) { aviso('No se pudo cargar: ' + (err.message || err), { ms: 6000 }); } });
     inp.click();
@@ -25,13 +25,13 @@ export async function render(cont) {
     guardar(true); location.hash = '#/simulacro';
   };
   anade(cont, cab('Exámenes oficiales DGT'),
-    h('div', { class: 'tarjeta' }, h('h2', null, p ? 'Los test de la DGT, tal como los publica' : 'Practica con los test de la DGT'),
-      h('p', { class: 'tenue' }, p ? `${p.tests.length} exámenes y ${p.porId.size} preguntas${p.fecha ? `, recogidos el ${fecha(p.fecha)}` : ''}. Tienen su propia estadística: no cuentan como simulacros ni entran en tu banco de fallos.`
-        : 'La DGT ofrece en su sede test con preguntas reales, gratis y sin registro. Elige el permiso B, el idioma y pulsa «Entrar»; no hace falta rellenar el documento.'),
-      p ? null : h('p', { class: 'tenue peq' }, 'La DGT solo autoriza su uso personal y privado. Por eso no vienen con la app: si tienes un archivo de exámenes, cárgalo y se quedará en este dispositivo.'),
+    h('div', { class: 'tarjeta' }, h('h2', null, p ? 'Preguntas de la DGT en formato de examen' : 'Practica con las preguntas de la DGT'),
+      h('p', { class: 'tenue' }, p ? `${p.tests.length} exámenes con ${p.porId.size} preguntas y sus fotos${p.origen ? `. Origen: ${p.origen}` : ''}. Tienen su propia estadística: no cuentan como simulacros ni entran en tu banco de fallos.`
+        : 'Las preguntas publicadas por la DGT no vienen con la app, porque solo se permite su uso personal. Si tienes el archivo de exámenes, cárgalo: se queda en este dispositivo y funciona sin conexión.'),
+      p ? null : h('p', { class: 'tenue peq' }, 'También puedes hacer los test de la sede de la DGT, gratis y sin registro: elige el permiso B y pulsa «Entrar».'),
       h('div', { class: 'rejilla dos' },
-        h('a', { class: 'btn' + (p ? '' : ' pri'), href: URL_DGT, target: '_blank', rel: 'noopener' }, 'Abrir los test de la DGT'),
-        h('button', { class: 'btn', type: 'button', onclick: cargar }, icono('subir'), p ? 'Cargar otro archivo' : 'Cargar archivo'))),
+        h('button', { class: 'btn' + (p ? '' : ' pri'), type: 'button', onclick: cargar }, icono('subir'), p ? 'Cargar otro archivo' : 'Cargar archivo'),
+        h('a', { class: 'btn', href: URL_DGT, target: '_blank', rel: 'noopener' }, 'Test en la web de la DGT'))),
     p ? h('div', { class: 'tarjeta' }, h('h2', null, 'Exámenes'), h('ul', { class: 'lista' }, p.tests.map((t) => {
       const s = e.simulacros.filter((y) => y.oficial === t.id).pop();
       return h('li', null, h('button', { class: 'item', type: 'button', onclick: () => empezar(t) },
@@ -43,7 +43,7 @@ export async function render(cont) {
 }
 
 export async function queCae(cont) {
-  const x = await D.indice(), r = resumen(x), rep = await O.reparto();
+  const x = await D.indice(), r = resumen(x), rep = await O.reparto(x);
   // Prioridad: peso en los exámenes oficiales (o igual para todos si no hay datos) por lo que aún no dominas
   const filas = x.bloques.map((b) => {
     const s = r.bloques.get(b.n), peso = rep ? (rep.n.get(b.n) || 0) / rep.total : 1 / x.bloques.length;
@@ -52,7 +52,7 @@ export async function queCae(cont) {
   anade(cont, cab('Qué cae en el examen'),
     h('div', { class: 'tarjeta' },
       h('p', null, `El examen tiene ${x.examen.preguntas} preguntas sobre las 16 materias que fija el Reglamento General de Conductores. La norma no dice cuántas caen de cada una.`),
-      h('p', { class: 'tenue peq' }, rep ? `Reparto contado en ${rep.tests} exámenes de la DGT (${rep.total} preguntas).${rep.fiable ? ' Los simulacros usan este mismo reparto.' : ` Son pocas para fiarse: el simulacro lo usará a partir de ${O.MINIMO_REPARTO}.`}`
+      h('p', { class: 'tenue peq' }, rep ? `Reparto contado en ${rep.tests} ${rep.tests > 20 ? 'test publicados por la revista de la DGT entre 2017 y 2026' : 'exámenes de la DGT'} (${rep.total} preguntas). Es una orientación, no un dato oficial del examen.${rep.fiable ? ' Los simulacros usan este mismo reparto, con al menos una pregunta de cada bloque.' : ` Son pocas para fiarse: el simulacro lo usará a partir de ${O.MINIMO_REPARTO}.`}`
         : 'Aún no hay reparto: se calcula solo al cargar los exámenes oficiales. Mientras tanto, los simulacros reparten las preguntas por igual entre los diez bloques.'),
       rep ? null : h('a', { class: 'btn chico', href: '#/oficiales' }, 'Exámenes oficiales')),
     h('div', { class: 'tarjeta' }, h('h2', null, 'Preguntas con vídeo'),

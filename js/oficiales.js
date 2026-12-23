@@ -1,5 +1,5 @@
 // Paquete de exámenes oficiales: archivo que cada persona carga en su dispositivo. No se publica con la app.
-// Formato: { app:'teorico-b-oficiales', origen, fecha, tests:[{ id, titulo, preguntas:[{ enunciado, opciones[2-4], correcta, bloque(1-10), imagen?(data:image), explicacion?, norma?, aviso? }] }] }
+// Formato: { app:'teorico-b-oficiales', origen, fecha, tests:[{ id, titulo, preguntas:[{ enunciado, opciones[2-4], correcta, bloque(1-10), puntos?, imagen?(data:image), explicacion?, norma?, aviso? }] }] }
 const BD = 'teorico-b', ALMACEN = 'paquetes', CLAVE = 'oficiales';
 export const MINIMO_REPARTO = 90; // con menos preguntas contadas, el reparto por temas no es fiable
 
@@ -39,9 +39,10 @@ export function validar(p) {
 export async function guardarPaquete(p) { validar(p); await operar('readwrite', (a) => a.put(JSON.parse(JSON.stringify(p)), CLAVE)); PAQ = undefined; return paquete(); }
 export async function quitarPaquete() { await operar('readwrite', (a) => a.delete(CLAVE)); PAQ = null; }
 
-// Cuántas preguntas oficiales hay de cada bloque
-export async function reparto() {
-  const p = await paquete(); if (!p) return null;
+// Cuántas preguntas oficiales hay de cada bloque: en los exámenes cargados o, si no hay, en el recuento que trae la app
+export async function reparto(x) {
+  const p = await paquete();
+  if (!p) { const r = x && x.reparto; return r ? { n: new Map(Object.entries(r.bloques).map(([k, v]) => [Number(k), v])), total: r.total, tests: r.tests, fiable: true } : null; }
   const n = new Map(); for (const q of p.porId.values()) n.set(q.bloque, (n.get(q.bloque) || 0) + 1);
   return { n, total: p.porId.size, tests: p.tests.length, fiable: p.porId.size >= MINIMO_REPARTO };
 }

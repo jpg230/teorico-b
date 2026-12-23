@@ -5,3 +5,6 @@ fuentes/dgt/
 fuentes/reformas/*.xml
 tools/_*.mjs
 .claude/
+
+# Exámenes de la DGT: solo uso personal, nunca se publican
+privado/

@@ -9,7 +9,8 @@ const icono = (n) => h('span', { html: ico[n], style: 'display:contents' });
 export async function mas(cont) {
   const e = st();
   const enlaces = [['#/simulacro', 'reloj', 'Simulacro de examen', e.simulacroEnCurso ? 'Tienes uno a medias' : 'Como el examen real'],
-    ['#/oficiales', 'bandera', 'Exámenes oficiales DGT', 'Los test que publica la DGT'], ['#/que-cae', 'grafico', 'Qué cae en el examen', 'Materias y qué estudiar primero'],
+    ['#/oficiales', 'bandera', 'Exámenes oficiales DGT', 'Preguntas publicadas por la DGT'], ['#/que-cae', 'grafico', 'Qué cae en el examen', 'Materias y qué estudiar primero'],
+    ['#/repasar', 'repasar', 'Repasar', 'Resúmenes, cifras y lo que se confunde'],
     ['#/fallos', 'fallo', 'Mis fallos', `${Object.keys(e.fallos).length} pendientes de repaso`], ['#/trampas', 'trampa', 'Modo trampas', 'Los puntos que más se confunden'],
     ['#/estadisticas', 'grafico', 'Estadísticas', 'Aciertos, cobertura y simulacros'], ['#/plan', 'plan', 'Plan de estudio', e.plan && e.plan.fechaExamen ? `Examen el ${fecha(e.plan.fechaExamen)}` : 'Pon la fecha de tu examen'],
     ['#/novedades', 'nuevo', 'Novedades normativas', 'Qué ha cambiado y qué está en tramitación'], ['#/ajustes', 'ajustes', 'Ajustes', 'Tema, traspaso de progreso, reportes']];

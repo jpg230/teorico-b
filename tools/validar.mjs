@@ -101,6 +101,18 @@ todas.forEach((a, i) => {
   for (const [j, c] of comunes) { const b = todas[j], e = c / (a.we.size + b.we.size - c); if (e > 0.8 && jaccard(b.oe, a.oe) > 0.6 && !(igual === b.id)) av('casi duplicadas', `${b.id} ~ ${a.id} (${e.toFixed(2)})`); }
   for (const w of a.we) { const k = s + '|' + w; if (!indice.has(k)) indice.set(k, []); indice.get(k).push(i); }
 });
+// Dibujos de situación, ruta esencial y material de repaso
+{ const { dibujar } = await import('../js/escenas.js'), sen = { porId: new Map(S.senales.map((s) => [s.id, s])) }, porQ = new Map(todas.map((t) => [t.q.id, t.q])), ptos = new Set(mapa.puntos.map((p) => p.id));
+  const z = existe('data/escenas.json') ? leer('data/escenas.json').escenas : {};
+  for (const [id, e] of Object.entries(z)) { const q = porQ.get(id); if (!q) { err('dibujos', id + ': pregunta inexistente'); continue; } if (q.senal) err('dibujos', id + ': ya lleva señal'); try { if (/NaN|undefined/.test(dibujar(e, sen))) err('dibujos', id + ': dibujo con datos vacíos'); } catch (x) { err('dibujos', `${id}: ${x.message}`); } }
+  const am = existe('docs/alcance.json') ? leer('docs/alcance.json').ampliacion : {}, es = existe('docs/esencial.json') ? leer('docs/esencial.json').esencial : [];
+  for (const p of es) if (!ptos.has(p) || am[p]) err('ruta esencial', p);
+  const R = leer('data/resumenes.json').resumenes; for (const b of mapa.bloques) if (!R[b.n]) err('resúmenes', 'falta el bloque ' + b.n);
+  for (const [n, r] of Object.entries(R)) { for (const p of r.puntos) if (!ptos.has(p)) err('resúmenes', `${n}: ${p}`); for (const b of r.bloques) { if (b.t === 'senales') for (const i of b.ids) if (!sen.porId.has(i)) err('resúmenes', `${n}: señal ${i}`); if (b.t === 'tabla' && !N.tablas[b.ref]) err('resúmenes', `${n}: tabla ${b.ref}`); } }
+  const C = leer('data/cifras.json'), vistasC = new Set(); for (const c of C.cifras) { const v = N.cifras[c.clave]; if (vistasC.has(c.id)) err('cifras de repaso', 'repetida ' + c.id); vistasC.add(c.id); if (!v) err('cifras de repaso', `${c.id}: ${c.clave}`); else if (c.mal.length !== 2 || c.mal[0] === c.mal[1] || c.mal.some((m) => String(m) === String(v.valor))) err('cifras de repaso', `${c.id}: opciones`); if (!C.grupos.some((g) => g.id === c.g)) err('cifras de repaso', `${c.id}: grupo ${c.g}`); if (!ptos.has(c.p)) err('cifras de repaso', `${c.id}: punto ${c.p}`); }
+  const vp = new Set(); for (const p of leer('data/comparador.json').pares) { if (vp.has(p.id) || !/^[\w-]+$/.test(p.id)) err('comparador', 'id ' + p.id); vp.add(p.id); for (const c of p.cols) if (c.senal && !sen.porId.has(c.senal)) err('comparador', `${p.id}: señal ${c.senal}`); for (const f of p.filas) if (f.length !== p.cols.length + 1) err('comparador', `${p.id}: fila «${f[0]}»`); for (const i of p.p || []) if (!ptos.has(i)) err('comparador', `${p.id}: ${i}`); }
+  console.log(`Dibujos ${Object.keys(z).length} · ruta esencial ${es.length} · cifras ${C.cifras.length} · comparaciones ${vp.size}`);
+}
 // Cobertura
 const sinT = [], sinP = [], una = [];
 for (const p of mapa.puntos) { porBloque[p.bloque].puntos++; if (!enTemario.has(p.id)) sinT.push(p.id); const l = enPreg.get(p.id) || []; if (!l.length) sinP.push(p.id); else if (p.doble && l.length < 2) una.push(p.id); }

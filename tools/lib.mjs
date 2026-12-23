@@ -65,5 +65,6 @@ export function textoApartado(a, normativa) {
 // Cita de la norma tal como la ve quien estudia
 export function normaPunto(p) {
   if (p.norma !== 'DGT') return `${p.norma} ${p.articulo}`;
+  if (p.articulo.startsWith('revista')) return `DGT, ${p.articulo}`;
   return p.articulo.includes('MANUAL') || /^Manual/.test(p.articulo) ? 'DGT, Manual del permiso B' : p.articulo.includes('web/') ? 'DGT, web oficial' : 'DGT, guía de conducción segura y eficiente';
 }

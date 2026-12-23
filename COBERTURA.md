@@ -21,3 +21,5 @@ El validador (`node tools/validar.mjs`) confirma que ningún punto del mapa qued
 El significado de los colores del estado de la circulación se retiró por ilegible y ha vuelto (p07-458) tras leer la página 226 del Manual como imagen.
 
 Los bloques 7, 8 y 9 no tienen una pasada posterior a esos últimos 4 añadidos.
+
+**Contraste con la DGT (23/12/2026).** Se compararon con el mapa 391 preguntas de los test de la revista de la DGT (2017-2026). Faltaban 30 detalles en los bloques 4, 5, 7, 8, 9 y 10; se añadieron con su apartado y su pregunta. Las 391 tienen ya al menos un punto del mapa que las cubre.

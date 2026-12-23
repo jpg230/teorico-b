@@ -1,5 +1,5 @@
 // Práctica por temas, banco de fallos y modo trampas.
-import { st } from '../store.js';
+import { st, tocaRepaso, hoy } from '../store.js';
 import * as D from '../data.js';
 import { h, ico, barra, chip, cab, pct, vacio, anade } from '../ui.js';
 import { resumen } from '../stats.js';
@@ -21,7 +21,7 @@ export async function render(cont) {
   anade(cont, 
     cab('Practicar'),
     h('div', { class: 'tarjeta' },
-      h('p', { class: 'tenue' }, 'Tests de 10 preguntas con corrección inmediata y explicación. Salen primero las que no has visto y las que has fallado.'),
+      h('p', { class: 'tenue' }, 'Tests de 10 preguntas con corrección inmediata y explicación. Salen primero las que has fallado y las nuevas de la ruta esencial.'),
       h('label', { class: 'interruptor' }, casilla, h('span', null, 'Solo preguntas que no he visto nunca ', h('span', { class: 'tenue' }, `(quedan ${sinVer} de ${r.preg.total})`))),
       h('div', { class: 'rejilla dos', style: 'margin-top:10px' },
         h('button', { class: 'btn pri', type: 'button', onclick: () => lanzar({ tipo: 'tema' }) }, 'Test de todo'),
@@ -55,6 +55,13 @@ export async function fallos(cont) {
       h('div', { class: 'dato' }, h('b', null, ids.filter((q) => e.fallos[q].aciertos >= 1).length), h('span', null, 'a un acierto de salir'))),
     h('p', { class: 'tenue peq' }, 'Toda pregunta que fallas entra aquí. Sale cuando la aciertas dos veces seguidas en sesiones distintas. Si la vuelves a fallar, el contador vuelve a cero.'),
     h('button', { class: 'btn pri bloque', type: 'button', disabled: !ids.length, onclick: () => iniciar({ tipo: 'fallos' }) }, ids.length > 20 ? 'Repasar mis fallos (20 de ' + ids.length + ')' : 'Repasar mis fallos')));
+  // Repaso con calendario
+  const fin = new Date(hoy() + 'T23:59:59').getTime(), dia = 86400000, tocan = x.preg.map((q) => tocaRepaso(q.id, e)).filter(Boolean);
+  const hoyN = tocan.filter((t) => t <= fin).length, sem = tocan.filter((t) => t > fin && t <= fin + 7 * dia).length;
+  anade(cont, h('div', { class: 'tarjeta' }, h('h2', null, 'Repasos con calendario'),
+    h('p', { class: 'tenue peq' }, 'Lo que has fallado alguna vez no se olvida: al salir del banco vuelve a los 3, 7, 16, 35 y 75 días. Si la fallas, empieza otra vez.'),
+    h('div', { class: 'datos', style: 'margin-bottom:12px' }, h('div', { class: 'dato' }, h('b', null, hoyN), h('span', null, 'para hoy')), h('div', { class: 'dato' }, h('b', null, sem), h('span', null, 'en los próximos 7 días')), h('div', { class: 'dato' }, h('b', null, tocan.length - hoyN - sem), h('span', null, 'más adelante'))),
+    h('button', { class: 'btn bloque' + (hoyN ? ' pri' : ''), type: 'button', disabled: !hoyN, onclick: () => iniciar({ tipo: 'repaso' }) }, hoyN ? `Hacer los repasos de hoy (${Math.min(20, hoyN)})` : 'Hoy no toca ninguno')));
   if (!ids.length) { anade(cont, vacio('No tienes fallos pendientes. ¡Bien!')); return; }
   const lista = await D.preguntas(ids);
   const porBloque = new Map();

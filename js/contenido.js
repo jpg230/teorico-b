@@ -2,11 +2,12 @@
 // ficha de una señal y diálogo de reporte.
 import * as D from './data.js';
 import { h, md, num, modal, aviso, chip, ico, cargando, pon, anade } from './ui.js';
+import { barraVoz, parar } from './voz.js';
 import { anadirReporte } from './store.js';
 
 let REC = null;
 export function recursos() {
-  if (!REC) REC = Promise.all([D.normativa(), D.senales().catch(() => ({ senales: [], porId: new Map(), familias: [] })), D.esquemas().catch(() => ({}))]).then(([norm, sen, esq]) => ({ norm, sen, esq }));
+  if (!REC) REC = Promise.all([D.normativa(), D.senales().catch(() => ({ senales: [], porId: new Map(), familias: [] })), D.esquemas().catch(() => ({})), D.escenas().catch(() => ({ escenas: {} }))]).then(([norm, sen, esq, z]) => { sen.escenas = z.escenas; return { norm, sen, esq }; });
   return REC;
 }
 
@@ -90,12 +91,12 @@ export async function modalApartado(id) {
   const meta = x.aptPorId.get(id);
   if (!meta) return;
   const cuerpo = h('div', null, cargando());
-  modal({ titulo: meta.titulo, cuerpo });
+  modal({ titulo: meta.titulo, cuerpo, alCerrar: parar });
   const [t, rec] = await Promise.all([D.temario(meta.bloque), recursos()]);
   const a = t.apartados.find((y) => y.id === id);
+  const prosa = pintarApartado(a, rec);
   pon(cuerpo, 
-    h('p', { class: 'articulos' }, (a.articulos || []).join(' · ')),
-    pintarApartado(a, rec),
+    h('p', { class: 'articulos' }, (a.articulos || []).join(' · ')), barraVoz(prosa), prosa,
     h('a', { class: 'btn chico', href: `#/temario/${id}`, onclick: () => document.querySelector('.modal-fondo')?.remove() }, 'Abrir en el temario'));
 }
 

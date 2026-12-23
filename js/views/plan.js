@@ -23,8 +23,8 @@ export async function render(cont) {
         h('p', { class: 'tenue' }, p.hoyEs ? 'Repasa tus fallos con calma y descansa.' : 'Si tienes una fecha nueva, cámbiala abajo.')), formulario);
       return;
     }
-    const sigApt = x.leer.find((a) => !e.leidos[a.id]);
-    const sinVer = x.preg.filter((q) => !(e.preg[q.id] && e.preg[q.id].n));
+    const sigApt = x.leer.find((a) => (!p.enEsencial || a.esencial) && !e.leidos[a.id]);
+    const sinVer = x.preg.filter((q) => (!p.enEsencial || q.esencial) && !(e.preg[q.id] && e.preg[q.id].n));
     // Bloque con más preguntas sin ver, para proponer por dónde seguir
     const cuenta = new Map(); for (const q of sinVer) cuenta.set(q.bloque, (cuenta.get(q.bloque) || 0) + 1);
     const bSig = [...cuenta].sort((a, b) => a[0] - b[0])[0];
@@ -35,18 +35,19 @@ export async function render(cont) {
       h('div', { class: 'tarjeta heroe' },
         h('div', { class: 'tenue peq' }, `Examen el ${fecha(p.fecha)}`),
         h('h2', { style: 'font-size:1.5rem;margin:.1em 0 .3em' }, p.dias === 1 ? 'Falta 1 día' : `Faltan ${p.dias} días`),
-        h('p', { class: 'tenue' }, p.enReserva ? 'Recta final: ya no toca materia nueva, sino simulacros y repaso de fallos.' : `${p.utiles} ${p.utiles === 1 ? 'día' : 'días'} para terminar el temario y el banco de preguntas, y los últimos ${p.reserva} para simulacros y repaso.`)),
+        h('p', { class: 'tenue' }, p.enReserva ? 'Recta final: ya no toca materia nueva, sino simulacros y repaso de fallos.' : `${p.utiles} ${p.utiles === 1 ? 'día' : 'días'} para ${p.enEsencial ? 'terminar la ruta esencial' : 'completar el resto del temario y del banco'}, y los últimos ${p.reserva} para simulacros y repaso.`)),
       p.exigente ? h('div', { class: 'caja trampa' }, h('span', { class: 'rot' }, 'Ritmo muy exigente'), `Con esta fecha tocan ${p.objPreg} preguntas nuevas y ${p.objApt} apartados al día. A un ritmo cómodo (60 preguntas y 6 apartados diarios) necesitarías unos ${p.diasComodos} días. Prioriza el temario de los bloques más flojos y los simulacros.`) : null,
       h('div', { class: 'tarjeta' }, h('h2', null, 'Objetivo de hoy'),
         h('ul', { class: 'lista' },
-          fila(p.leidosHoy, p.objApt, p.objApt ? `Leer ${p.objApt} ${p.objApt === 1 ? 'apartado' : 'apartados'} del temario` : 'Temario leído entero', p.objApt ? `${p.leidosHoy} de ${p.objApt} hoy · quedan ${p.aptPend} en total` : 'No te queda ningún apartado por leer',
+          fila(p.leidosHoy, p.objApt, p.objApt ? `Leer ${p.objApt} ${p.objApt === 1 ? 'apartado' : 'apartados'} del temario` : p.enEsencial ? 'Ruta esencial leída' : 'Temario leído entero', p.objApt ? `${p.leidosHoy} de ${p.objApt} hoy · quedan ${p.aptPend}${p.enEsencial ? ' de la ruta esencial' : ''}` : 'No te queda ningún apartado por leer',
             sigApt ? h('a', { class: 'btn chico', href: `#/temario/${sigApt.id}` }, 'Leer') : null),
-          fila(p.nuevasHoy, p.objPreg, p.objPreg ? `Contestar ${p.objPreg} preguntas nuevas` : 'Banco de preguntas visto entero', p.objPreg ? `${p.nuevasHoy} de ${p.objPreg} hoy · quedan ${p.pregPend} sin ver` : 'Has contestado todas las preguntas al menos una vez',
+          fila(p.nuevasHoy, p.objPreg, p.objPreg ? `Contestar ${p.objPreg} preguntas nuevas` : p.enEsencial ? 'Preguntas esenciales vistas' : 'Banco de preguntas visto entero', p.objPreg ? `${p.nuevasHoy} de ${p.objPreg} hoy · quedan ${p.pregPend}${p.enEsencial ? ' esenciales' : ''} sin ver` : 'Has contestado todas las preguntas al menos una vez',
             p.pregPend ? h('button', { class: 'btn chico', type: 'button', onclick: () => iniciar({ tipo: 'tema', bloque: bSig ? bSig[0] : undefined, nuevas: true }) }, 'Practicar') : null),
           fila(p.fallosPend ? 0 : 1, 1, p.fallosPend ? `Repasar tus fallos (${p.fallosPend})` : 'Sin fallos pendientes', 'Cada fallo sale del banco al acertarlo dos veces seguidas en sesiones distintas',
             p.fallosPend ? h('button', { class: 'btn chico', type: 'button', onclick: () => iniciar({ tipo: 'fallos' }) }, 'Repasar') : null),
+          p.repaso ? fila(0, 1, `Repasos de hoy (${p.repaso})`, 'Preguntas que fallaste hace días y toca volver a ver', h('button', { class: 'btn chico', type: 'button', onclick: () => iniciar({ tipo: 'repaso' }) }, 'Repasar')) : null,
           p.tocaSim ? fila(p.actHoy.sim, 1, 'Hacer un simulacro de examen', p.enReserva ? 'Uno al día en la recta final' : 'Uno por semana mientras avanzas', h('a', { class: 'btn chico', href: '#/simulacro' }, 'Empezar')) : null),
-        h('p', { class: 'peq tenue', style: 'margin-top:10px' }, 'El objetivo se recalcula cada día con lo que te queda: si un día no llegas, lo pendiente se reparte entre los días restantes.')),
+        h('p', { class: 'peq tenue', style: 'margin-top:10px' }, 'Primero va la ruta esencial y después el resto. El objetivo se recalcula cada día con lo que te queda: si un día no llegas, lo pendiente se reparte entre los días restantes.')),
       formulario);
   };
   anade(cont, cab('Plan de estudio'), zona);
