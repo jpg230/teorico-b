@@ -12,6 +12,7 @@ const enlace = (href, num, t, s) => h('li', null, h('a', { class: 'item', href }
 // ---------- Portada ----------
 export async function render(cont) {
   anade(cont, cab('Repasar'), h('div', { class: 'tarjeta' }, h('ul', { class: 'lista' },
+    enlace('#/esenciales', icono('tabla'), 'Tablas esenciales', 'Velocidades, alcohol, puntos, luces… de un vistazo'),
     enlace('#/resumen', icono('libro'), 'Resúmenes', 'Una página por bloque, para la víspera'),
     enlace('#/cifras', icono('rayo'), 'Entrenador de cifras', 'Velocidades, tasas, distancias, plazos'),
     enlace('#/comparar', icono('comparar'), 'Lo que se confunde', 'Conceptos y señales parecidas, lado a lado'),

@@ -84,6 +84,7 @@ export const ico = {
   voz: I('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/>'),
   pausa: I('<path d="M8 5v14"/><path d="M16 5v14"/>', 'stroke-width="3"'),
   comparar: I('<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>'),
+  tabla: I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/>'),
   repasar: I('<path d="M4 6h10"/><path d="M4 12h7"/><path d="M4 18h6"/><path d="M14 16l3 3 5-7"/>'),
   logo: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14324f"/><path d="M32 9l25 43H7z" fill="#fff" stroke="#e1001a" stroke-width="6" stroke-linejoin="round"/><text x="32" y="46" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="900" font-size="24" fill="#14324f">B</text></svg>',
 };

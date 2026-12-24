@@ -40,7 +40,7 @@ function indiceTemario(cont, x) {
         h('span', { class: 'tenue peq' }, `${leidos(L)} de ${L.length} apartados leídos`),
         h('a', { href: '#/novedades', class: 'peq' }, 'Novedades normativas')),
       barra([[pct(leidos(L), L.length), '']])),
-    h('a', { class: 'btn bloque', style: 'margin-bottom:14px', href: '#/repasar' }, icono('repasar'), 'Resúmenes, cifras y lo que se confunde'),
+    h('a', { class: 'btn bloque', style: 'margin-bottom:14px', href: '#/repasar' }, icono('repasar'), 'Tablas, resúmenes y lo que se confunde'),
     h('div', { class: 'tarjeta' }, h('ul', { class: 'lista' }, x.bloques.map((b) => { const s = r.bloques.get(b.n), lb = L.filter((a) => a.bloque === b.n);
       return h('li', null, h('a', { class: 'item', href: `#/temario/b${String(b.n).padStart(2, '0')}` },
         h('span', { class: 'num' }, b.n),

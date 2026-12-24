@@ -111,7 +111,12 @@ todas.forEach((a, i) => {
   for (const [n, r] of Object.entries(R)) { for (const p of r.puntos) if (!ptos.has(p)) err('resúmenes', `${n}: ${p}`); for (const b of r.bloques) { if (b.t === 'senales') for (const i of b.ids) if (!sen.porId.has(i)) err('resúmenes', `${n}: señal ${i}`); if (b.t === 'tabla' && !N.tablas[b.ref]) err('resúmenes', `${n}: tabla ${b.ref}`); } }
   const C = leer('data/cifras.json'), vistasC = new Set(); for (const c of C.cifras) { const v = N.cifras[c.clave]; if (vistasC.has(c.id)) err('cifras de repaso', 'repetida ' + c.id); vistasC.add(c.id); if (!v) err('cifras de repaso', `${c.id}: ${c.clave}`); else if (c.mal.length !== 2 || c.mal[0] === c.mal[1] || c.mal.some((m) => String(m) === String(v.valor))) err('cifras de repaso', `${c.id}: opciones`); if (!C.grupos.some((g) => g.id === c.g)) err('cifras de repaso', `${c.id}: grupo ${c.g}`); if (!ptos.has(c.p)) err('cifras de repaso', `${c.id}: punto ${c.p}`); }
   const vp = new Set(); for (const p of leer('data/comparador.json').pares) { if (vp.has(p.id) || !/^[\w-]+$/.test(p.id)) err('comparador', 'id ' + p.id); vp.add(p.id); for (const c of p.cols) if (c.senal && !sen.porId.has(c.senal)) err('comparador', `${p.id}: señal ${c.senal}`); for (const f of p.filas) if (f.length !== p.cols.length + 1) err('comparador', `${p.id}: fila «${f[0]}»`); for (const i of p.p || []) if (!ptos.has(i)) err('comparador', `${p.id}: ${i}`); }
-  console.log(`Dibujos ${Object.keys(z).length} · ruta esencial ${es.length} · cifras ${C.cifras.length} · comparaciones ${vp.size}`);
+  const TE = leer('data/esenciales.json'), idsE = new Set(); for (const f of TE.fichas) { const x = JSON.stringify(f); if (idsE.has(f.id) || !/^[\w-]+$/.test(f.id) || !TE.grupos.some((g) => g.id === f.g)) err('tablas esenciales', f.id); idsE.add(f.id);
+    for (const k of [...[...x.matchAll(/\{(b\d\d[\w.]+)\}/g)].map((m) => m[1]), ...[...x.matchAll(/"[dmv]":"(b\d\d\.[\w.]+)"/g)].map((m) => m[1])]) if (!N.cifras[k]) err('tablas esenciales', `${f.id}: cifra ${k}`);
+    for (const m of x.matchAll(/"(?:senal|id)":"([A-Z][\w-]+)"/g)) if (!sen.porId.has(m[1])) err('tablas esenciales', `${f.id}: señal ${m[1]}`);
+    for (const p of f.p) if (!ptos.has(p)) err('tablas esenciales', `${f.id}: punto ${p}`);
+    for (const p of f.partes) if (p.tipo === 'matriz') for (const y of p.filas) if (y.c.length !== p.cols.length) err('tablas esenciales', `${f.id}: fila «${y.n}»`); }
+  console.log(`Dibujos ${Object.keys(z).length} · ruta esencial ${es.length} · cifras ${C.cifras.length} · comparaciones ${vp.size} · tablas esenciales ${idsE.size}`);
 }
 // Cobertura
 const sinT = [], sinP = [], una = [];
