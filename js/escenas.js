@@ -90,10 +90,11 @@ function cruce(z, sen) {
     const b = v.de || 'S', l = (MEDIDA[v.t || 'coche'] || MEDIDA.coche)[0], atras = pasos.includes(b) ? 20 : 5;
     let x, y, ang = ANG[b];
     if (v.en === 'dentro') [x, y] = desde(b, -a * 0.75, v.c); else [x, y] = desde(b, atras + l / 2 + (v.d || 0), v.c);
+    if (v.dx) x += v.dx; // corrimiento lateral dentro del carril
     const o = vehiculo(v, x, y, ang); enc.push(o.s); et.push(o.e);
     if (v.va) { const s = SALE[b][v.va], [ux, uy] = DIR[b], [vx, vy] = DIR[s] || [0, 0], x0 = x + ux * (l / 2 + 3), y0 = y + uy * (l / 2 + 3), cs = v.va === 'izq' || v.va === 'cambio' ? n - 1 : v.c || 0, [x1, y1] = hacia(s, v.va === 'recto' ? 16 : 20, cs);
       const e = desde(b, 0, v.c), f = hacia(s, 0, cs);
-      if (v.va === 'recto') p.push(flecha(`M${x0} ${y0}L${x1} ${y1}`, v.tu));
+      if (v.va === 'recto') p.push(flecha(`M${x0} ${y0}L${x1 + (v.dx || 0)} ${y1}`, v.tu));
       else if (v.va === 'cambio') p.push(flecha(`M${x0} ${y0}L${e[0]} ${e[1]}C${e[0] + ux * a * 1.3} ${e[1] + uy * a * 1.3} ${f[0] + ux * a * 1.3} ${f[1] + uy * a * 1.3} ${x1} ${y1}`, v.tu));
       else { const qx = ux ? f[0] : e[0], qy = ux ? e[1] : f[1]; p.push(flecha(`M${x0} ${y0}L${e[0]} ${e[1]}Q${qx} ${qy} ${f[0]} ${f[1]}L${x1} ${y1}`, v.tu)); } void vx; void vy; }
   }
@@ -130,30 +131,33 @@ function glorieta(z, sen) {
 
 // ---------- Tramo recto: tú circulas hacia la derecha. c = 0 carril derecho propio, 1 el siguiente…; -1 sentido contrario ----------
 function recta(z, sen) {
-  const pr = z.propios ?? 1, op = z.contrarios ?? 1, an = 25, arc = z.arcen ? 15 : 0, bic = z.bici ? 14 : 0, med = z.mediana ? 12 : 0, ac = z.acera ? 24 : 0, ace = z.aceleracion ? an : 0;
+  const pr = z.propios ?? 1, op = z.contrarios ?? 1, an = 25, arc = z.arcen ? 15 : 0, bic = z.bici ? 14 : 0, med = z.mediana ? 12 : 0, ac = z.acera ? 24 : 0, ace = z.aceleracion || z.deceleracion ? an : 0;
   const alto = (pr + op) * an + med + arc * 2 + bic + ace, y0 = Math.max(6, (H - alto) / 2 - (ace ? 6 : 0)), p = [r(0, 0, W, H, z.acera ? C.acera : C.hierba)], enc = [], et = [];
   void ac;
   p.push(r(0, y0, W, (pr + op) * an + med + arc * 2, C.asfalto));
   if (arc) p.push(r(0, y0, W, arc, C.arcen), r(0, y0 + alto - arc - bic - ace, W, arc, C.arcen));
   const yc = y0 + arc + op * an, yp = yc + med, bajo = yp + pr * an; // yc: borde del sentido contrario; yp: comienzo del propio
   if (bic) p.push(r(0, bajo + arc, W, bic, C.bici), li(0, bajo + arc, W, bajo + arc, { w: 1.6 }));
-  if (ace) p.push(`<path d="M0 ${bajo + arc + 46}L70 ${bajo + arc}H200L236 ${bajo}V${bajo - 1}H0V${bajo + arc + 20}z" fill="${C.asfalto}"/><path d="M0 ${bajo + arc + 20}L52 ${bajo + 2}H0z" fill="${C.hierba}"/>`, li(60, bajo, 232, bajo, { d: '5 5', w: 3 }));
-  if (arc) p.push(li(0, y0 + arc, W, y0 + arc, { w: 1.8 }), li(ace ? 236 : 0, bajo, W, bajo, { w: 1.8 }));
+  if (ace) { if (z.deceleracion) p.push(`<g transform="translate(${W} 0) scale(-1 1)">`); p.push(`<path d="M0 ${bajo + arc + 46}L70 ${bajo + arc}H200L236 ${bajo}V${bajo - 1}H0V${bajo + arc + 20}z" fill="${C.asfalto}"/><path d="M0 ${bajo + arc + 20}L52 ${bajo + 2}H0z" fill="${C.hierba}"/>`, li(60, bajo, 232, bajo, { d: '5 5', w: 3 })); if (z.deceleracion) p.push('</g>'); }
+  if (arc) p.push(li(0, y0 + arc, W, y0 + arc, { w: 1.8 }), li(ace && !z.deceleracion ? 236 : 0, bajo, z.deceleracion ? 84 : W, bajo, { w: 1.8 }));
   if (med) p.push(r(0, yc + 2, W, med - 4, C.isla));
   else if (op && pr) { const e = z.eje || 'discontinua';
     if (e === 'discontinua') p.push(li(0, yc, W, yc, { d: '16 11', w: 2.4 })); else if (e === 'continua') p.push(li(0, yc, W, yc, { w: 2.6 })); else if (e === 'doble') p.push(li(0, yc - 2.6, W, yc - 2.6), li(0, yc + 2.6, W, yc + 2.6));
-    else p.push(li(0, yc - 2.6, W, yc - 2.6, { d: e === 'mixta-propia' ? '' : '16 11' }), li(0, yc + 2.6, W, yc + 2.6, { d: e === 'mixta-propia' ? '16 11' : '' })); }
+    else if (e !== 'ninguna') p.push(li(0, yc - 2.6, W, yc - 2.6, { d: e === 'mixta-propia' ? '' : '16 11' }), li(0, yc + 2.6, W, yc + 2.6, { d: e === 'mixta-propia' ? '16 11' : '' })); }
   for (let k = 1; k < op; k++) p.push(li(0, yc - k * an, W, yc - k * an, { d: '9 11', w: 1.7 }));
-  for (let k = 1; k < pr; k++) p.push(li(0, yp + k * an, W, yp + k * an, { d: '9 11', w: 1.7 }));
+  if (z.reversible) for (const y of [yc, yp + an]) p.push(r(0, y - 4, W, 8, C.asfalto), li(0, y - 2.6, W, y - 2.6, { d: '16 11' }), li(0, y + 2.6, W, y + 2.6, { d: '16 11' })); // el segundo carril, reversible
+  else for (let k = 1; k < pr; k++) p.push(li(0, yp + k * an, W, yp + k * an, { d: '9 11', w: 1.7 }));
   if (z.paso !== undefined) p.push(cebra(W * z.paso / 100 - 9, y0 + arc, 18, alto - 2 * arc - bic - ace, 1));
   if (z.linea !== undefined) p.push(li(W * z.linea / 100, yp + 1, W * z.linea / 100, bajo - 1, { w: 4 }));
   const estr = z.estrecha; if (estr !== undefined) { const x = W * estr / 100; p.push(`<path d="M${x - 22} ${bajo + arc}L${x} ${bajo - an + 4}H${x + 74}L${x + 96} ${bajo + arc}z" fill="${z.acera ? C.acera : C.hierba}" stroke="#fff" stroke-width="2"/>`); }
   const yDe = (v) => { const c = v.c ?? 0; if (c === 'arcen') return bajo + arc / 2; if (c === 'arcen-op') return y0 + arc / 2; if (c === 'acera') return Math.min(H - 9, y0 + alto + 12); if (c === 'acera-op') return Math.max(9, y0 - 11); if (c === 'bici') return bajo + arc + bic / 2; if (c === 'aceleracion') return bajo + arc / 2 + 11; return c >= 0 ? bajo - an * (c + 0.5) : yc - an * (-c - 0.5); };
+  if (z.noche) p.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#0a1024" opacity=".62"/>`);
   for (const v of z.v || []) {
     const x = W * (v.x ?? 30) / 100, y = yDe(v) + (v.dy || 0), contra = typeof v.c === 'number' ? v.c < 0 : v.c === 'arcen-op', sg = contra !== !!v.contra ? -1 : 1, l = (MEDIDA[v.t || 'coche'] || MEDIDA.coche)[0];
     if (v.t === 'peaton' && v.cruza !== undefined) { const yy = y0 + arc + (alto - 2 * arc - bic - ace) * v.cruza / 100; const o = vehiculo(v, x, yy, 90); enc.push(o.s); et.push(o.e); continue; }
     const o = vehiculo(v, x, y, (sg < 0 ? 180 : 0) + (v.gira || 0)); enc.push(o.s); et.push(o.e);
     const xa = x + sg * (l / 2 + 3);
+    if (v.haz) { const L = v.haz === 'larga' ? 135 : 62, a = v.haz === 'larga' ? 21 : 13, q = x + sg * (l / 2); p.push(`<path d="M${q} ${y - 5}L${q + sg * L} ${y - a}V${y + a}L${q} ${y + 5}z" fill="#ffe9a0" opacity=".5"/>`); }
     if (v.va === 'recto') p.push(flecha(`M${xa} ${y}H${xa + sg * (v.largo || 34)}`, v.tu));
     if (v.va === 'atras') p.push(flecha(`M${x - sg * (l / 2 + 3)} ${y}h${-sg * 30}`, v.tu));
     if (v.va === 'adelanta') { const y1 = y - sg * an, L = v.largo || 130; p.push(flecha(`M${xa} ${y}c${sg * 16} 0 ${sg * 14} ${y1 - y} ${sg * 32} ${y1 - y}h${sg * (L - 68)}c${sg * 16} 0 ${sg * 16} ${y - y1} ${sg * 34} ${y - y1}`, v.tu)); }

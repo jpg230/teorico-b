@@ -6,6 +6,7 @@ import { estadoPregunta, resumen } from '../stats.js';
 import { pintarApartado, recursos, dialogoReporte, miniSenal } from '../contenido.js';
 import { barraVoz } from '../voz.js';
 import { iniciar } from '../quiz.js';
+import * as B from '../buscador.js';
 
 const icono = (n) => h('span', { html: ico[n], style: 'display:contents' });
 
@@ -25,7 +26,7 @@ function selectorRuta(x, alCambiar) {
 }
 
 function formBuscar(q = '') {
-  const inp = h('input', { type: 'search', name: 'q', placeholder: 'Buscar en el temario…', value: q, 'aria-label': 'Buscar en el temario', autocomplete: 'off' });
+  const inp = h('input', { type: 'search', name: 'q', placeholder: 'Busca con tus palabras…', value: q, 'aria-label': 'Buscar en el temario', autocomplete: 'off' });
   return h('form', { class: 'fila', role: 'search', onsubmit: (ev) => { ev.preventDefault(); const v = inp.value.trim(); if (v) location.hash = '#/buscar?q=' + encodeURIComponent(v); } },
     h('div', { class: 'crece' }, inp), h('button', { class: 'icono-btn', type: 'submit', 'aria-label': 'Buscar', html: ico.buscar }));
 }
@@ -49,12 +50,14 @@ function indiceTemario(cont, x) {
 }
 
 // ---------- Bloque ----------
-function bloque(cont, x, n) {
+let verBreves = false; // «Solo lo importante»: enseña en la lista el resumen de cada apartado
+async function bloque(cont, x, n) {
   const b = x.bloquePorN.get(n);
   if (!b) { reemplaza('#/temario'); return; }
   const e = st();
   anade(cont, h('div', { class: 'migas' }, h('a', { href: '#/temario' }, 'Temario')), cab(`${n}. ${b.titulo}`, { atras: '#/temario' }), selectorRuta(x, () => { cont.replaceChildren(); bloque(cont, x, n); }), h('div', { style: 'height:12px' }));
-  const es = soloEsencial();
+  const es = soloEsencial(), breves = verBreves ? new Map((await D.temario(n)).apartados.map((a) => [a.id, a.breve])) : null;
+  anade(cont, h('button', { class: 'btn bloque', type: 'button', style: 'margin-bottom:14px', 'aria-pressed': verBreves ? 'true' : 'false', onclick: async () => { verBreves = !verBreves; await D.temario(n); cont.replaceChildren(); bloque(cont, x, n); } }, icono('rayo'), verBreves ? 'Ocultar los resúmenes' : 'Repasar solo los resúmenes'));
   for (const s of b.subtemas) {
     const aps = x.apartados.filter((a) => a.subtema === s.id && (!es || a.esencial));
     if (!aps.length) continue;
@@ -62,7 +65,7 @@ function bloque(cont, x, n) {
       h('ul', { class: 'lista' }, aps.map((a) => { const qs = x.pregDeApartado(a.id); const dom = qs.filter((q) => estadoPregunta(q, e) === 'dominada').length;
         return h('li', null, h('a', { class: 'item', href: `#/temario/${a.id}` },
           h('span', { class: 'punto-estado' + (e.leidos[a.id] ? ' leido' : ''), 'aria-label': e.leidos[a.id] ? 'Leído' : 'Sin leer', html: e.leidos[a.id] ? ico.ok : '' }),
-          h('span', { class: 'crece' }, h('div', { class: 'titulo' }, a.titulo), h('div', { class: 'sub' }, `${dom} de ${qs.length} preguntas dominadas`, a.ampliacion ? ' · ampliación' : !es && a.esencial ? ' · esencial' : null)),
+          h('span', { class: 'crece' }, h('div', { class: 'titulo' }, a.titulo), h('div', { class: 'sub' }, `${dom} de ${qs.length} preguntas dominadas`, a.ampliacion ? ' · ampliación' : !es && a.esencial ? ' · esencial' : null), breves && breves.get(a.id) ? h('ul', { class: 'breve-lista' }, breves.get(a.id).map((f) => h('li', { html: md(f) }))) : null),
           icono('flecha'))); }))));
   }
 }
@@ -103,45 +106,51 @@ async function apartado(cont, x, id) {
 }
 
 // ---------- Buscador ----------
-function textoDe(a) {
-  const p = [a.titulo];
-  for (const b of a.bloques || []) { if (b.x) p.push(b.x); if (b.items) p.push(...b.items.map((i) => i.x || i)); if (b.filas) for (const f of b.filas) p.push(f.join(' ')); if (b.cab) p.push(b.cab.join(' ')); }
-  return sinMarcas(p.join(' \n '));
+let INDICE = null;
+const trozosTexto = (a) => { // frases, filas y cajas del apartado, para enseñar la que contiene lo buscado
+  const p = [];
+  for (const b of a.bloques || []) { if (b.x && b.t !== 'h') p.push(b.x); if (b.items) p.push(...b.items.map((i) => i.x || i)); if (b.filas) for (const f of b.filas) p.push(f.join(' · ')); }
+  return p.map((t) => sinMarcas(t));
+};
+async function indiceBusqueda(x) {
+  if (INDICE) return INDICE;
+  const [bloques, rec] = await Promise.all([D.temarioCompleto(), recursos()]);
+  const tablas = (a) => (a.bloques || []).filter((b) => b.t === 'tabla' && rec.norm.tablas[b.ref]).map((b) => { const t = rec.norm.tablas[b.ref]; return [t.titulo, ...t.columnas, ...t.filas.flat().filter((c) => typeof c === 'string' && !c.startsWith('@'))].join(' '); }).join(' ');
+  const apartados = B.preparar(bloques.flatMap((t) => t.apartados.map((a) => { const m = x.aptPorId.get(a.id) || {}; const p = trozosTexto(a);
+    return { a, bloque: t.bloque, partes: p, extra: m.esencial ? 1.25 : m.ampliacion ? 0.8 : 1, campos: { titulo: a.titulo, claves: B.ETIQUETAS[a.id] || '', breve: sinMarcas((a.breve || []).join(' ')), cuerpo: p.join(' ') + ' ' + tablas(a) } }; })));
+  const senales = B.preparar(rec.sen.senales.map((s) => ({ s, campos: { titulo: `${s.id} ${s.nombre}`, cuerpo: s.significado } })));
+  return (INDICE = { apartados, senales });
 }
-function recorte(texto, terminos) {
-  const n = norm(texto);
-  let pos = -1; for (const t of terminos) { const i = n.indexOf(t); if (i >= 0 && (pos < 0 || i < pos)) pos = i; }
-  const ini = Math.max(0, pos - 60), fin = Math.min(texto.length, Math.max(pos, 0) + 140);
-  let frag = texto.slice(ini, fin), nf = norm(frag), out = '', i = 0;
-  // Resalta los términos (la normalización conserva la longitud carácter a carácter salvo tildes combinadas, que aquí no hay)
-  while (i < frag.length) {
-    const t = terminos.find((tt) => nf.startsWith(tt, i));
-    if (t) { out += `<mark>${esc(frag.slice(i, i + t.length))}</mark>`; i += t.length; } else { out += esc(frag[i]); i++; }
-  }
-  return (ini > 0 ? '…' : '') + out + (fin < texto.length ? '…' : '');
+const resaltado = (texto, pal) => B.trozos(texto, pal).map(([t, si]) => (si ? h('mark', null, t) : t));
+// El trozo del apartado con más palabras de las buscadas
+function fragmento(r) {
+  let mejor = '', max = 0;
+  for (const p of r.f.partes) { const c = new Set(B.claves(p)); let n = 0; for (const w of r.palabras) for (const t of c) if (t === w || (w.length >= 4 && t.startsWith(w))) { n++; break; } if (n > max) { max = n; mejor = p; } }
+  if (!max) mejor = sinMarcas((r.f.a.breve || r.f.partes)[0] || '');
+  return mejor.length > 170 ? mejor.slice(0, mejor.lastIndexOf(' ', 165)) + '…' : mejor;
 }
 export async function buscar(cont, _p, consulta) {
-  const x = await D.indice();
-  const q0 = consulta.get('q') || '';
-  const zona = h('div');
+  const x = await D.indice(), q0 = consulta.get('q') || '', zona = h('div');
   anade(cont, cab('Buscar', { atras: '#/temario' }), h('div', { class: 'tarjeta' }, formBuscar(q0)), zona);
-  const terminos = norm(q0).split(/\s+/).filter((t) => t.length >= 2);
-  if (!terminos.length) { anade(zona, vacio('Escribe al menos dos letras.')); return; }
-  const [bloques, rec] = await Promise.all([D.temarioCompleto(), recursos()]);
-  const res = [];
-  for (const t of bloques) for (const a of t.apartados) {
-    const txt = textoDe(a), n = norm(txt), nt = norm(a.titulo);
-    if (!terminos.every((tt) => n.includes(tt))) continue;
-    let peso = 0; for (const tt of terminos) { if (nt.includes(tt)) peso += 10; peso += Math.min(5, n.split(tt).length - 1); }
-    res.push({ a, bloque: t.bloque, peso, frag: recorte(txt, terminos) });
-  }
-  res.sort((p, q) => q.peso - p.peso);
-  const sen = rec.sen.senales.filter((s) => { const n = norm(`${s.id} ${s.nombre} ${s.significado}`); return terminos.every((tt) => n.includes(tt)); }).slice(0, 12);
-  if (!res.length && !sen.length) { anade(zona, vacio(`Sin resultados para «${q0}».`)); return; }
-  if (res.length) anade(zona, h('div', { class: 'tarjeta' }, h('h2', null, `${res.length} ${res.length === 1 ? 'apartado' : 'apartados'}`),
-    h('ul', { class: 'lista' }, res.slice(0, 60).map((r) => h('li', null, h('a', { class: 'item', href: `#/temario/${r.a.id}` },
-      h('span', { class: 'num' }, r.bloque), h('span', { class: 'crece' }, h('div', { class: 'titulo' }, r.a.titulo), h('div', { class: 'sub', html: r.frag })), icono('flecha')))))));
-  if (sen.length) anade(zona, h('div', { class: 'tarjeta' }, h('h2', null, 'Señales'), h('div', { class: 'cat-senales' }, sen.map((s) => miniSenal(s)))));
+  if (norm(q0).trim().length < 2) { anade(zona, vacio('Escribe al menos dos letras.')); return; }
+  const ind = await indiceBusqueda(x), { lista: res, completas } = B.buscarEn(ind.apartados, q0), rs = B.buscarEn(ind.senales, q0), sen = rs.completas ? rs.lista.slice(0, 12) : [];
+  if (!res.length && !sen.length) { anade(zona, vacio(`Sin resultados para «${q0}». Prueba con otra palabra.`)); return; }
+  const codigo = /^\s*[a-z]\s?-?\s?\d+[a-z]?\s*$/i.test(q0);
+  const cajaSen = sen.length ? h('div', { class: 'tarjeta' }, h('h2', null, 'Señales'), h('div', { class: 'cat-senales' }, sen.map((r) => miniSenal(r.f.s)))) : null;
+  if (codigo) anade(zona, cajaSen);
+  if (res.length) {
+    const fila = (r, i) => h('li', null, h('a', { class: 'item', href: `#/temario/${r.f.a.id}` }, h('span', { class: 'num' }, r.f.bloque),
+      h('span', { class: 'crece' }, h('div', { class: 'titulo' }, resaltado(r.f.a.titulo, r.palabras)), h('div', { class: 'sub' + (i < 3 ? ' directa' : '') }, resaltado(i < 3 && r.f.a.breve ? sinMarcas(r.f.a.breve.join(' ')) : fragmento(r), r.palabras))), icono('flecha')));
+    if (!completas) anade(zona, h('p', { class: 'tenue peq' }, 'Ningún apartado tiene todo lo que has escrito. Estos son los que más se acercan.'));
+    anade(zona, h('div', { class: 'tarjeta' }, h('h2', null, 'Lo más directo'), h('ul', { class: 'lista' }, res.slice(0, 3).map(fila))));
+    if (!codigo) anade(zona, cajaSen);
+    if (res.length > 3) {
+      const ul = h('ul', { class: 'lista' }), mas = h('button', { class: 'btn bloque', type: 'button', style: 'margin-top:10px' }); let n = 3;
+      const echa = (k) => { anade(ul, res.slice(n, n + k).map((r) => fila(r, 9))); n += k; mas.hidden = n >= res.length; mas.textContent = `Ver más (${res.length - n})`; };
+      mas.onclick = () => echa(20); echa(9);
+      anade(zona, h('div', { class: 'tarjeta' }, h('h2', null, 'También aparece en'), ul, mas));
+    }
+  } else if (!codigo) anade(zona, cajaSen);
 }
 
 // ---------- Novedades normativas ----------

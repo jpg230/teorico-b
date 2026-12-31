@@ -292,3 +292,14 @@ details.pleg[open] > summary .flecha { transform: rotate(90deg); }
 .clave { background: var(--ok-f); box-shadow: 0 0 0 6px var(--ok-f), -9px 0 0 0 var(--ok); border-radius: 2px; } tr.clave { box-shadow: inset 4px 0 0 var(--ok); } .caja.clave { background: var(--ok-f); border-color: var(--ok); box-shadow: none; border-radius: 12px; }
 .muestra-clave { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--ok-f); border-left: 4px solid var(--ok); vertical-align: -2px; }
 a.ref { font-weight: 650; text-underline-offset: 3px; }
+
+/* Resumen de cada apartado, señales emparejadas y dibujos de situación */
+.breve { background: var(--info-f); border-radius: 14px; padding: 12px 14px; margin: 0 0 1.1em; }
+.breve .rot { display: block; font-weight: 800; font-size: .82rem; color: var(--marca2); margin-bottom: 4px; }
+.breve p { margin: 0; font-size: 1.06rem; } .breve p + p { margin-top: .45em; }
+.breve-lista { margin: 6px 0 0; padding-left: 1.1em; font-weight: 400; font-size: .95rem; color: var(--texto); } .breve-lista li + li { margin-top: 3px; }
+button.lam { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 10px; }
+.laminas.juntas li { grid-template-columns: 96px 1fr; } .laminas.juntas .lam.cat > svg { max-width: 96px; height: 72px; }
+@media (min-width: 900px) { .laminas.juntas li { grid-template-columns: 140px 1fr; } .laminas.juntas .lam.cat > svg { max-width: 140px; height: 88px; } }
+.escena svg { border-radius: 10px; } .escena figcaption { font-size: .92rem; text-align: left; color: var(--texto); }
+.lista .sub.directa { color: var(--texto); font-size: .95rem; margin-top: 3px; }

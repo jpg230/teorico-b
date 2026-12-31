@@ -4,6 +4,7 @@ import * as D from './data.js';
 import { pista } from './pista.js';
 import { h, md, num, modal, reemplaza, aviso, chip, ico, cargando, pon, anade } from './ui.js';
 import { barraVoz, parar } from './voz.js';
+import { dibujar } from './escenas.js';
 import { anadirReporte } from './store.js';
 
 let REC = null;
@@ -57,8 +58,17 @@ export function fichaSenal(s) {
 }
 
 export function pintarApartado(a, { norm, sen, esq, lam }) {
-  const cont = h('div', { class: 'prosa' });
-  for (const b of a.bloques || []) {
+  const cont = h('div', { class: 'prosa' }), L = a.bloques || [];
+  if (a.breve) anade(cont, h('div', { class: 'breve' }, h('span', { class: 'rot' }, 'En 10 segundos'), a.breve.map((f) => h('p', { html: md(f) }))));
+  for (let k = 0; k < L.length; k++) {
+    const b = L[k];
+    // Una fila de señales seguida de la lista que las explica se pinta emparejada: cada señal, junto a su texto
+    const par = b.t === 'senales' && L[k + 1] && L[k + 1].t === 'lista' && L[k + 1].items.length === b.ids.length && L[k + 1].items.every((x, i) => x.startsWith(`**${b.ids[i]}.`)) ? L[++k].items : null;
+    if (par) {
+      anade(cont, h('ul', { class: 'laminas juntas' }, par.map((x, i) => { const s = sen.porId.get(b.ids[i]);
+        return h('li', null, s ? h('button', { class: 'lam cat', type: 'button', 'aria-label': `Ver más grande la señal ${s.id}`, onclick: () => fichaSenal(s), html: D.svgSenal(s) }) : h('span'), h('div', { html: md(x) })); })));
+      continue;
+    }
     switch (b.t) {
       case 'p': anade(cont, h('p', { html: md(b.x) })); break;
       case 'h': anade(cont, h('h3', null, b.x)); break;
@@ -74,6 +84,11 @@ export function pintarApartado(a, { norm, sen, esq, lam }) {
       case 'esquema': {
         const e = esq[b.ref];
         if (e && e.svg) anade(cont, h('figure', { class: 'esquema' }, h('div', { html: e.svg }), h('figcaption', null, b.pie || e.pie || e.titulo || '')));
+        break;
+      }
+      case 'escena': { // situación vista desde arriba, con el mismo dibujante que las preguntas
+        const d = dibujar(b.z, sen);
+        if (d) anade(cont, h('figure', { class: 'esquema escena' }, h('div', { html: d }), h('figcaption', { html: md(b.pie) })));
         break;
       }
       case 'laminas': // señales dibujadas con su explicación al lado
@@ -93,7 +108,7 @@ export function pintarApartado(a, { norm, sen, esq, lam }) {
 
 // Marca la frase del apartado que responde a la pregunta desde la que se ha abierto. Si no hay una clara, no marca nada.
 export function marcarRespuesta(prosa, q) {
-  const els = [...prosa.querySelectorAll('p:not(.tabla-notas), ul:not(.laminas) > li, ol > li, .laminas li, tbody tr, .caja')];
+  const els = [...prosa.querySelectorAll('p:not(.tabla-notas):not(.breve p), ul:not(.laminas) > li, ol > li, .laminas li, tbody tr, .caja')];
   const r = pista(q, els.map((e) => [...e.querySelectorAll('.rot')].reduce((t, x) => t.replace(x.textContent, ''), [...(e.cells || [e])].map((c) => c.textContent).join(' '))));
   if (!(r.enMejor >= 0.35 && r.claro >= 1.15) && !(r.enMejor >= 0.25 && r.claro >= 1.5)) return null;
   els[r.i].classList.add('clave'); return els[r.i];

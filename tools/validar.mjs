@@ -2,6 +2,8 @@
 // Comprueba esquema, duplicados, reparto de la letra correcta, señales citadas, cifras frente a normativa.json,
 // puntos del mapa sin temario o sin pregunta (y dobles con menos de dos) y referencias a puntos inexistentes.
 import { TRAMPAS, TIPOS, nn, leer, existe, norm, palabras, jaccard, textoApartado, num } from './lib.mjs';
+import { dibujar } from '../js/escenas.js';
+import { ETIQUETAS } from '../js/buscador.js';
 const todo = process.argv.includes('--todo');
 const E = {}, A = {};
 const err = (g, m) => (E[g] ||= []).push(m), av = (g, m) => (A[g] ||= []).push(m);
@@ -51,13 +53,19 @@ for (const b of mapa.bloques) {
     }
     for (const x of a.bloques) {
       if (x.t === 'tabla' && !N.tablas[x.ref]) err('temario', `${a.id}: tabla ${x.ref}`);
+      if (x.t === 'escena') { let d = ''; try { d = dibujar(x.z, { porId: senales }); } catch (e) { d = 'NaN ' + e.message; } if (!d || /NaN|undefined/.test(d) || !x.pie) err('dibujos del temario', `${a.id}: ${x.pie || 'sin pie'}`); }
       if (x.t === 'esquema' && !esq[x.ref]) err('esquemas', `${a.id}: esquema sin dibujar ${x.ref}`);
       if (x.t === 'laminas') for (const i of x.items) { if (!i.x || (i.d ? !LAM[i.d] : !(i.s || []).length)) err('láminas', `${a.id}: ${i.d || 'sin dibujo'}`); if (/undefined|NaN/.test(LAM[i.d] || '')) err('láminas', i.d); for (const s of i.s || []) { usadas.add(s); if (!senales.has(s)) err('señales', `${a.id}: señal inexistente ${s}`); } }
       if (x.t === 'senales') for (const s of x.ids) { usadas.add(s); if (!senales.has(s)) err('señales', `${a.id}: señal inexistente ${s}`); }
     }
     revisaCifras(a.id, texto);
+    // Resumen «En 10 segundos»: corto y sin cifras que no estén en el apartado
+    const br = a.breve || [], cifrasDe = (s) => String(s).match(/\d+(?:[.,]\d+)*/g) || [], hay = new Set(cifrasDe(texto));
+    if (!br.length || br.length > 3 || br.join(' ').split(/\s+/).length > 45) err('en 10 segundos', `${a.id}: falta o es largo`);
+    for (const c of cifrasDe(br.join(' '))) if (!hay.has(c)) err('en 10 segundos', `${a.id}: cifra ${c} que no está en el apartado`);
   }
 }
+for (const id of Object.keys(ETIQUETAS)) if (!aptIds.has(id)) err('buscador', 'apartado inexistente ' + id);
 // Enlaces entre apartados y textos que remiten a algo que quien estudia no ve
 {
   const apts = new Set(), T = [];
@@ -110,7 +118,7 @@ todas.forEach((a, i) => {
   for (const w of a.we) { const k = s + '|' + w; if (!indice.has(k)) indice.set(k, []); indice.get(k).push(i); }
 });
 // Dibujos de situación, ruta esencial y material de repaso
-{ const { dibujar } = await import('../js/escenas.js'), sen = { porId: new Map(S.senales.map((s) => [s.id, s])) }, porQ = new Map(todas.map((t) => [t.q.id, t.q])), ptos = new Set(mapa.puntos.map((p) => p.id));
+{ const sen = { porId: new Map(S.senales.map((s) => [s.id, s])) }, porQ = new Map(todas.map((t) => [t.q.id, t.q])), ptos = new Set(mapa.puntos.map((p) => p.id));
   const z = existe('data/escenas.json') ? leer('data/escenas.json').escenas : {};
   for (const [id, e] of Object.entries(z)) { const q = porQ.get(id); if (!q) { err('dibujos', id + ': pregunta inexistente'); continue; } if (q.senal) err('dibujos', id + ': ya lleva señal'); try { if (/NaN|undefined/.test(dibujar(e, sen))) err('dibujos', id + ': dibujo con datos vacíos'); } catch (x) { err('dibujos', `${id}: ${x.message}`); } }
   const am = existe('docs/alcance.json') ? leer('docs/alcance.json').ampliacion : {}, es = existe('docs/esencial.json') ? leer('docs/esencial.json').esencial : [];
