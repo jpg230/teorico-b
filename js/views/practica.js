@@ -48,7 +48,7 @@ export async function fallos(cont) {
   const x = await D.indice();
   const e = st();
   const ids = Object.keys(e.fallos).filter((q) => x.pregPorId.has(q)).sort((a, b) => (e.fallos[b].ts || 0) - (e.fallos[a].ts || 0));
-  anade(cont, cab('Mis fallos'));
+  anade(cont, cab('Mis fallos', { atras: '#/mas' }));
   anade(cont, h('div', { class: 'tarjeta' },
     h('div', { class: 'datos', style: 'margin-bottom:12px' },
       h('div', { class: 'dato' }, h('b', null, ids.length), h('span', null, ids.length === 1 ? 'pregunta pendiente' : 'preguntas pendientes')),
@@ -84,7 +84,7 @@ export async function trampas(cont) {
     return { t, total: qs.length, vistas, dom };
   });
   const total = grupos.reduce((a, g) => a + g.total, 0);
-  anade(cont, cab('Modo trampas'),
+  anade(cont, cab('Modo trampas', { atras: '#/mas' }),
     h('div', { class: 'tarjeta' },
       h('p', { class: 'tenue' }, `${total} preguntas pensadas para los puntos en los que más se falla en el examen, agrupadas por tipo de trampa.`),
       h('button', { class: 'btn pri bloque', type: 'button', disabled: !total, onclick: () => iniciar({ tipo: 'trampa', trampa: 'todas' }) }, 'Test con todas las trampas mezcladas')),

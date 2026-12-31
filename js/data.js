@@ -57,7 +57,7 @@ export const novedades = () => json('novedades.json');
 
 const bancos = new Map();
 export async function banco(n) {
-  if (!bancos.has(n)) bancos.set(n, json(`preguntas/b${nn(n)}.json`).then((d) => { const m = new Map(); for (const q of d.preguntas || d) m.set(q.id, q); return m; }));
+  if (!bancos.has(n)) bancos.set(n, json(`preguntas/b${nn(n)}.json`).then((d) => { const m = new Map(); for (const q of d.preguntas || d) m.set(q.id, q); return m; }).catch((err) => { bancos.delete(n); throw err; }));
   return bancos.get(n);
 }
 // Devuelve las preguntas completas en el orden pedido (ignora ids que ya no existan)

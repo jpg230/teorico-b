@@ -177,6 +177,13 @@ async function probar(ancho, alto, puerto) {
     // Reporte
     await ir('#/temario/' + idx.apt[0], `document.querySelector('.prosa')`); await pulsa('Reportar un error'); await hasta(`document.querySelector('.modal textarea')`); await js(`document.querySelector('.modal textarea').value='nota de prueba'`); await js(`[...document.querySelectorAll('.modal button')].at(-1).click()`); await espera(500); ok('Reportar apartado', await js(`return ${E}.reportes?.length===1`));
 
+    // Dos ventanas abiertas a la vez: se suman, no se pisan
+    const dv = await js(`const S=await import('./js/store.js'),K='teorico-b:progreso';S.guardar(true);const o=JSON.parse(localStorage.getItem(K)),ids=(await (await import('./js/data.js')).indice()).preg.filter(q=>!o.preg[q.id]).slice(0,2).map(q=>q.id);o.preg[ids[0]]={n:1,ok:1,ko:0,pri:1,ult:Date.now(),bien:true,racha:1};localStorage.setItem(K,JSON.stringify(o));S.registrarRespuesta(ids[1],true,S.nuevaSesion());S.guardar(true);const f=JSON.parse(localStorage.getItem(K));return !!f.preg[ids[0]]&&!!f.preg[ids[1]]`);
+    ok('Dos ventanas no se pisan el progreso', dv);
+    await js(`document.querySelector('.saltar').click()`); await espera(200); ok('«Saltar al contenido» no cambia de pantalla', await js(`return location.hash!=='#vista'&&document.activeElement.id==='vista'`));
+    // Un examen cuyas preguntas ya no están no se puede entregar como apto
+    await js(`const S=await import('./js/store.js');window.__sc=S.st().simulacroEnCurso;S.st().simulacroEnCurso={id:'x-prueba',inicio:1,preguntas:['of-nada'],respuestas:[null],dudosas:[false],restante:60,actual:0,activo:true,oficial:'x'};S.guardar(true)`); await ir('#/ajustes'); await js(`location.hash='#/simulacro'`);
+    ok('Examen sin preguntas no da apto', await hasta(`document.querySelector('#vista').innerText.includes('Faltan las preguntas')`)); await js(`const S=await import('./js/store.js');S.st().simulacroEnCurso=window.__sc;S.guardar(true)`); await ir('#/ajustes');
     // Exportar e importar (código y archivo): se fusiona, no se pisa
     const r = await js(`const S=await import('./js/store.js');S.guardar(true);const cod=await S.exportarCodigo(),arch=JSON.stringify(S.exportar());const a=JSON.parse(localStorage.getItem('teorico-b:progreso'));
       S.borrarTodo();const x=(await import('./js/data.js'));const id=(await x.indice()).preg.findLast(q=>!a.preg[q.id]).id;S.registrarRespuesta(id,false,S.nuevaSesion());S.guardar(true);

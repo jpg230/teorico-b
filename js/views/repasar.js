@@ -11,7 +11,7 @@ const enlace = (href, num, t, s) => h('li', null, h('a', { class: 'item', href }
 
 // ---------- Portada ----------
 export async function render(cont) {
-  anade(cont, cab('Repasar'), h('div', { class: 'tarjeta' }, h('ul', { class: 'lista' },
+  anade(cont, cab('Repasar', { atras: '#/mas' }), h('div', { class: 'tarjeta' }, h('ul', { class: 'lista' },
     enlace('#/esenciales', icono('tabla'), 'Tablas esenciales', 'Velocidades, alcohol, puntos, luces… de un vistazo'),
     enlace('#/resumen', icono('libro'), 'Resúmenes', 'Una página por bloque, para la víspera'),
     enlace('#/cifras', icono('rayo'), 'Entrenador de cifras', 'Velocidades, tasas, distancias, plazos'),
@@ -42,9 +42,9 @@ export async function cifras(cont) {
   const [d, { norm }] = await Promise.all([D.json('cifras.json'), recursos()]);
   const L = d.cifras.filter((c) => norm.cifras[c.clave]), zona = h('div');
   const sabida = (c) => { const m = st().cifras[c.id]; return !!m && m.racha >= 2; };
-  let limpia = null;
+  let tecla = null;
   const portada = () => {
-    if (limpia) { limpia(); limpia = null; }
+    tecla = null;
     const fila = (t, l, arg) => { const s = l.filter(sabida).length; return h('li', null, h('button', { class: 'item', type: 'button', onclick: () => ronda(arg) }, h('span', { class: 'crece' }, h('div', { class: 'titulo' }, t), h('div', { class: 'sub' }, `${s} de ${l.length} sabidas`), barra([[pct(s, l.length), '']])), icono('flecha'))); };
     pon(zona, h('p', { class: 'tenue' }, `Rondas de ${RONDA}. Una cifra cuenta como sabida cuando la aciertas dos veces seguidas; salen antes las que fallas.`),
       h('div', { class: 'tarjeta' }, h('ul', { class: 'lista' }, fila('Todas mezcladas', L, null), d.grupos.map((g) => fila(g.titulo, L.filter((c) => c.g === g.id), g.id)))));
@@ -56,6 +56,7 @@ export async function cifras(cont) {
     const fallos = [];
     const pinta = () => {
       if (i >= cola.length) {
+        tecla = null;
         pon(zona, h('div', { class: 'tarjeta resultado ' + (ok === cola.length ? 'apto' : '') }, h('div', { class: 'nota' }, `${ok} de ${cola.length}`), barra([[pct(ok, cola.length), '']], true)),
           h('div', { class: 'rejilla dos' }, h('button', { class: 'btn pri', type: 'button', onclick: () => ronda(g) }, 'Otra ronda'), h('button', { class: 'btn', type: 'button', onclick: portada }, 'Grupos')),
           fallos.length ? h('div', { class: 'tarjeta', style: 'margin-top:14px' }, h('h2', null, 'Para repasar'), h('ul', { class: 'lista' }, fallos.map((c) => h('li', null, h('div', { class: 'item', style: 'cursor:default' }, h('span', { class: 'crece' }, c.q, c.nota ? h('div', { class: 'sub' }, c.nota) : null), h('b', null, valor(c))))))) : null);
@@ -67,14 +68,14 @@ export async function cifras(cont) {
       const sigue = () => { i++; pinta(); };
       const dibuja = () => pon(cuerpo, h('div', { class: 'opciones' }, ops.map((o, k) => h('button', { class: 'opcion' + (dada === null ? '' : o === v ? ' correcta' : o === dada ? ' fallada' : ''), type: 'button', disabled: dada !== null, onclick: () => responde(o) }, h('span', { class: 'letra' }, 'ABC'[k]), h('span', { class: 'crece cifra-op' }, o)))),
         dada === null ? null : h('div', { class: 'explica ' + (dada === v ? 'ok' : 'mal') }, h('div', { class: 'veredicto' }, dada === v ? 'Correcto' : `No: ${v}`), c.nota ? h('p', null, c.nota) : null), dada === null ? null : h('div', { class: 'pie-test' }, h('button', { class: 'btn pri bloque', type: 'button', id: 'sig', onclick: sigue }, i + 1 < cola.length ? 'Siguiente' : 'Ver resultado')));
-      tecla = (ev) => { const k = { a: 0, b: 1, c: 2, 1: 0, 2: 1, 3: 2 }[ev.key.toLowerCase()]; if (k !== undefined && dada === null && ops[k]) responde(ops[k]); else if (ev.key === 'Enter' && dada !== null) { ev.preventDefault(); sigue(); } };
+      tecla = (ev) => { const k = { a: 0, b: 1, c: 2, 1: 0, 2: 1, 3: 2 }[ev.key.toLowerCase()]; if (k !== undefined && dada === null && ops[k]) responde(ops[k]); else if (ev.key === 'Enter' && dada !== null && !ev.target.closest?.('button, a')) { ev.preventDefault(); sigue(); } };
       dibuja(); pon(zona, h('div', { class: 'peq tenue' }, `${i + 1} de ${cola.length}`), barra([[pct(i, cola.length), '']]), h('p', { class: 'enunciado', style: 'margin-top:14px' }, c.q), cuerpo);
     };
     pinta(); scrollTo(0, 0);
   };
   const conUnidad = (c, t) => (c.u && !String(t).includes(c.u) ? `${t}${c.u === '%' ? ' ' : ' '}${c.u}` : String(t));
   const valor = (c) => conUnidad(c, cifra(norm, c.clave));
-  let tecla = null; const alPulsar = (ev) => { if (!document.querySelector('.modal-fondo') && !ev.ctrlKey && !ev.metaKey) tecla?.(ev); };
+  const alPulsar = (ev) => { if (!document.querySelector('.modal-fondo') && !ev.ctrlKey && !ev.metaKey) tecla?.(ev); };
   document.addEventListener('keydown', alPulsar);
   anade(cont, cab('Entrenador de cifras', { atras: '#/repasar' }), zona); portada();
   return () => document.removeEventListener('keydown', alPulsar);

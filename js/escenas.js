@@ -144,6 +144,7 @@ function recta(z, sen) {
   else if (op && pr) { const e = z.eje || 'discontinua';
     if (e === 'discontinua') p.push(li(0, yc, W, yc, { d: '16 11', w: 2.4 })); else if (e === 'continua') p.push(li(0, yc, W, yc, { w: 2.6 })); else if (e === 'doble') p.push(li(0, yc - 2.6, W, yc - 2.6), li(0, yc + 2.6, W, yc + 2.6));
     else if (e !== 'ninguna') p.push(li(0, yc - 2.6, W, yc - 2.6, { d: e === 'mixta-propia' ? '' : '16 11' }), li(0, yc + 2.6, W, yc + 2.6, { d: e === 'mixta-propia' ? '16 11' : '' })); }
+  if (z.central) p.push(li(0, yc, W, yc, { d: '9 11', w: 1.7 })); // tres carriles: el central es de los dos sentidos
   for (let k = 1; k < op; k++) p.push(li(0, yc - k * an, W, yc - k * an, { d: '9 11', w: 1.7 }));
   if (z.reversible) for (const y of [yc, yp + an]) p.push(r(0, y - 4, W, 8, C.asfalto), li(0, y - 2.6, W, y - 2.6, { d: '16 11' }), li(0, y + 2.6, W, y + 2.6, { d: '16 11' })); // el segundo carril, reversible
   else for (let k = 1; k < pr; k++) p.push(li(0, yp + k * an, W, yp + k * an, { d: '9 11', w: 1.7 }));

@@ -24,7 +24,7 @@ export async function render(cont) {
     e.simulacroEnCurso = { id: `${e.dispositivo}-${Date.now().toString(36)}`, inicio: Date.now(), oficial: t.id, titulo: t.titulo, preguntas: ids, respuestas: ids.map(() => null), dudosas: ids.map(() => false), restante: x.examen.minutos * 60, actual: 0, activo: true };
     guardar(true); location.hash = '#/simulacro';
   };
-  anade(cont, cab('Exámenes oficiales DGT'),
+  anade(cont, cab('Exámenes oficiales DGT', { atras: '#/mas' }),
     h('div', { class: 'tarjeta' }, h('h2', null, p ? 'Preguntas de la DGT en formato de examen' : 'Practica con las preguntas de la DGT'),
       h('p', { class: 'tenue' }, p ? `${p.tests.length} exámenes con ${p.porId.size} preguntas y sus fotos${p.origen ? `. Origen: ${p.origen}` : ''}. Tienen su propia estadística: no cuentan como simulacros ni entran en tu banco de fallos.`
         : 'Las preguntas publicadas por la DGT no vienen con la app, porque solo se permite su uso personal. Si tienes el archivo de exámenes, cárgalo: se queda en este dispositivo y funciona sin conexión.'),
@@ -49,7 +49,7 @@ export async function queCae(cont) {
     const s = r.bloques.get(b.n), peso = rep ? (rep.n.get(b.n) || 0) / rep.total : 1 / x.bloques.length;
     return { b, s, peso, falta: peso * (1 - (s.preg ? s.dominadas / s.preg : 0)) };
   }).sort((p, q) => (q.falta - p.falta) || (p.b.n - q.b.n));
-  anade(cont, cab('Qué cae en el examen'),
+  anade(cont, cab('Qué cae en el examen', { atras: '#/mas' }),
     h('div', { class: 'tarjeta' },
       h('p', null, `El examen tiene ${x.examen.preguntas} preguntas sobre las 16 materias que fija el Reglamento General de Conductores. La norma no dice cuántas caen de cada una.`),
       h('p', { class: 'tenue peq' }, rep ? `Reparto contado en ${rep.tests} ${rep.tests > 20 ? 'test publicados por la revista de la DGT entre 2017 y 2026' : 'exámenes de la DGT'} (${rep.total} preguntas). Es una orientación, no un dato oficial del examen.${rep.fiable ? ' Los simulacros usan este mismo reparto, con al menos una pregunta de cada bloque.' : ` Son pocas para fiarse: el simulacro lo usará a partir de ${O.MINIMO_REPARTO}.`}`

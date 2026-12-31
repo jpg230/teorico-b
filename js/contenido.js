@@ -7,9 +7,12 @@ import { barraVoz, parar } from './voz.js';
 import { dibujar } from './escenas.js';
 import { anadirReporte } from './store.js';
 
+// Los carteles alargados (dirección, localización) van encima de su texto, no al lado: al lado no se leen
+const esAncha = (s) => { const m = /viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"/.exec(s.svg || ''); return !!m && m[1] / m[2] > 1.7; };
+
 let REC = null;
 export function recursos() {
-  if (!REC) REC = Promise.all([D.normativa(), D.senales().catch(() => ({ senales: [], porId: new Map(), familias: [] })), D.esquemas().catch(() => ({})), D.escenas().catch(() => ({ escenas: {} })), D.json('laminas.json').catch(() => ({}))]).then(([norm, sen, esq, z, lam]) => { sen.escenas = z.escenas; return { norm, sen, esq, lam }; });
+  if (!REC) REC = Promise.all([D.normativa(), D.senales().catch(() => ({ senales: [], porId: new Map(), familias: [] })), D.esquemas().catch(() => ({})), D.escenas().catch(() => ({ escenas: {} })), D.json('laminas.json').catch(() => ({}))]).then(([norm, sen, esq, z, lam]) => { sen.escenas = z.escenas; return { norm, sen, esq, lam }; }).catch((err) => { REC = null; throw err; });
   return REC;
 }
 
@@ -25,14 +28,21 @@ function celda(norm, c) {
   if (typeof c === 'number') return h('td', { class: 'n' }, num(c));
   return h('td', { html: md(c ?? '') });
 }
+// Tabla. Si es ancha o tiene celdas largas, en el móvil cada fila se ve como una ficha: el título y, debajo, «columna: valor» (clase «fichas»)
+function tablaDom(titulo, cols, filas) {
+  const larga = Math.max(0, ...filas.flatMap((f) => f.slice(1).map((c) => c.textContent.length))), fichas = cols.length > 4 || (cols.length === 4 && larga > 24) || (cols.length === 3 && larga > 36);
+  const nombre = /^n\.º$/i.test(cols[0] || '') ? 1 : 0; // la columna que da nombre a la fila
+  if (fichas) for (const f of filas) f.forEach((c, i) => { if (i === nombre) c.classList.add('titular'); else if (i < nombre) c.classList.add('sobra'); else { c.dataset.col = cols[i] || ''; if (c.childNodes.length) c.replaceChildren(h('span', null, ...c.childNodes)); } });
+  return h('table', { class: 'tabla' + (fichas ? ' fichas' : '') },
+    titulo ? h('caption', null, titulo) : null,
+    h('thead', null, h('tr', null, cols.map((c) => h('th', { scope: 'col' }, c)))),
+    h('tbody', null, filas.map((f) => h('tr', null, f))));
+}
 export function pintarTabla(norm, ref) {
   const t = norm.tablas[ref];
   if (!t) return h('p', { class: 'tenue' }, `(Tabla no disponible: ${ref})`);
   const env = h('div', { class: 'tabla-env' },
-    h('table', { class: 'tabla' },
-      h('caption', null, t.titulo),
-      h('thead', null, h('tr', null, t.columnas.map((c) => h('th', { scope: 'col' }, c)))),
-      h('tbody', null, t.filas.map((f) => h('tr', null, f.map((c) => celda(norm, c)))))));
+    tablaDom(t.titulo, t.columnas, t.filas.map((f) => f.map((c) => celda(norm, c)))));
   for (const n of t.notas || []) anade(env, h('p', { class: 'tabla-notas', html: md(n) }));
   if (t.fuente) anade(env, h('p', { class: 'tabla-notas' }, 'Fuente: ' + t.fuente));
   return env;
@@ -66,7 +76,7 @@ export function pintarApartado(a, { norm, sen, esq, lam }) {
     const par = b.t === 'senales' && L[k + 1] && L[k + 1].t === 'lista' && L[k + 1].items.length === b.ids.length && L[k + 1].items.every((x, i) => x.startsWith(`**${b.ids[i]}.`)) ? L[++k].items : null;
     if (par) {
       anade(cont, h('ul', { class: 'laminas juntas' }, par.map((x, i) => { const s = sen.porId.get(b.ids[i]);
-        return h('li', null, s ? h('button', { class: 'lam cat', type: 'button', 'aria-label': `Ver más grande la señal ${s.id}`, onclick: () => fichaSenal(s), html: D.svgSenal(s) }) : h('span'), h('div', { html: md(x) })); })));
+        return h('li', null, s ? h('button', { class: 'lam cat' + (esAncha(s) ? ' ancha' : ''), type: 'button', 'aria-label': `Ver más grande la señal ${s.id}`, onclick: () => fichaSenal(s), html: D.svgSenal(s) }) : h('span'), h('div', { html: md(x) })); })));
       continue;
     }
     switch (b.t) {
@@ -74,10 +84,7 @@ export function pintarApartado(a, { norm, sen, esq, lam }) {
       case 'h': anade(cont, h('h3', null, b.x)); break;
       case 'lista': anade(cont, h(b.pasos ? 'ol' : 'ul', null, (b.items || []).map((i) => h('li', { html: md(i) })))); break;
       case 'tabla': anade(cont, pintarTabla(norm, b.ref)); break;
-      case 'tablalibre': anade(cont, h('div', { class: 'tabla-env' }, h('table', { class: 'tabla' },
-        b.titulo ? h('caption', null, b.titulo) : null,
-        h('thead', null, h('tr', null, (b.cab || []).map((c) => h('th', { scope: 'col' }, c)))),
-        h('tbody', null, (b.filas || []).map((f) => h('tr', null, f.map((c) => h('td', { html: md(c) })))))))); break;
+      case 'tablalibre': anade(cont, h('div', { class: 'tabla-env' }, tablaDom(b.titulo, b.cab || [], (b.filas || []).map((f) => f.map((c) => h('td', { html: md(c) })))))); break;
       case 'ejemplo': anade(cont, h('div', { class: 'caja ejemplo' }, h('span', { class: 'rot' }, 'Ejemplo'), h('span', { html: md(quitaRotulo(b.x, /^\s*ejemplo[:.]\s*/i)) }))); break;
       case 'trampa': anade(cont, h('div', { class: 'caja trampa' }, h('span', { class: 'rot' }, 'Ojo, trampa de examen'), h('span', { html: md(quitaRotulo(b.x, /^\s*ojo,?\s*trampa( de examen)?[:.]\s*/i)) }))); break;
       case 'aviso': anade(cont, h('div', { class: 'caja aviso' }, h('span', { class: 'rot' }, b.rot || 'Aviso'), h('span', { html: md(b.x) }))); break;
@@ -122,7 +129,7 @@ export async function modalApartado(id, q = null) {
   if (!meta) return;
   const cuerpo = h('div', null, cargando());
   modal({ titulo: meta.titulo, cuerpo, alCerrar: parar });
-  const [t, rec] = await Promise.all([D.temario(meta.bloque), recursos()]);
+  let t, rec; try { [t, rec] = await Promise.all([D.temario(meta.bloque), recursos()]); } catch { return pon(cuerpo, h('p', null, 'No se ha podido cargar. Comprueba la conexión y vuelve a intentarlo.')); }
   const a = t.apartados.find((y) => y.id === id);
   const prosa = pintarApartado(a, rec), clave = q && q.opciones ? marcarRespuesta(prosa, q) : null;
   pon(cuerpo, 

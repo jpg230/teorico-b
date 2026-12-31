@@ -86,7 +86,7 @@ function pintar(f, { norm, sen }) {
 export async function render(cont, [id]) {
   const [d, rec, x] = await Promise.all([D.json('esenciales.json'), recursos(), D.indice()]);
   if (!id) {
-    anade(cont, cab('Tablas esenciales'), h('p', { class: 'tenue' }, 'Lo que hay que saberse, de un vistazo. En cada tabla puedes tapar las respuestas y ponerte a prueba.'),
+    anade(cont, cab('Tablas esenciales', { atras: '#/mas' }), h('p', { class: 'tenue' }, 'Lo que hay que saberse, de un vistazo. En cada tabla puedes tapar las respuestas y ponerte a prueba.'),
       d.grupos.map((g) => h('div', { class: 'tarjeta' }, h('h2', null, g.titulo), h('ul', { class: 'lista' }, d.fichas.filter((f) => f.g === g.id).map((f) => h('li', null, h('a', { class: 'item', href: `#/esenciales/${f.id}` }, h('span', { class: 'crece' }, h('div', { class: 'titulo' }, f.t), h('div', { class: 'sub' }, f.idea)), icono('flecha'))))))));
     return undefined;
   }

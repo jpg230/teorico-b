@@ -50,12 +50,15 @@ function migrar(e) {
 
 let estado = null;
 let pendiente = null;
+let visto = null;   // lo último que esta ventana leyó o escribió: si en el disco hay otra cosa, la escribió otra ventana
+let sinSitio = false;
 const oyentes = new Set();
 
 export function cargar() {
   if (estado) return estado;
   let bruto = null;
   try { bruto = localStorage.getItem(CLAVE); } catch { /* sin almacenamiento */ }
+  visto = bruto;
   if (bruto) {
     try {
       const e = JSON.parse(bruto);
@@ -75,13 +78,31 @@ export function guardar(inmediato = false) {
   estado.modificado = Date.now();
   const escribe = () => {
     pendiente = null;
-    try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (err) { console.warn('No se pudo guardar', err); }
+    juntarOtraVentana();
+    const t = JSON.stringify(estado);
+    try { localStorage.setItem(CLAVE, t); visto = t; sinSitio = false; } catch (err) {
+      console.warn('No se pudo guardar', err);
+      if (!sinSitio && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('progreso-sin-guardar'));
+      sinSitio = true;
+    }
   };
   if (inmediato) { if (pendiente) clearTimeout(pendiente); escribe(); }
   else if (!pendiente) pendiente = setTimeout(escribe, 250);
   for (const f of oyentes) { try { f(estado); } catch { /* nada */ } }
 }
+// La app puede estar abierta dos veces (instalada y en el navegador). Antes de escribir se junta lo que haya guardado la otra, para no pisarlo.
+function juntarOtraVentana() {
+  let b = null; try { b = localStorage.getItem(CLAVE); } catch { return; }
+  if (!b || b === visto) return;
+  visto = b;
+  try {
+    const o = JSON.parse(b);
+    if ((o.borrado || 0) > (estado.borrado || 0)) { const n = migrar(o); for (const k of Object.keys(estado)) delete estado[k]; Object.assign(estado, n); } // en la otra se borró todo a propósito
+    else if ((o.borrado || 0) === (estado.borrado || 0)) fundir(o);
+  } catch { /* lo guardado no se entiende: manda lo que hay en memoria */ }
+}
 if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (ev) => { if (ev.key === CLAVE && estado) juntarOtraVentana(); });
   window.addEventListener('pagehide', () => { if (pendiente) guardar(true); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pendiente) guardar(true); });
 }
@@ -122,6 +143,7 @@ export function nuevaSesion() { const e = cargar(); e.sesion = (e.sesion || 0) +
 const DIA = 86400000;
 export const PASOS = [3, 7, 16, 35, 75];
 const PROGRESO_ANTIGUO = 3 * DIA; // respuestas anteriores a esta función, que no guardaban la fecha
+export const finDeDia = (d = Date.now()) => new Date(d).setHours(23, 59, 59, 999); // «hoy» es hasta medianoche, igual en los contadores y en el test
 export function tocaRepaso(qid, e = cargar()) { // ts en que toca repasarla, o null
   const p = e.preg[qid];
   if (!p || !p.bien || e.fallos[qid]) return null;
@@ -149,7 +171,7 @@ export function registrarRespuesta(qid, correcta, sesion) {
     // Sale del banco al acertarla dos veces seguidas en sesiones distintas
     if (f.sesion !== sesion) { f.aciertos = (f.aciertos || 0) + 1; f.sesion = sesion; f.ts = ahora; }
     if (f.aciertos >= 2) { delete e.fallos[qid]; r.saleDeFallos = true; p.paso = 0; p.prox = ahora + PASOS[0] * DIA; }
-  } else if (tocaba && ahora >= tocaba - DIA / 2) { // acertada cuando tocaba: el siguiente repaso se aleja
+  } else if (tocaba && tocaba <= finDeDia(ahora)) { // acertada cuando tocaba: el siguiente repaso se aleja
     p.paso = (p.paso || 0) + 1; r.repaso = PASOS[p.paso] || 0;
     if (r.repaso) p.prox = ahora + r.repaso * DIA; else delete p.prox;
   } else if (tocaba && !p.prox) { p.paso = p.paso || 0; p.prox = tocaba; }
@@ -199,6 +221,7 @@ async function comprimir(texto) {
   return new Uint8Array(await new Response(flujo).arrayBuffer());
 }
 async function descomprimir(bytes) {
+  if (typeof DecompressionStream === 'undefined') throw new Error('este móvil no puede leer códigos. Usa «Exportar archivo» e «Importar archivo»');
   const flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   return await new Response(flujo).text();
 }
@@ -223,8 +246,20 @@ export async function leerCodigo(codigo) {
 // Fusiona un progreso importado con el existente: no lo pisa; en cada dato se queda con el más reciente.
 export function fusionar(otroBruto) {
   if (!otroBruto || typeof otroBruto !== 'object' || (otroBruto.app && otroBruto.app !== 'teorico-b')) throw new Error('El archivo no es un progreso de Teórico B');
-  const o = migrar(JSON.parse(JSON.stringify(otroBruto)));
-  const e = cargar();
+  cargar(); const res = fundir(JSON.parse(JSON.stringify(otroBruto)));
+  estado.sesion++; // sesión nueva: los aciertos tras importar cuentan como otra sesión
+  guardar(true);
+  return res;
+}
+function fundir(bruto) {
+  const o = migrar(bruto), e = estado;
+  // Un archivo estropeado o manipulado no debe colar tipos raros
+  const nu = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0), obj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  for (const k of ['preg', 'fallos', 'leidos', 'senales', 'cifras', 'actividad']) if (!obj(o[k])) o[k] = {};
+  for (const k of ['preg', 'fallos', 'senales', 'cifras', 'actividad']) for (const [id, v] of Object.entries(o[k])) if (!obj(v)) delete o[k][id];
+  o.simulacros = (Array.isArray(o.simulacros) ? o.simulacros : []).filter((s) => obj(s) && typeof s.id === 'string').map((s) => ({ ...s, ts: nu(s.ts), total: nu(s.total), fallos: nu(s.fallos), sinResponder: nu(s.sinResponder), segundos: nu(s.segundos), apto: !!s.apto }));
+  o.reportes = (Array.isArray(o.reportes) ? o.reportes : []).filter((r) => obj(r) && typeof r.id === 'string');
+  if (!obj(o.simulacroEnCurso) || !Array.isArray(o.simulacroEnCurso.preguntas) || !Array.isArray(o.simulacroEnCurso.respuestas) || !Array.isArray(o.simulacroEnCurso.dudosas)) o.simulacroEnCurso = null;
   const res = { preguntas: 0, fallos: 0, leidos: 0, simulacros: 0, reportes: 0 };
   for (const [q, p] of Object.entries(o.preg || {})) {
     const m = e.preg[q];
@@ -240,7 +275,7 @@ export function fusionar(otroBruto) {
     const ultMio = (cargar().preg[q] || {}).ult || 0;
     if (suyo && !mio) { if ((o.preg[q] || {}).ult >= ultMio || !ultMio) { e.fallos[q] = { ...suyo, sesion: null }; res.fallos++; } }
     else if (suyo && mio) { if (tSuyo > tMio) { e.fallos[q] = { ...suyo, sesion: null }; res.fallos++; } }
-    else if (mio && !suyo) { if (((o.preg[q] || {}).ult || 0) > tMio && (o.preg[q] || {}).bien) { delete e.fallos[q]; res.fallos++; } }
+    else if (mio && !suyo) { const su = o.preg[q]; if (su && su.bien && su.ko > 0 && su.paso !== undefined && (su.ult || 0) > tMio) { delete e.fallos[q]; res.fallos++; } }
   }
   for (const [a, t] of Object.entries(o.leidos || {})) { if (!e.leidos[a]) res.leidos++; e.leidos[a] = Math.max(e.leidos[a] || 0, t || 0); }
   for (const [s, v] of Object.entries(o.senales || {})) { const m = e.senales[s]; if (!m || (v.ult || 0) > (m.ult || 0)) e.senales[s] = v; }
@@ -256,14 +291,14 @@ export function fusionar(otroBruto) {
   }
   if ((o.plan && o.plan.ts || 0) > (e.plan.ts || 0)) e.plan = o.plan;
   if ((o.ajustes && o.ajustes.ts || 0) > (e.ajustes.ts || 0)) e.ajustes = o.ajustes;
-  if (!e.simulacroEnCurso && o.simulacroEnCurso) e.simulacroEnCurso = o.simulacroEnCurso;
-  e.sesion = Math.max(e.sesion || 0, o.sesion || 0) + 1; // sesión nueva: los aciertos tras importar cuentan como otra sesión
+  if (!e.simulacroEnCurso && o.simulacroEnCurso) e.simulacroEnCurso = { ...o.simulacroEnCurso, activo: false };
+  if (e.simulacroEnCurso && e.simulacros.some((s) => s.id === e.simulacroEnCurso.id)) e.simulacroEnCurso = null; // ya se entregó
+  e.sesion = Math.max(e.sesion || 0, o.sesion || 0);
   e.creado = Math.min(e.creado || Date.now(), o.creado || Date.now());
-  guardar(true);
   return res;
 }
 
 export function borrarTodo() {
   try { const b = localStorage.getItem(CLAVE); if (b) localStorage.setItem(CLAVE_COPIA, b); localStorage.removeItem(CLAVE); } catch { /* nada */ }
-  estado = nuevoEstado(); guardar(true);
+  estado = nuevoEstado(); estado.borrado = Date.now(); guardar(true);
 }

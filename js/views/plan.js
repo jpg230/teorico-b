@@ -50,7 +50,7 @@ export async function render(cont) {
         h('p', { class: 'peq tenue', style: 'margin-top:10px' }, 'Primero va la ruta esencial y después el resto. El objetivo se recalcula cada día con lo que te queda: si un día no llegas, lo pendiente se reparte entre los días restantes.')),
       formulario);
   };
-  anade(cont, cab('Plan de estudio'), zona);
+  anade(cont, cab('Plan de estudio', { atras: '#/mas' }), zona);
   pintar();
 }
 export { chip };

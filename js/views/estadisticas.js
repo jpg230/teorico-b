@@ -17,7 +17,7 @@ export async function render(cont) {
   const x = await D.indice();
   const e = st(), r = resumen(x, e), s = simulacros(e), li = listo(x, e, r), rc = racha();
   const icono = (n) => h('span', { html: ico[n], style: 'display:contents' });
-  anade(cont, cab('Estadísticas'),
+  anade(cont, cab('Estadísticas', { atras: '#/mas' }),
     h('div', { class: 'tarjeta' },
       h('h2', null, h('span', { class: 'luz' + (li.listo ? ' si' : '') }), li.listo ? 'Listo para examen' : 'Todavía no estás listo para examen'),
       h('ul', { class: 'lista' },

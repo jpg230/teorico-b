@@ -39,7 +39,7 @@ function indiceTemario(cont, x) {
       es ? h('p', { class: 'tenue peq', style: 'margin-top:8px' }, 'Lo que más se pregunta. Empieza por aquí y deja el resto para después.') : null,
       h('div', { class: 'fila entre', style: 'margin-top:12px' },
         h('span', { class: 'tenue peq' }, `${leidos(L)} de ${L.length} apartados leídos`),
-        h('a', { href: '#/novedades', class: 'peq' }, 'Novedades normativas')),
+        h('a', { href: '#/novedades', class: 'peq enlace-suelto' }, 'Novedades normativas')),
       barra([[pct(leidos(L), L.length), '']])),
     h('a', { class: 'btn bloque', style: 'margin-bottom:14px', href: '#/repasar' }, icono('repasar'), 'Tablas, resúmenes y lo que se confunde'),
     h('div', { class: 'tarjeta' }, h('ul', { class: 'lista' }, x.bloques.map((b) => { const s = r.bloques.get(b.n), lb = L.filter((a) => a.bloque === b.n);

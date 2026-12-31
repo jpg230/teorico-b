@@ -51,3 +51,7 @@ Decisiones tomadas sin consultar, con su motivo.
 - **Dibujos del temario.** Usan el mismo dibujante que las preguntas (`js/escenas.js`), pero aquí el pie sí da la regla. Se dibuja lo que se entiende mejor viéndolo; los apartados sobre conceptos o trámites siguen en texto.
 - **Buscador.** Busca lo escrito y sus equivalentes (carnet = permiso, porros = cannabis). Una lista corta (`ETIQUETAS`) sube el apartado que contesta a las búsquedas más normales. Si nada tiene todas las palabras, lo dice y enseña lo más cercano.
 - **Texto corregido.** El apartado de señales de uso específico en poblado decía que marcan el comienzo y el final del poblado; indican calles y lugares de interés, como dice el catálogo.
+- **Revisión general (31/12/2026).** Se releyeron las 3.404 preguntas contra `fuentes/`: 17 corregidas (matices, enunciados ambiguos o explicaciones incompletas) y el dibujo de q05-0100. Se corrigieron la V-8 de la Unión Europea y la regla de puntos en accesos a ciudades del temario.
+- **Dos ventanas abiertas.** Antes de guardar se compara lo que hay en el disco con lo último visto; si lo escribió otra ventana, se fusiona. «Borrar mi progreso» deja una marca (`borrado`) para que la otra ventana no lo resucite.
+- **Tablas en el móvil.** Las anchas o de celdas largas se ven como fichas, una por fila. Las cortas siguen siendo tablas porque así se comparan mejor.
+- **Importar.** Un acierto suelto en otro dispositivo no saca una pregunta del banco de fallos: hacen falta los dos aciertos de siempre.

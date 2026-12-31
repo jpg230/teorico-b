@@ -105,11 +105,11 @@ export function repintar() { navegar(); }
 function registrarSW() {
   if (!('serviceWorker' in navigator)) return;
   // Solo se recarga cuando una versión nueva sustituye a otra; en la primera instalación no hace falta
-  let recargando = false; const tenia = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (recargando || !tenia) return; recargando = true; location.reload(); });
+  let recargando = false, pedido = false; const tenia = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (recargando || (!tenia && !pedido)) return; recargando = true; location.reload(); });
   navigator.serviceWorker.register('sw.js').then((reg) => {
     let avisado = false;
-    const ofrecer = (w) => { if (avisado) return; avisado = true; aviso('Hay una versión nueva de la app.', { accion: 'Actualizar', ms: 0, alAccion: () => w.postMessage({ tipo: 'ACTIVAR' }) }); };
+    const ofrecer = (w) => { if (avisado) return; avisado = true; aviso('Hay una versión nueva de la app.', { accion: 'Actualizar', ms: 0, alAccion: () => { pedido = true; w.postMessage({ tipo: 'ACTIVAR' }); } }); };
     if (reg.waiting && navigator.serviceWorker.controller) ofrecer(reg.waiting);
     reg.addEventListener('updatefound', () => {
       const w = reg.installing; if (!w) return;
@@ -126,7 +126,12 @@ function registrarSW() {
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__instalar = e; window.dispatchEvent(new Event('instalable')); });
 
 alCambiar(() => {});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aplicarTema);
+// Que el navegador no borre el progreso por falta de espacio, y avisar si alguna vez no se puede guardar
+try { navigator.storage?.persist?.().catch(() => {}); } catch { /* no disponible */ }
+window.addEventListener('progreso-sin-guardar', () => aviso('No se puede guardar tu progreso: el móvil no tiene sitio o el navegador está en modo privado.', { ms: 0 }));
+const oscuro = matchMedia('(prefers-color-scheme: dark)'); if (oscuro.addEventListener) oscuro.addEventListener('change', aplicarTema); else oscuro.addListener(aplicarTema);
+// El enlace «Saltar al contenido» no es una ruta: solo mueve el foco
+document.querySelector('.saltar').addEventListener('click', (ev) => { ev.preventDefault(); const v = document.getElementById('vista'); v.focus(); v.scrollIntoView(); });
 D.indice().catch(() => {});
 navegar();
 registrarSW();

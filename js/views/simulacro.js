@@ -59,7 +59,7 @@ function portada(cont, x) {
   };
   const reanudar = () => { sc.activo = true; guardar(true); window.dispatchEvent(new HashChangeEvent('hashchange')); };
   const hechos = e.simulacros.filter((s) => !s.oficial).reverse();
-  anade(cont, cab('Simulacro de examen'),
+  anade(cont, cab('Simulacro de examen', { atras: '#/mas' }),
     h('div', { class: 'tarjeta' },
       h('div', { class: 'datos', style: 'margin-bottom:12px' },
         h('div', { class: 'dato' }, h('b', null, ex.preguntas), h('span', null, 'preguntas')),
@@ -85,6 +85,13 @@ async function examen(cont, x) {
   pon(cont, cargando());
   const [lista, rec] = await Promise.all([D.preguntas(sc.preguntas), recursos()]);
   const porId = new Map(lista.map((q) => [q.id, q]));
+  if (sc.preguntas.some((id) => !porId.has(id))) { // p. ej. se ha quitado el archivo de exámenes: sin las preguntas no se puede corregir
+    sc.activo = false; guardar(true); document.body.classList.remove('sin-nav');
+    return pon(cont, cab('Examen a medias', { atras: '#/simulacro' }), h('div', { class: 'tarjeta' },
+      h('p', null, sc.oficial ? 'Faltan las preguntas de este examen. Vuelve a cargar el archivo y podrás seguir donde lo dejaste.' : 'Este examen tiene preguntas que ya no están en la app. No se puede terminar.'),
+      h('div', { class: 'fila envuelve' }, sc.oficial ? h('a', { class: 'btn pri', href: '#/oficiales' }, 'Cargar el archivo') : null,
+        h('button', { class: 'btn', type: 'button', onclick: () => { e.simulacroEnCurso = null; guardar(true); location.hash = '#/'; } }, 'Descartar el examen'))));
+  }
   let entregado = false, ultimo = Date.now(), ticks = 0;
   const N = sc.preguntas.length;
 
@@ -102,6 +109,7 @@ async function examen(cont, x) {
   const pintar = () => {
     const i = sc.actual, q = porId.get(sc.preguntas[i]);
     const resp = sc.respuestas.filter((r) => r !== null).length;
+    const botones = () => [...cuerpo.querySelectorAll('button'), ...mapa.querySelectorAll('button')], foco = botones().indexOf(document.activeElement);
     pon(cuerpo, 
       h('div', { class: 'peq tenue', style: 'margin-bottom:6px' }, `Pregunta ${i + 1} de ${N} · ${resp} respondidas`, sc.dudosas[i] ? [' ', chip('Dudosa', 'duda')] : null),
       barra([[pct(resp, N), '']]),
@@ -112,6 +120,7 @@ async function examen(cont, x) {
         h('button', { class: 'btn', type: 'button', 'aria-pressed': sc.dudosas[i] ? 'true' : 'false', onclick: dudosa }, icono('bandera'), sc.dudosas[i] ? 'Quitar duda' : 'Dudosa'),
         h('button', { class: 'btn pri crece', type: 'button', disabled: i === N - 1, onclick: () => ir(i + 1) }, 'Siguiente')));
     pintarMapa();
+    if (foco >= 0) botones()[foco]?.focus({ preventScroll: true }); // con teclado o lector, no se pierde el sitio
   };
 
   const entregar = async (porTiempo = false) => {

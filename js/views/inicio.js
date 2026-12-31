@@ -37,7 +37,7 @@ export async function render(cont) {
   } else {
     heroe = h('div', { class: 'tarjeta heroe' },
       h('h2', { style: 'font-size:1.4rem' }, 'Prepara el teórico del permiso B'),
-      h('p', { class: 'tenue' }, `${x.apartados.length} apartados de temario y ${x.preg.length} preguntas con explicación. ${x.examen.preguntas} preguntas, ${x.examen.minutos} minutos y ${x.examen.fallosMax} fallos como máximo en el examen.`),
+      h('p', { class: 'tenue' }, `${x.leer.length} apartados de temario y ${x.preg.length} preguntas con explicación. ${x.examen.preguntas} preguntas, ${x.examen.minutos} minutos y ${x.examen.fallosMax} fallos como máximo en el examen.`),
       h('a', { class: 'btn', href: '#/plan' }, pl ? 'Actualizar la fecha del examen' : 'Poner fecha de examen'));
   }
 
@@ -51,7 +51,7 @@ export async function render(cont) {
       h('a', { class: 'btn', style: 'grid-column:1/-1', href: '#/esenciales' }, icono('tabla'), 'Tablas esenciales')),
     h('div', { class: 'tarjeta' }, h('h2', null, 'Qué toca hoy'), h('ul', { class: 'lista' }, tareas.map((t) => h('li', null, t)))),
     h('div', { class: 'tarjeta' },
-      h('div', { class: 'fila entre' }, h('h2', { style: 'margin:0' }, 'Tu progreso'), h('a', { href: '#/estadisticas', class: 'peq' }, 'Ver estadísticas')),
+      h('div', { class: 'fila entre' }, h('h2', { style: 'margin:0' }, 'Tu progreso'), h('a', { href: '#/estadisticas', class: 'peq enlace-suelto' }, 'Ver estadísticas')),
       h('div', { class: 'datos', style: 'margin:12px 0' },
         dato(`${pct(r.resp.ok, r.resp.n)} %`, 'aciertos'),
         dato(`${pct(r.esencial.dominados, r.esencial.total)} %`, 'ruta esencial dominada'),

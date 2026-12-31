@@ -1,5 +1,5 @@
 // Tests con corrección inmediata: selección de preguntas, pintado de la pregunta y motor del test.
-import { st, guardar, registrarRespuesta, nuevaSesion, tocaRepaso } from './store.js';
+import { st, guardar, registrarRespuesta, nuevaSesion, tocaRepaso, finDeDia } from './store.js';
 import * as D from './data.js';
 import { h, md, sinMarcas, ico, aviso, barra, chip, barajar, confirmar, guardia, soltar, reemplaza, cargando, pct, pon, anade } from './ui.js';
 import { dibujar } from './escenas.js';
@@ -70,7 +70,7 @@ export async function componer(desc) {
       return { titulo: 'Repaso de mis fallos', ids: barajar(ids), volver: '#/fallos', vacio: 'No tienes fallos pendientes de repaso.' };
     }
     case 'repaso': {
-      const lim = Date.now() + 43200000, l = x.preg.map((q) => [q.id, tocaRepaso(q.id, e)]).filter(([, t]) => t && t <= lim).sort((a, b) => a[1] - b[1]).slice(0, desc.n || 20);
+      const lim = finDeDia(), l = x.preg.map((q) => [q.id, tocaRepaso(q.id, e)]).filter(([, t]) => t && t <= lim).sort((a, b) => a[1] - b[1]).slice(0, desc.n || 20);
       return { titulo: 'Repasos de hoy', ids: barajar(l.map(([id]) => id)), volver: '#/fallos', vacio: 'Hoy no toca ningún repaso.' };
     }
     case 'trampa': {
@@ -106,7 +106,7 @@ export function pintarPregunta(q, { elegida = null, corregir = false, alElegir =
   const cont = h('div', { class: 'pregunta' });
   if (q.senal && sen) { const s = sen.porId.get(q.senal); if (s && s.svg) anade(cont, h('div', { class: 'senal-preg', html: s.svg, role: 'img', 'aria-label': 'Señal a la que se refiere la pregunta' })); }
   const z = !q.senal && !q.imagen && sen && sen.escenas && sen.escenas[q.id];
-  if (z) { let svg = ''; try { svg = dibujar(z, sen); } catch (err) { console.warn('Dibujo no disponible', q.id, err); } if (svg) anade(cont, h('div', { class: 'escena-preg', html: svg, role: 'img', 'aria-label': 'Dibujo de la situación' })); }
+  if (z) { let svg = ''; try { svg = dibujar(z, sen); } catch (err) { console.warn('Dibujo no disponible', q.id, err); } if (svg) anade(cont, h('div', { class: 'escena-preg', html: svg, role: 'img', 'aria-label': z.alt || 'Dibujo de la situación' })); }
   if (q.imagen) anade(cont, h('img', { class: 'imagen-preg', src: q.imagen, alt: 'Imagen de la pregunta' }));
   anade(cont, h('p', { class: 'enunciado' }, q.enunciado));
   anade(cont, h('div', { class: 'opciones', role: 'group', 'aria-label': 'Respuestas' }, q.opciones.map((t, i) => {
@@ -199,7 +199,7 @@ export async function vistaTest(cont) {
       const k = ev.key.toLowerCase();
       const i = { a: 0, b: 1, c: 2, 1: 0, 2: 1, 3: 2 }[k];
       if (i !== undefined && !t.resp[t.i]) { ev.preventDefault(); responder(i); }
-      else if (k === 'enter' && t.resp[t.i]) { ev.preventDefault(); siguiente(); }
+      else if (k === 'enter' && t.resp[t.i] && !ev.target.closest?.('button, a, summary')) { ev.preventDefault(); siguiente(); }
     };
     document.addEventListener('keydown', tecla);
     if (corregida) cont.querySelector('#sig')?.focus({ preventScroll: true });

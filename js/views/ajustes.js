@@ -83,7 +83,7 @@ export async function render(cont) {
         h('div', { class: 'sub' }, `${n.abrev ? n.abrev + ' · ' : ''}${n.ultimaModificacion ? 'última modificación: ' + n.ultimaModificacion : ''}`))))))),
     h('p', { style: 'margin-top:10px' }, h('a', { href: '#/novedades' }, 'Ver novedades normativas')));
 
-  anade(cont, cab('Ajustes'),
+  anade(cont, cab('Ajustes', { atras: '#/mas' }),
     h('div', { class: 'tarjeta' }, h('h2', null, 'Aspecto'), segTema),
     h('div', { class: 'tarjeta' }, h('h2', null, 'Contenido'),
       h('label', { class: 'interruptor' }, h('input', { type: 'checkbox', checked: x.conAmpliacion, onchange: (ev) => { e.ajustes = { ...e.ajustes, ampliacion: ev.target.checked, ts: Date.now() }; guardar(true); location.reload(); } }),

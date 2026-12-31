@@ -104,31 +104,33 @@ export function aviso(texto, { accion, alAccion, ms = 3500 } = {}) {
 // Botón de atrás del móvil: cierra la ventana abierta y, con `guardia`, pregunta antes de salir de un test.
 // Cada entrada del historial lleva su posición (i) para distinguir un «atrás» de un enlace nuevo. No se añade ninguna entrada
 // sin un toque del usuario: el navegador las salta o las borra cuando el historial está lleno.
-const PILA = [], TRAS = []; let guarda = null, pos = 0, nModal = 0, ignorar = 0;
+const PILA = [], TRAS = [], ultima = () => PILA[PILA.length - 1]; let guarda = null, pos = 0, nModal = 0, ignorar = 0;
 if (typeof window !== 'undefined') {
   if (history.state?.i == null) history.replaceState({ i: 0 }, ''); else pos = history.state.i;
   window.addEventListener('popstate', () => {
     const nueva = history.state?.i == null, d = nueva ? 0 : history.state.i - pos; pos = nueva ? pos + 1 : history.state.i;
     if (nueva) history.replaceState({ i: pos }, '');
     if (TRAS.length) TRAS.shift()();
-    else if (guarda && d && location.hash !== guarda.hash) { ignorar = 2; TRAS.push(() => (PILA.length ? PILA.at(-1)() : guarda?.f())); history.go(-d); } // se vuelve al test y se pregunta
-    else if (PILA.length) PILA.at(-1)();
+    else if (guarda && d && location.hash !== guarda.hash) { ignorar = 2; TRAS.push(() => (PILA.length ? ultima()() : guarda?.f())); history.go(-d); } // se vuelve al test y se pregunta
+    else if (PILA.length) ultima()();
   });
 }
 export const cambioIgnorado = () => ignorar > 0 && ignorar-- > 0;
 export function guardia(f) { guarda = { f, hash: location.hash }; }
 export function soltar(f) { if (guarda?.f === f) guarda = null; }
-export function reemplaza(hash) { while (PILA.length) PILA.at(-1)(); history.replaceState({ i: pos }, '', hash); window.dispatchEvent(new HashChangeEvent('hashchange')); }
+export function reemplaza(hash) { while (PILA.length) ultima()(); history.replaceState({ i: pos }, '', hash); window.dispatchEvent(new HashChangeEvent('hashchange')); }
 
+// Con una ventana abierta, lo de detrás no se puede enfocar ni leer
+const fondoQuieto = (si) => document.getElementById('app')?.toggleAttribute('inert', si);
 export function modal({ titulo, cuerpo, acciones = [], alCerrar, historia = true } = {}) {
   const raiz = document.getElementById('modal-raiz');
   const previo = document.activeElement;
   const id = ++nModal; let cerrado = false;
-  const quitar = () => { cerrado = true; const i = PILA.indexOf(atras); if (i >= 0) PILA.splice(i, 1); fondo.remove(); document.removeEventListener('keydown', tecla, true); };
+  const quitar = () => { cerrado = true; const i = PILA.indexOf(atras); if (i >= 0) PILA.splice(i, 1); fondo.remove(); document.removeEventListener('keydown', tecla, true); if (!PILA.length) fondoQuieto(false); };
   const acaba = (v) => { alCerrar && alCerrar(v); if (previo && previo.focus) previo.focus(); };
   const atras = () => { quitar(); acaba(); };
   const cerrar = (v) => { if (cerrado) return; quitar(); if (history.state?.modal === id) { TRAS.push(() => acaba(v)); history.back(); } else acaba(v); };
-  const tecla = (e) => { if (e.key === 'Escape' && PILA.at(-1) === atras) { e.stopImmediatePropagation(); cerrar(); } };
+  const tecla = (e) => { if (e.key === 'Escape' && ultima() === atras) { e.stopImmediatePropagation(); cerrar(); } };
   const caja = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': titulo || 'Diálogo' },
     h('div', { class: 'fila entre', style: 'margin-bottom:10px' },
       h('h2', { style: 'margin:0' }, titulo || ''),
@@ -137,7 +139,7 @@ export function modal({ titulo, cuerpo, acciones = [], alCerrar, historia = true
     acciones.length ? h('div', { class: 'fila envuelve', style: 'margin-top:14px;justify-content:flex-end' },
       acciones.map((a) => h('button', { class: 'btn ' + (a.clase || ''), type: 'button', onclick: async () => { const r = a.al ? await a.al() : undefined; if (r !== false) cerrar(a.valor); } }, a.texto))) : null);
   const fondo = h('div', { class: 'modal-fondo', onclick: (e) => { if (e.target === fondo) cerrar(); } }, caja);
-  raiz.append(fondo); PILA.push(atras); if (historia) history.pushState({ modal: id, i: ++pos }, '');
+  raiz.append(fondo); PILA.push(atras); fondoQuieto(true); if (historia) history.pushState({ modal: id, i: ++pos }, '');
   document.addEventListener('keydown', tecla, true);
   const foco = caja.querySelector('textarea, input, select, .btn.pri, button');
   if (foco) foco.focus();
