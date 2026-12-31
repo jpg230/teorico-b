@@ -27,9 +27,9 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 
 // Texto con **negrita** y *cursiva* -> HTML seguro
 export function md(s) {
-  return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(«"])\*([^*\n]+?)\*(?=[\s).,;:»"]|$)/g, '$1<em>$2</em>');
+  return esc(s).replace(/\[\[(t\d\d-\d\d)\|(.+?)\]\]/g, '<a class="ref" href="#/temario/$1" data-apt="$1">$2</a>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(«"])\*([^*\n]+?)\*(?=[\s).,;:»"]|$)/g, '$1<em>$2</em>');
 }
-export const sinMarcas = (s) => String(s ?? '').replace(/\*\*/g, '');
+export const sinMarcas = (s) => String(s ?? '').replace(/\[\[[\w-]+\|(.+?)\]\]/g, '$1').replace(/\*\*/g, '');
 
 // Número a la española: 3.500 · 0,25
 export function num(n, dec) {
@@ -128,7 +128,7 @@ export function modal({ titulo, cuerpo, acciones = [], alCerrar, historia = true
   const acaba = (v) => { alCerrar && alCerrar(v); if (previo && previo.focus) previo.focus(); };
   const atras = () => { quitar(); acaba(); };
   const cerrar = (v) => { if (cerrado) return; quitar(); if (history.state?.modal === id) { TRAS.push(() => acaba(v)); history.back(); } else acaba(v); };
-  const tecla = (e) => { if (e.key === 'Escape') { e.stopPropagation(); cerrar(); } };
+  const tecla = (e) => { if (e.key === 'Escape' && PILA.at(-1) === atras) { e.stopImmediatePropagation(); cerrar(); } };
   const caja = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': titulo || 'Diálogo' },
     h('div', { class: 'fila entre', style: 'margin-bottom:10px' },
       h('h2', { style: 'margin:0' }, titulo || ''),

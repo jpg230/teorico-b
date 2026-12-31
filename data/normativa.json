@@ -5062,62 +5062,51 @@
    "fuente": "RGC arts. 80, 91 y 92; LSV arts. 104 y 105 y anexo I"
   },
   "b06.orden_preferencia": {
-   "titulo": "Orden de preferencia entre tipos de vehículos cuando no pueden cruzarse, no hay señalización y uno debe dar marcha atrás",
+   "titulo": "De más a menos preferencia para no tener que retroceder",
    "columnas": [
     "Orden",
-    "Tipo de vehículo",
-    "MMA máxima del remolque (kg)"
+    "Tipo de vehículo"
    ],
    "filas": [
     [
      "1.º",
-     "Vehículos especiales y en régimen de transporte especial que exceden de las masas o dimensiones reglamentarias",
-     ""
+     "Vehículos especiales y en régimen de transporte especial que exceden de las masas o dimensiones reglamentarias"
     ],
     [
      "2.º",
-     "Conjuntos de vehículos (salvo los turismos con remolque ligero del 4.º lugar)",
-     ""
+     "Conjuntos de vehículos (salvo los turismos con remolque ligero del 4.º lugar)"
     ],
     [
      "3.º",
-     "Vehículos de tracción animal",
-     ""
+     "Vehículos de tracción animal"
     ],
     [
      "4.º",
-     "Turismos que arrastran un remolque ligero y autocaravanas",
-     "@b06.orden.remolque_mma_max"
+     "Turismos que arrastran un remolque ligero (hasta 750 kg) y autocaravanas"
     ],
     [
      "5.º",
-     "Vehículos de transporte colectivo de viajeros",
-     ""
+     "Vehículos de transporte colectivo de viajeros"
     ],
     [
      "6.º",
-     "Camiones, tractocamiones y furgones",
-     ""
+     "Camiones, tractocamiones y furgones"
     ],
     [
      "7.º",
-     "Turismos y vehículos derivados de turismo",
-     ""
+     "Turismos y vehículos derivados de turismo"
     ],
     [
      "8.º",
-     "Vehículos especiales que no exceden de las masas o dimensiones reglamentarias, cuadriciclos y cuadriciclos ligeros",
-     ""
+     "Vehículos especiales que no exceden de las masas o dimensiones reglamentarias, cuadriciclos y cuadriciclos ligeros"
     ],
     [
      "9.º",
-     "Vehículos de tres ruedas, motocicletas con sidecar y ciclomotores de tres ruedas",
-     ""
+     "Vehículos de tres ruedas, motocicletas con sidecar y ciclomotores de tres ruedas"
     ],
     [
      "10.º",
-     "Motocicletas, ciclomotores de dos ruedas y bicicletas",
-     ""
+     "Motocicletas, ciclomotores de dos ruedas y bicicletas"
     ]
    ],
    "notas": [
@@ -5345,7 +5334,7 @@
     ]
    ],
    "notas": [
-    "El elemento luminoso o reflectante visible a la misma distancia que deben llevar los ciclistas y los conductores de VMP está en el art. 118 RGC (bloque 9).",
+    "Los ciclistas y los conductores de VMP también deben llevar un elemento luminoso o reflectante visible a 150 m (art. 118 RGC).",
     "El uso del alumbrado de los VMP de noche y con visibilidad reducida sí es exigible desde el 1/10/2026."
    ],
    "fuente": "RGC arts. 12, 38, 123, 127 y 152 a 155; RD 518/2026"

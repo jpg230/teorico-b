@@ -287,3 +287,8 @@ details.pleg[open] > summary .flecha { transform: rotate(90deg); }
 .laminas li { display: grid; grid-template-columns: 124px 1fr; gap: 14px; align-items: center; padding: 10px 0; margin: 0; border-top: 1px solid var(--borde); } .laminas li:first-child { border-top: 0; padding-top: 0; }
 .lam { display: block; } .lam > svg { display: block; width: 124px; height: 93px; border-radius: 10px; } .lam.cat { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; } .lam.cat > svg { width: auto; max-width: 124px; height: 84px; border-radius: 0; } .lam.cat > svg + svg, .lam.cat > svg:has(+ svg) { max-width: 58px; height: 58px; }
 @media (min-width: 900px) { .laminas li { grid-template-columns: 168px 1fr; gap: 20px; } .lam > svg { width: 168px; height: 126px; } .lam.cat > svg { max-width: 168px; height: 104px; } .lam.cat > svg + svg, .lam.cat > svg:has(+ svg) { max-width: 78px; height: 78px; } }
+
+/* Frase del temario que responde a la pregunta, y enlaces a otro apartado */
+.clave { background: var(--ok-f); box-shadow: 0 0 0 6px var(--ok-f), -9px 0 0 0 var(--ok); border-radius: 2px; } tr.clave { box-shadow: inset 4px 0 0 var(--ok); } .caja.clave { background: var(--ok-f); border-color: var(--ok); box-shadow: none; border-radius: 12px; }
+.muestra-clave { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--ok-f); border-left: 4px solid var(--ok); vertical-align: -2px; }
+a.ref { font-weight: 650; text-underline-offset: 3px; }

@@ -58,6 +58,13 @@ for (const b of mapa.bloques) {
     revisaCifras(a.id, texto);
   }
 }
+// Enlaces entre apartados y textos que remiten a algo que quien estudia no ve
+{
+  const apts = new Set(), T = [];
+  for (const b of mapa.bloques) for (const a of leer(`data/temario/b${nn(b.n)}.json`).apartados) { apts.add(a.id); T.push([a.id, JSON.stringify(a.bloques)]); }
+  for (const b of mapa.bloques) for (const q of leer(`data/preguntas/b${nn(b.n)}.json`).preguntas) T.push([q.id, q.explicacion]);
+  for (const [id, t] of T) { for (const m of t.matchAll(/\[\[([^\]|]*)\|?([^\]]*)\]\]/g)) if (!apts.has(m[1]) || !m[2] || m[1] === id) err('enlaces', `${id}: ${m[0]}`); if (/verás más adelante|siguiente apartado|tema siguiente|apartado anterior|en el bloque \d/i.test(t)) err('enlaces', `${id}: remite a algo sin enlace`); }
+}
 // Preguntas
 const enPreg = new Map(), qids = new Set(), senPreg = new Set(), trampas = {}, todas = [];
 for (const b of mapa.bloques) {

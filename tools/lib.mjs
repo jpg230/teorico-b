@@ -59,7 +59,7 @@ export function textoApartado(a, normativa) {
       for (const n of t.notas || []) p.push(n);
     }
   }
-  return p.join('\n');
+  return p.join('\n').replace(/\[\[[\w-]+\|(.+?)\]\]/g, '$1');
 }
 
 // Cita de la norma tal como la ve quien estudia

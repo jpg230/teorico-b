@@ -1,6 +1,7 @@
 // Pintado del contenido: apartados del temario (texto, tablas desde normativa.json, recuadros, esquemas, señales),
 // ficha de una señal y diálogo de reporte.
 import * as D from './data.js';
+import { pista } from './pista.js';
 import { h, md, num, modal, reemplaza, aviso, chip, ico, cargando, pon, anade } from './ui.js';
 import { barraVoz, parar } from './voz.js';
 import { anadirReporte } from './store.js';
@@ -61,7 +62,7 @@ export function pintarApartado(a, { norm, sen, esq, lam }) {
     switch (b.t) {
       case 'p': anade(cont, h('p', { html: md(b.x) })); break;
       case 'h': anade(cont, h('h3', null, b.x)); break;
-      case 'lista': anade(cont, h('ul', null, (b.items || []).map((i) => h('li', { html: md(i) })))); break;
+      case 'lista': anade(cont, h(b.pasos ? 'ol' : 'ul', null, (b.items || []).map((i) => h('li', { html: md(i) })))); break;
       case 'tabla': anade(cont, pintarTabla(norm, b.ref)); break;
       case 'tablalibre': anade(cont, h('div', { class: 'tabla-env' }, h('table', { class: 'tabla' },
         b.titulo ? h('caption', null, b.titulo) : null,
@@ -90,7 +91,17 @@ export function pintarApartado(a, { norm, sen, esq, lam }) {
   return cont;
 }
 
-export async function modalApartado(id) {
+// Marca la frase del apartado que responde a la pregunta desde la que se ha abierto. Si no hay una clara, no marca nada.
+export function marcarRespuesta(prosa, q) {
+  const els = [...prosa.querySelectorAll('p:not(.tabla-notas), ul:not(.laminas) > li, ol > li, .laminas li, tbody tr, .caja')];
+  const r = pista(q, els.map((e) => [...e.querySelectorAll('.rot')].reduce((t, x) => t.replace(x.textContent, ''), [...(e.cells || [e])].map((c) => c.textContent).join(' '))));
+  if (!(r.enMejor >= 0.35 && r.claro >= 1.15) && !(r.enMejor >= 0.25 && r.claro >= 1.5)) return null;
+  els[r.i].classList.add('clave'); return els[r.i];
+}
+// Los enlaces entre apartados se abren encima, sin perder la pregunta ni el apartado que se estaba leyendo
+if (typeof document !== 'undefined') document.addEventListener('click', (ev) => { const a = ev.target.closest?.('a.ref'); if (a && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); modalApartado(a.dataset.apt); } });
+
+export async function modalApartado(id, q = null) {
   const x = await D.indice();
   const meta = x.aptPorId.get(id);
   if (!meta) return;
@@ -98,10 +109,12 @@ export async function modalApartado(id) {
   modal({ titulo: meta.titulo, cuerpo, alCerrar: parar });
   const [t, rec] = await Promise.all([D.temario(meta.bloque), recursos()]);
   const a = t.apartados.find((y) => y.id === id);
-  const prosa = pintarApartado(a, rec);
+  const prosa = pintarApartado(a, rec), clave = q && q.opciones ? marcarRespuesta(prosa, q) : null;
   pon(cuerpo, 
+    clave ? h('p', { class: 'peq tenue' }, h('span', { class: 'muestra-clave' }), ' Marcado: la parte que mejor responde a tu pregunta.') : null,
     h('p', { class: 'articulos' }, (a.articulos || []).join(' · ')), barraVoz(prosa), prosa,
     h('a', { class: 'btn chico', href: `#/temario/${id}`, onclick: (ev) => { ev.preventDefault(); reemplaza(`#/temario/${id}`); } }, 'Abrir en el temario'));
+  if (clave) clave.scrollIntoView({ block: 'center' });
 }
 
 export function dialogoReporte(tipo, ref, etiqueta) {

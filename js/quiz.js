@@ -1,7 +1,7 @@
 // Tests con corrección inmediata: selección de preguntas, pintado de la pregunta y motor del test.
 import { st, guardar, registrarRespuesta, nuevaSesion, tocaRepaso } from './store.js';
 import * as D from './data.js';
-import { h, ico, aviso, barra, chip, barajar, confirmar, guardia, soltar, reemplaza, cargando, pct, pon, anade } from './ui.js';
+import { h, md, sinMarcas, ico, aviso, barra, chip, barajar, confirmar, guardia, soltar, reemplaza, cargando, pct, pon, anade } from './ui.js';
 import { dibujar } from './escenas.js';
 import { hayVoz, leer, parar, estado } from './voz.js';
 import { modalApartado, dialogoReporte, recursos } from './contenido.js';
@@ -127,18 +127,18 @@ export function pintarExplicacion(q, x, { elegida, extra = null } = {}) {
   return h('div', { class: 'explica ' + (ok ? 'ok' : 'mal') },
     h('div', { class: 'veredicto' }, ok ? 'Correcto' : `${sinResp ? 'Sin responder' : 'Incorrecto'}. La respuesta correcta es la ${'ABC'[q.correcta]}.`),
     q.aviso ? h('p', null, chip('Ojo', 'duda'), ' ', q.aviso) : null,
-    q.explicacion ? h('p', null, q.explicacion) : null,
+    q.explicacion ? h('p', { html: md(q.explicacion) }) : null,
     q.norma ? h('p', { class: 'articulos' }, q.norma) : null,
     extra,
     h('div', { class: 'fila envuelve' },
-      apt ? h('button', { class: 'btn chico', type: 'button', onclick: () => modalApartado(apt) }, h('span', { html: ico.libro, style: 'display:contents' }), 'Ver en el temario') : null,
+      apt ? h('button', { class: 'btn chico', type: 'button', onclick: () => modalApartado(apt, q) }, h('span', { html: ico.libro, style: 'display:contents' }), 'Ver en el temario') : null,
       h('button', { class: 'btn chico fantasma', type: 'button', onclick: () => dialogoReporte('pregunta', q.id, `Pregunta ${q.id}`) }, 'Reportar')));
 }
 
 // Lectura en voz alta de la pregunta (sin corregir) o de la corrección
 function partesVoz(q, elegida) {
   if (elegida === undefined) return [{ texto: q.enunciado }, ...q.opciones.map((o, i) => ({ texto: `Opción ${'ABC'[i]}: ${o}` }))];
-  return [{ texto: elegida === q.correcta ? 'Correcto.' : `Incorrecto. La correcta es la ${'ABC'[q.correcta]}: ${q.opciones[q.correcta]}` }, ...(q.aviso ? [{ texto: q.aviso }] : []), { texto: q.explicacion || '' }];
+  return [{ texto: elegida === q.correcta ? 'Correcto.' : `Incorrecto. La correcta es la ${'ABC'[q.correcta]}: ${q.opciones[q.correcta]}` }, ...(q.aviso ? [{ texto: q.aviso }] : []), { texto: sinMarcas(q.explicacion) }];
 }
 function botonesVoz(q, elegida) {
   if (!hayVoz) return null;
