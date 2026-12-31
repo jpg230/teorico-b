@@ -19,8 +19,9 @@ export const TRAMPAS = {
 
 // ---------- Selección ----------
 // Prioriza las no vistas y las falladas; después, las contestadas hace más tiempo. Evita juntar preguntas del mismo punto.
-export function elegir(candidatos, n, { soloNuevas = false } = {}) {
-  const e = st();
+// Con `falladas` se fija cuántas falladas entran (las que llevan más tiempo sin salir); el resto son nuevas mientras queden.
+export function elegir(candidatos, n, { soloNuevas = false, falladas = null } = {}) {
+  const e = st(), antes = (a, b) => (e.preg[a.id].ult || 0) - (e.preg[b.id].ult || 0);
   const sin = [], flojas = [], resto = [];
   for (const q of candidatos) {
     const p = e.preg[q.id];
@@ -32,9 +33,10 @@ export function elegir(candidatos, n, { soloNuevas = false } = {}) {
   if (soloNuevas) orden = nuevas(sin);
   else {
     const f = barajar(flojas), s = nuevas(sin);
-    const cupoF = Math.min(f.length, Math.max(1, Math.round(n * 0.3)));
-    resto.sort((a, b) => (e.preg[a.id].ult || 0) - (e.preg[b.id].ult || 0));
-    orden = [...f.slice(0, cupoF), ...s, ...f.slice(cupoF), ...resto];
+    const cupoF = Math.min(f.length, falladas ?? Math.max(1, Math.round(n * 0.3)));
+    resto.sort(antes);
+    if (falladas === null) orden = [...f.slice(0, cupoF), ...s, ...f.slice(cupoF), ...resto];
+    else { f.sort(antes); orden = [...f.slice(0, cupoF), ...s, ...resto, ...f.slice(cupoF)]; }
   }
   const elegidas = [], puntos = new Set(), aplazadas = [];
   for (const q of orden) {
@@ -62,7 +64,7 @@ export async function componer(desc) {
       const a = x.aptPorId.get(desc.apartado);
       return { titulo: a ? a.titulo : 'Preguntas del apartado', ids: elegir(x.pregTodas.filter((q) => set.has(q.id)), desc.n || 10), volver: `#/temario/${desc.apartado}`, vacio: 'Este apartado no tiene preguntas.' };
     }
-    case 'rapido': return { titulo: 'Test rápido', ids: elegir(x.preg, 5), volver: '#/' };
+    case 'rapido': return { titulo: 'Test rápido', ids: elegir(x.preg, 5, { falladas: 1 }), volver: '#/' };
     case 'fallos': {
       const ids = Object.keys(e.fallos).filter((q) => x.pregPorId.has(q)).sort((a, b) => (e.fallos[a].ts || 0) - (e.fallos[b].ts || 0)).slice(0, desc.n || 20);
       return { titulo: 'Repaso de mis fallos', ids: barajar(ids), volver: '#/fallos', vacio: 'No tienes fallos pendientes de repaso.' };

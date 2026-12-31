@@ -42,3 +42,4 @@ Decisiones tomadas sin consultar, con su motivo.
 - **Repaso con calendario.** Al salir del banco de fallos, la pregunta vuelve a los 3, 7, 16, 35 y 75 días. Si se falla, vuelve al banco.
 - **Dibujos.** Solo donde ayudan a entender la situación, sin revelar la respuesta.
 - **Voz.** Usa las voces en español del propio dispositivo; no se envía nada a ningún servicio desde la app.
+- **Test rápido (31/12/2026).** Cuatro preguntas nuevas y una del banco de fallos, la que lleva más tiempo sin salir. Sin fallos pendientes, las cinco son nuevas; cuando se acaban las nuevas, se completa con las acertadas hace más tiempo. Los demás test conservan su reparto (hasta un 30 % de falladas).
