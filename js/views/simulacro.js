@@ -1,7 +1,7 @@
 // Simulacro de examen: sin corrección hasta entregar o agotar el tiempo; navegación libre, dudosas y reanudación.
 import { st, guardar, guardarSimulacro, registrarRespuesta, nuevaSesion } from '../store.js';
 import * as D from '../data.js';
-import { h, ico, barra, chip, cab, pct, mmss, fecha, barajar, confirmar, aviso, cargando, pon, anade } from '../ui.js';
+import { reemplaza, h, ico, barra, chip, cab, pct, mmss, fecha, barajar, confirmar, guardia, soltar, aviso, cargando, pon, anade } from '../ui.js';
 import { pintarPregunta, pintarExplicacion, iniciar } from '../quiz.js';
 import { recursos } from '../contenido.js';
 import { reparto } from '../oficiales.js';
@@ -135,10 +135,11 @@ async function examen(cont, x) {
     const sim = { id: sc.id, ts: Date.now(), total: N, fallos, sinResponder, apto: fallos <= ex.fallosMax, segundos: Math.round(ex.minutos * 60 - Math.max(0, sc.restante)), porBloque, detalle, porTiempo, ...(sc.oficial ? { oficial: sc.oficial, titulo: sc.titulo } : {}) };
     guardarSimulacro(sim);
     if (porTiempo) aviso('Se ha agotado el tiempo. Examen entregado.');
-    location.hash = `#/simulacro/resultado/${sim.id}`;
+    soltar(salir); location.hash = `#/simulacro/resultado/${sim.id}`;
   };
 
   const pausar = () => { sc.activo = false; guardar(true); window.dispatchEvent(new HashChangeEvent('hashchange')); };
+  const salir = async () => { if (await confirmar('¿Seguro que quieres salir del examen?', 'El tiempo se para y podrás seguir donde lo dejaste.', { si: 'Salir', no: 'Seguir con el examen', historia: false }) && !entregado) pausar(); };
 
   const tic = () => {
     const ahora = Date.now(), d = (ahora - ultimo) / 1000; ultimo = ahora;
@@ -170,14 +171,15 @@ async function examen(cont, x) {
     h('button', { class: 'btn pri bloque', type: 'button', onclick: () => entregar(false) }, 'Entregar examen'),
     h('p', { class: 'tenue peq solo-escritorio', style: 'margin-top:10px' }, 'Teclado: ', h('kbd', null, 'A'), ' ', h('kbd', null, 'B'), ' ', h('kbd', null, 'C'), ' o ', h('kbd', null, '1'), ' ', h('kbd', null, '2'), ' ', h('kbd', null, '3'), ' responden; ', h('kbd', null, 'Intro'), ' o ', h('kbd', null, '→'), ' siguiente; ', h('kbd', null, '←'), ' anterior; ', h('kbd', null, 'D'), ' dudosa.'));
   pintar();
-  return () => { clearInterval(reloj_id); document.removeEventListener('keydown', tecla); document.body.classList.remove('sin-nav'); if (!entregado) guardar(true); };
+  if (location.hash === '#/simulacro') guardia(salir);
+  return () => { soltar(salir); clearInterval(reloj_id); document.removeEventListener('keydown', tecla); document.body.classList.remove('sin-nav'); if (!entregado) guardar(true); };
 }
 
 // ---------- Resultado ----------
 async function resultado(cont, x, id) {
   const e = st(), ex = x.examen;
   const s = e.simulacros.find((y) => y.id === id);
-  if (!s) { location.replace('#/simulacro'); return; }
+  if (!s) { reemplaza('#/simulacro'); return; }
   anade(cont, cab(s.titulo || 'Resultado', { atras: s.oficial ? '#/oficiales' : '#/simulacro' }),
     h('div', { class: 'tarjeta resultado ' + (s.apto ? 'apto' : 'noapto') },
       h('div', { class: 'nota' }, s.apto ? 'APTO' : 'NO APTO'),

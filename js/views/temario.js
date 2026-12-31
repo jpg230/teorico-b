@@ -1,7 +1,7 @@
 // Temario: índice de bloques, bloque, apartado, buscador y novedades normativas.
 import { st, guardar, marcarLeido } from '../store.js';
 import * as D from '../data.js';
-import { h, ico, barra, chip, cab, pct, md, esc, norm, sinMarcas, fecha, vacio, pon, anade } from '../ui.js';
+import { reemplaza, h, ico, barra, chip, cab, pct, md, esc, norm, sinMarcas, fecha, vacio, pon, anade } from '../ui.js';
 import { estadoPregunta, resumen } from '../stats.js';
 import { pintarApartado, recursos, dialogoReporte, miniSenal } from '../contenido.js';
 import { barraVoz } from '../voz.js';
@@ -51,7 +51,7 @@ function indiceTemario(cont, x) {
 // ---------- Bloque ----------
 function bloque(cont, x, n) {
   const b = x.bloquePorN.get(n);
-  if (!b) { location.replace('#/temario'); return; }
+  if (!b) { reemplaza('#/temario'); return; }
   const e = st();
   anade(cont, h('div', { class: 'migas' }, h('a', { href: '#/temario' }, 'Temario')), cab(`${n}. ${b.titulo}`, { atras: '#/temario' }), selectorRuta(x, () => { cont.replaceChildren(); bloque(cont, x, n); }), h('div', { style: 'height:12px' }));
   const es = soloEsencial();
@@ -70,7 +70,7 @@ function bloque(cont, x, n) {
 // ---------- Apartado ----------
 async function apartado(cont, x, id) {
   const meta = x.aptPorId.get(id);
-  if (!meta) { location.replace('#/temario'); return; }
+  if (!meta) { reemplaza('#/temario'); return; }
   const [t, rec] = await Promise.all([D.temario(meta.bloque), recursos()]);
   const a = t.apartados.find((y) => y.id === id);
   const b = x.bloquePorN.get(meta.bloque);
@@ -105,7 +105,7 @@ async function apartado(cont, x, id) {
 // ---------- Buscador ----------
 function textoDe(a) {
   const p = [a.titulo];
-  for (const b of a.bloques || []) { if (b.x) p.push(b.x); if (b.items) p.push(...b.items); if (b.filas) for (const f of b.filas) p.push(f.join(' ')); if (b.cab) p.push(b.cab.join(' ')); }
+  for (const b of a.bloques || []) { if (b.x) p.push(b.x); if (b.items) p.push(...b.items.map((i) => i.x || i)); if (b.filas) for (const f of b.filas) p.push(f.join(' ')); if (b.cab) p.push(b.cab.join(' ')); }
   return sinMarcas(p.join(' \n '));
 }
 function recorte(texto, terminos) {

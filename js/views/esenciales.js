@@ -1,6 +1,6 @@
 // Tablas esenciales: lo que más conviene ver de un vistazo, con modo «tapar» para ponerse a prueba.
 import * as D from '../data.js';
-import { h, ico, cab, md, barajar, anade, pon } from '../ui.js';
+import { reemplaza, h, ico, cab, md, barajar, anade, pon } from '../ui.js';
 import { recursos, cifra } from '../contenido.js';
 import { iniciar } from '../quiz.js';
 
@@ -91,7 +91,7 @@ export async function render(cont, [id]) {
     return undefined;
   }
   const i = d.fichas.findIndex((f) => f.id === id), f = d.fichas[i];
-  if (!f) { location.replace('#/esenciales'); return undefined; }
+  if (!f) { reemplaza('#/esenciales'); return undefined; }
   const cuerpo = pintar(f, rec), T_ = [...cuerpo.querySelectorAll('.tapable')], cuenta = h('span', { class: 'tenue peq', 'aria-live': 'polite' });
   let tapado = false;
   const estado = () => { const q = T_.filter((e) => e.classList.contains('tapado')).length; pon(cuenta, tapado ? (q ? `Di la respuesta y toca para comprobarla. Quedan ${q}.` : '¡Todas vistas!') : ''); };

@@ -1,7 +1,7 @@
 // Material de repaso: resúmenes de una página, entrenador de cifras y comparador de lo que se confunde.
 import { st, registrarCifra } from '../store.js';
 import * as D from '../data.js';
-import { h, ico, barra, chip, cab, pct, md, barajar, vacio, pon, anade } from '../ui.js';
+import { reemplaza, h, ico, barra, chip, cab, pct, md, barajar, vacio, pon, anade } from '../ui.js';
 import { recursos, pintarApartado, cifra } from '../contenido.js';
 import { iniciar } from '../quiz.js';
 import { barraVoz } from '../voz.js';
@@ -29,7 +29,7 @@ export async function resumen(cont, [n]) {
     return;
   }
   const b = x.bloquePorN.get(Number(n)), r = d.resumenes[n];
-  if (!b || !r) { location.replace('#/resumen'); return; }
+  if (!b || !r) { reemplaza('#/resumen'); return; }
   const prosa = pintarApartado({ bloques: r.bloques }, await recursos()), ant = d.resumenes[b.n - 1], sig = d.resumenes[b.n + 1];
   anade(cont, h('div', { class: 'migas' }, h('a', { href: '#/resumen' }, 'Resúmenes')), cab(`${b.n}. ${b.titulo}`, { atras: '#/resumen' }), barraVoz(prosa), h('div', { class: 'tarjeta' }, prosa),
     h('button', { class: 'btn pri bloque', type: 'button', onclick: () => iniciar({ tipo: 'tema', bloque: b.n }) }, 'Test de este bloque'),
@@ -91,7 +91,7 @@ export async function comparar(cont, [id]) {
     return;
   }
   const i = d.pares.findIndex((p) => p.id === id), p = d.pares[i];
-  if (!p) { location.replace('#/comparar'); return; }
+  if (!p) { reemplaza('#/comparar'); return; }
   const x = await D.indice(), apts = [...new Set((p.p || []).map((q) => x.aptDePunto.get(q)).filter(Boolean))].slice(0, 3), ids = [...new Set((p.p || []).flatMap((q) => x.pregDePunto.get(q) || []))];
   const sig = d.pares[(i + 1) % d.pares.length];
   anade(cont, cab(p.titulo, { atras: '#/comparar' }),

@@ -1,6 +1,6 @@
 // Arranque: tema, navegación, enrutador por hash y service worker.
 import { st, cargar, alCambiar } from './store.js';
-import { h, ico, aviso, cargando, pon } from './ui.js';
+import { reemplaza, cambioIgnorado, h, ico, aviso, cargando, pon } from './ui.js';
 import * as D from './data.js';
 
 cargar();
@@ -67,6 +67,7 @@ const RUTAS = [
 ];
 let limpiar = null, turno = 0;
 async function navegar() {
+  if (cambioIgnorado()) return; // atrás dentro de un test: ya se ha vuelto a él
   const hash = (location.hash || '#/').split('?')[0];
   const consulta = new URLSearchParams((location.hash.split('?')[1]) || '');
   const vista = document.getElementById('vista');
@@ -76,7 +77,7 @@ async function navegar() {
   document.body.classList.remove('sin-nav');
   pintarNav();
   const ruta = RUTAS.find(([re]) => re.test(hash));
-  if (!ruta) { location.replace('#/'); return; }
+  if (!ruta) { reemplaza('#/'); return; }
   const m = hash.match(ruta[0]);
   if (!vista.firstChild) pon(vista, cargando());
   try {

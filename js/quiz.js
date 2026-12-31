@@ -1,7 +1,7 @@
 // Tests con corrección inmediata: selección de preguntas, pintado de la pregunta y motor del test.
 import { st, guardar, registrarRespuesta, nuevaSesion, tocaRepaso } from './store.js';
 import * as D from './data.js';
-import { h, ico, aviso, barra, chip, barajar, confirmar, cargando, pct, pon, anade } from './ui.js';
+import { h, ico, aviso, barra, chip, barajar, confirmar, guardia, soltar, reemplaza, cargando, pct, pon, anade } from './ui.js';
 import { dibujar } from './escenas.js';
 import { hayVoz, leer, parar, estado } from './voz.js';
 import { modalApartado, dialogoReporte, recursos } from './contenido.js';
@@ -84,7 +84,7 @@ export async function componer(desc) {
 
 // ---------- Test en curso (se conserva en sessionStorage para sobrevivir a una recarga) ----------
 const CLAVE = 'teorico-b:test';
-let TEST = null;
+let TEST = null, previo = '';
 function persistir() { try { if (TEST) sessionStorage.setItem(CLAVE, JSON.stringify(TEST)); else sessionStorage.removeItem(CLAVE); } catch { /* nada */ } }
 export function testEnCurso() {
   if (!TEST) { try { TEST = JSON.parse(sessionStorage.getItem(CLAVE) || 'null'); } catch { TEST = null; } }
@@ -93,7 +93,8 @@ export function testEnCurso() {
 export async function iniciar(desc) {
   const c = await componer(desc);
   if (!c.ids.length) { aviso(c.vacio || 'No hay preguntas disponibles.'); return false; }
-  TEST = { desc, titulo: c.titulo, ids: c.ids, volver: c.volver, i: 0, resp: [], sesion: nuevaSesion(), avisos: [] };
+  if (location.hash !== '#/test') previo = location.hash || '#/';
+  TEST = { desc, previo, titulo: c.titulo, ids: c.ids, volver: c.volver, i: 0, resp: [], sesion: nuevaSesion(), avisos: [] };
   persistir();
   if (location.hash === '#/test') window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = '#/test';
   return true;
@@ -154,18 +155,19 @@ function botonesVoz(q, elegida) {
 // ---------- Vista del test ----------
 export async function vistaTest(cont) {
   const t = testEnCurso();
-  if (!t) { location.replace('#/practica'); return; }
+  if (!t) { reemplaza('#/practica'); return; }
   document.body.classList.add('sin-nav');
   pon(cont, cargando());
   const [x, lista, rec] = await Promise.all([D.indice(), D.preguntas(t.ids), recursos()]);
   const porId = new Map(lista.map((q) => [q.id, q]));
   t.ids = t.ids.filter((id) => porId.has(id));
   let tecla = null;
-  const limpiar = () => { document.body.classList.remove('sin-nav'); if (tecla) document.removeEventListener('keydown', tecla); };
+  const limpiar = () => { soltar(salir); document.body.classList.remove('sin-nav'); if (tecla) document.removeEventListener('keydown', tecla); };
 
   const salir = async () => {
-    if (t.resp.length && t.i < t.ids.length && !(await confirmar('Salir del test', 'Las respuestas que ya has dado quedan guardadas. ¿Quieres salir?', { si: 'Salir' }))) return;
-    const v = t.volver || '#/'; abandonar(); location.hash = v;
+    if (t.i < t.ids.length && !(await confirmar('¿Seguro que quieres salir del test?', t.resp.length ? 'Las respuestas que ya has dado quedan guardadas.' : 'Todavía no has respondido ninguna pregunta.', { si: 'Salir', no: 'Seguir con el test', historia: false }))) return;
+    const v = t.volver || '#/'; soltar(salir); abandonar();
+    if (t.previo === v) history.back(); else reemplaza(v);
   };
 
   const pintar = () => {
@@ -219,7 +221,7 @@ export async function vistaTest(cont) {
         barra([[pct(ok, n), ''], [pct(n - ok, n), 'b3']], true)),
       h('div', { class: 'rejilla' },
         h('button', { class: 'btn pri bloque', type: 'button', onclick: repetir }, desc.tipo === 'fallos' ? 'Seguir repasando fallos' : desc.tipo === 'repaso' ? 'Seguir con los repasos' : 'Otro test igual'),
-        h('a', { class: 'btn bloque', href: volver, onclick: () => abandonar() }, 'Volver')),
+        h('a', { class: 'btn bloque', href: volver, onclick: (ev) => { ev.preventDefault(); salir(); } }, 'Volver')),
       fallidas.length ? h('div', { class: 'tarjeta' }, h('h2', null, 'Repasa lo que has fallado'),
         h('ul', { class: 'lista' }, fallidas.map((id) => { const q = porId.get(id); const i = t.ids.indexOf(id);
           return h('li', null, h('details', { class: 'pleg', style: 'border:0' }, h('summary', null, h('span', { class: 'crece' }, q.enunciado), h('span', { html: ico.flecha, style: 'display:contents' })),
@@ -228,5 +230,6 @@ export async function vistaTest(cont) {
   };
 
   pintar();
+  if (location.hash === '#/test') guardia(salir);
   return limpiar;
 }

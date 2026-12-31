@@ -281,3 +281,9 @@ details.pleg[open] > summary .flecha { transform: rotate(90deg); }
 .tapable { display: inline-block; } .escala .tapable { flex: 1; }
 .tapado { cursor: pointer; border-radius: 10px; background: repeating-linear-gradient(45deg, var(--borde) 0 7px, var(--panel2) 7px 14px); outline: 1px dashed var(--texto2); outline-offset: 1px; min-width: 44px; min-height: 36px; position: relative; } .tapado > * { visibility: hidden; }
 .tapado::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 1.2rem; } .tapado:focus-visible { outline: 3px solid var(--acento); }
+
+/* Señales dibujadas junto a su explicación */
+.prosa ul.laminas { list-style: none; margin: 0 0 1em; padding: 0; }
+.laminas li { display: grid; grid-template-columns: 124px 1fr; gap: 14px; align-items: center; padding: 10px 0; margin: 0; border-top: 1px solid var(--borde); } .laminas li:first-child { border-top: 0; padding-top: 0; }
+.lam { display: block; } .lam > svg { display: block; width: 124px; height: 93px; border-radius: 10px; } .lam.cat { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; } .lam.cat > svg { width: auto; max-width: 124px; height: 84px; border-radius: 0; } .lam.cat > svg + svg, .lam.cat > svg:has(+ svg) { max-width: 58px; height: 58px; }
+@media (min-width: 900px) { .laminas li { grid-template-columns: 168px 1fr; gap: 20px; } .lam > svg { width: 168px; height: 126px; } .lam.cat > svg { max-width: 168px; height: 104px; } .lam.cat > svg + svg, .lam.cat > svg:has(+ svg) { max-width: 78px; height: 78px; } }

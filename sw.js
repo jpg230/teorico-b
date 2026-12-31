@@ -1,7 +1,7 @@
 // Service worker de Teórico B: guarda toda la app en caché para que funcione sin conexión.
 // La lista de ficheros y la versión las escribe tools/construir.mjs (no editar a mano entre las marcas).
 /* GENERADO-INICIO */
-const VERSION = '261222-da18683b';
+const VERSION = '261222-b9585768';
 const FICHEROS = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const FICHEROS = [
   'data/escenas.json',
   'data/esenciales.json',
   'data/esquemas.json',
+  'data/laminas.json',
   'data/normativa.json',
   'data/novedades.json',
   'data/preguntas/b01.json',

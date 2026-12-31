@@ -8,7 +8,7 @@ const err = (g, m) => (E[g] ||= []).push(m), av = (g, m) => (A[g] ||= []).push(m
 
 const mapa = leer('data/mapa-contenidos.json'), N = leer('data/normativa.json');
 const S = existe('data/senales.json') ? leer('data/senales.json') : { senales: [], familias: [] };
-const esq = existe('data/esquemas.json') ? leer('data/esquemas.json') : {};
+const esq = existe('data/esquemas.json') ? leer('data/esquemas.json') : {}, LAM = leer('data/laminas.json');
 const exc = existe('tools/excepciones-cifras.json') ? leer('tools/excepciones-cifras.json') : {};
 const senales = new Map(S.senales.map((s) => [s.id, s]));
 const punto = new Map(), subt = new Map();
@@ -52,6 +52,7 @@ for (const b of mapa.bloques) {
     for (const x of a.bloques) {
       if (x.t === 'tabla' && !N.tablas[x.ref]) err('temario', `${a.id}: tabla ${x.ref}`);
       if (x.t === 'esquema' && !esq[x.ref]) err('esquemas', `${a.id}: esquema sin dibujar ${x.ref}`);
+      if (x.t === 'laminas') for (const i of x.items) { if (!i.x || (i.d ? !LAM[i.d] : !(i.s || []).length)) err('láminas', `${a.id}: ${i.d || 'sin dibujo'}`); if (/undefined|NaN/.test(LAM[i.d] || '')) err('láminas', i.d); for (const s of i.s || []) { usadas.add(s); if (!senales.has(s)) err('señales', `${a.id}: señal inexistente ${s}`); } }
       if (x.t === 'senales') for (const s of x.ids) { usadas.add(s); if (!senales.has(s)) err('señales', `${a.id}: señal inexistente ${s}`); }
     }
     revisaCifras(a.id, texto);

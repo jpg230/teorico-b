@@ -49,7 +49,7 @@ export function textoApartado(a, normativa) {
   const p = [a.titulo];
   for (const b of a.bloques || []) {
     if (b.x) p.push(b.x);
-    if (b.items) p.push(...b.items);
+    if (b.items) p.push(...b.items.map((i) => i.x || i));
     if (b.cab) p.push(b.cab.join(' | '));
     if (b.filas) for (const f of b.filas) p.push(f.join(' | '));
     if (b.t === 'tabla' && normativa && normativa.tablas[b.ref]) {

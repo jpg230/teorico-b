@@ -8,6 +8,8 @@ Al retomar: leer este fichero, `DECISIONES.md` y `docs/*.md`.
 - Publicada: https://jpg230.github.io/teorico-b/
 - Auditados los diez bloques y las preguntas de señales (`AUDITORIA.md`). Cobertura cerrada (`COBERTURA.md`).
 - 13 exámenes con preguntas de la DGT en `privado/examenes-oficiales-dgt.json` (nunca en git). Se regenera con `node _trabajo/oficiales/empaquetar.mjs`.
+- 142 señales dibujadas junto a su explicación en el temario (`data/laminas.json`, se regenera con `node tools/laminas.mjs`).
+- El botón de atrás del móvil cierra la ventana abierta y pregunta antes de salir de un test o de un examen (`js/ui.js`).
 - 20 tablas esenciales con modo «tapar» (`data/esenciales.json`, `js/views/esenciales.js`).
 - Ruta esencial, repaso con calendario, resúmenes, entrenador de cifras, comparador y lectura en voz alta.
 

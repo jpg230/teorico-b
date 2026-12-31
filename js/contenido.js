@@ -1,13 +1,13 @@
 // Pintado del contenido: apartados del temario (texto, tablas desde normativa.json, recuadros, esquemas, señales),
 // ficha de una señal y diálogo de reporte.
 import * as D from './data.js';
-import { h, md, num, modal, aviso, chip, ico, cargando, pon, anade } from './ui.js';
+import { h, md, num, modal, reemplaza, aviso, chip, ico, cargando, pon, anade } from './ui.js';
 import { barraVoz, parar } from './voz.js';
 import { anadirReporte } from './store.js';
 
 let REC = null;
 export function recursos() {
-  if (!REC) REC = Promise.all([D.normativa(), D.senales().catch(() => ({ senales: [], porId: new Map(), familias: [] })), D.esquemas().catch(() => ({})), D.escenas().catch(() => ({ escenas: {} }))]).then(([norm, sen, esq, z]) => { sen.escenas = z.escenas; return { norm, sen, esq }; });
+  if (!REC) REC = Promise.all([D.normativa(), D.senales().catch(() => ({ senales: [], porId: new Map(), familias: [] })), D.esquemas().catch(() => ({})), D.escenas().catch(() => ({ escenas: {} })), D.json('laminas.json').catch(() => ({}))]).then(([norm, sen, esq, z, lam]) => { sen.escenas = z.escenas; return { norm, sen, esq, lam }; });
   return REC;
 }
 
@@ -55,7 +55,7 @@ export function fichaSenal(s) {
   });
 }
 
-export function pintarApartado(a, { norm, sen, esq }) {
+export function pintarApartado(a, { norm, sen, esq, lam }) {
   const cont = h('div', { class: 'prosa' });
   for (const b of a.bloques || []) {
     switch (b.t) {
@@ -75,6 +75,10 @@ export function pintarApartado(a, { norm, sen, esq }) {
         if (e && e.svg) anade(cont, h('figure', { class: 'esquema' }, h('div', { html: e.svg }), h('figcaption', null, b.pie || e.pie || e.titulo || '')));
         break;
       }
+      case 'laminas': // señales dibujadas con su explicación al lado
+        anade(cont, h('ul', { class: 'laminas' }, b.items.map((i) => h('li', null,
+          h('span', { class: 'lam' + (i.s ? ' cat' : ''), 'aria-hidden': 'true', html: i.s ? [].concat(i.s).map((s) => { const v = sen.porId.get(s); return v ? D.svgSenal(v) : ''; }).join('') : (lam || {})[i.d] || '' }), h('div', { html: md(i.x) })))));
+        break;
       case 'senales': {
         const l = (b.ids || []).map((id) => sen.porId.get(id)).filter(Boolean);
         if (l.length) anade(cont, h('div', { class: 'senales-fila' }, l.map((s) => miniSenal(s))));
@@ -97,7 +101,7 @@ export async function modalApartado(id) {
   const prosa = pintarApartado(a, rec);
   pon(cuerpo, 
     h('p', { class: 'articulos' }, (a.articulos || []).join(' · ')), barraVoz(prosa), prosa,
-    h('a', { class: 'btn chico', href: `#/temario/${id}`, onclick: () => document.querySelector('.modal-fondo')?.remove() }, 'Abrir en el temario'));
+    h('a', { class: 'btn chico', href: `#/temario/${id}`, onclick: (ev) => { ev.preventDefault(); reemplaza(`#/temario/${id}`); } }, 'Abrir en el temario'));
 }
 
 export function dialogoReporte(tipo, ref, etiqueta) {
